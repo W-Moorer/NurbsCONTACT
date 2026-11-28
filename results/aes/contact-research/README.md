@@ -1,6 +1,6 @@
 # 论文算法对照与创新点复核
 
-目前可写入方法与结果的有三项限定结论。一是给定独立刚度与间隙公差时，精确求某个载荷或力矩分量的可达范围。二是对均匀面压的整体几何量，保留裁剪 CAD 交线的曲率并按面归属计重，以更少的边界段达到已发表折线算法的面积精度。四个留出齿轮姿态还显示相对完整 OCCT 布尔查询的耗时下降。第三项是在共面接触发生倾转或平移时计算重叠体积的左右变化率，包含首次接触、带孔端盖和多处跳变的抵消。尚缺第四个具有独立证据的计算问题。仓库既有求解器继续用于回归检查。[载荷范围](shared-load/attainable-range.md) · [几何量、最近文献与同量对照](contour-bounds/section-chain.md)
+已有四个可写入英文方法与结果的计算问题。第一，齿刚度及间隙有公差时，给出可达载荷、力矩范围及其参数见证。第二，在裁剪 CAD 曲线上直接求均匀压力几何矩，量化达到相同精度所需的边界段及留出姿态的几何查询耗时。第三，共面接触在给定微动下求重叠体积的两个单侧变化率，判定何时一个梯度会丢失方向信息。第四，在给定切向合力后，求接触面仍可承受的扭矩区间，给出可行切向力密度与超载判据。前三项分别处理法向载荷分摊、给定面压的积分和几何的一阶变化；第四项处理分布摩擦约束下的逆问题。论文中的材料和压力假设须随对应结果一并报告。[载荷范围](shared-load/attainable-range.md) · [压力几何矩](contour-bounds/section-chain.md) · [单侧变化率](contour-bounds/directional-rates.md) · [摩擦扭矩余量](friction-capacity/README.md)
 
 | 研究问题 | 论文中实际执行的算法 | 同问题下的证据与取舍 |
 | --- | --- | --- |
@@ -8,10 +8,19 @@
 | 缓存几何查询会不会改变当前姿态的轴矩？ | Elandt 等算法 1 按当前姿态找重叠四面体对，在对内构造等压面、裁剪三角化并积分接触力与矩。该算法已经能在不跟踪积分点的条件下确定性地构造接触面。 | 固定面组与阶次，仅交换积分窗口，轴矩改变 4.24 N·m。重建窗口后 48 个留出姿态重放差为零。500 步实测 36.31 s，仓库旧规则 34.77 s。该实验定位了本项目的历史依赖，其数字不能作为快于 Elandt 的证据。[Elandt 等，算法 1](https://arxiv.org/pdf/1904.11433) · [交换与留出验证](pose-local/README.md) |
 | 怎样在已定位 STEP 实体上求有界的面积向量与压力几何矩？ | Feng 已在三角网格上沿相交折线累加面积与矩。Wang、Xu 与 Xue 2026 通过随机纤维长度的导数估计重叠体积梯度。完整 B-Rep 布尔算法先装配交集实体再取其边界。 | 保留有理 CAD 交线、区分普通交线和同向共面边缘的重数。四个留出齿轮姿态的有向曲线与完整布尔一致，原生 OCCT 对照 58.27 s，候选 44.91 s。四个球冠以各 3 段有理曲线达到给定面积精度，最优内接折线需 2,612 到 70,692 段。[Feng 2021，第 4 节](https://doi.org/10.1016/j.cma.2020.113493) · [Wang 等 2026，式 (22)](https://doi.org/10.1007/s00466-026-02822-6) · [定理、逐姿态结果及精度对照](contour-bounds/section-chain.md) |
 | 齿刚度和初始间隙有公差时，哪些分摊载荷和轴矩真的可达？ | Pedrero 等从固定齿刚度、间隙及总载荷求共同趋近量，再求各齿载荷。Im 等进一步按切片计算刚度并计入实测齿廓误差。旧候选用对称深度势，等深两齿总是均分。 | 等间隙、刚度 4:1、总力 1,000 N 时，论文线性模型给出 800/200 N，对称力律按相同总力归一化为 500/500 N。现在保留论文的线性方程，求独立参数区间内真正可达的极值，输出可回代的参数。三接触区有严格反例，38 个算例有独立求解对照。[Pedrero 等，2024，式 (10)–(16)](https://doi.org/10.1016/j.mechmachtheory.2024.105800) · [Im 等，2025](https://doi.org/10.1038/s41598-025-90010-6) · [范围定理、证明与对照](shared-load/attainable-range.md) |
+| 共面接触向两个方向微动，重叠体积是否由同一个梯度描述？ | Wang、Xu 与 Xue 抽取各向同性纤维，微分纤维交长，平均得到体积梯度。Feng 用当前力与矩给出体积变化率。 | 新方法按共享面的法向和局部速度分别积分进入与退出的面积。首次接触方盒两侧为 −6.25、+1.00 mm³/rad；对论文纤维流程补上两侧规则后，80 万根在 32 次中有 9 次两侧同时达到 1% 相对误差。[Wang 等，2026](https://doi.org/10.1007/s00466-026-02822-6) · [解析及真实几何验证](contour-bounds/directional-rates.md) |
+| 给定二维切向力与法向压力，接触还能承受多少扭矩？ | 校准椭球用纯平移和纯扭转确定截距；2024 年 IEEE T-RO 算法在接触网格上求和，并在瞬心附近插值。再通过两个变量的反求匹配同一个给定合力。 | 新方法构造恰好给出指定合力的连续切向力场，并用功率不等式计算扭矩上界。同一 8 N 载荷转向后，狭长面扭矩上限从 18.049 变为 33.311 N·mm。椭球均给 30.033，可能高估或低估。45 项多边形查询的最大包围宽度为 2.57 × 10⁻¹² N·mm。[Arslan Waltersson 与 Karayiannidis，2024](https://doi.org/10.1109/TRO.2024.3410455) · [证明、作者代码复测与英文表述](friction-capacity/README.md) |
 
 同一组 25 个定姿问题上，求轴矩可达范围的有理数方法比利用分段结构的 HiGHS 对照快 **7.00 倍**；直接让 SCIP 全局求解原单边方程，另一批配对计时相差 **84.0 倍**。在给定公差下，轴矩的最大范围宽度仅 0.289 N·m；一个横向力矩的区间则跨过零，说明支承方向值得单独考察。在最近的几何试验中，12 个球、板和滚道配对姿态的完整几何查询从 0.469 s 降至 0.218 s，减速器四个留出姿态的降幅为 22.9%。此前单一圆环端面上的 7.26 倍涉及另一种被积函数对照。对 12 个实际相交姿态，与已有 Hermite 有理积分的逐段缓存版本相比，归并只带来 1.49 倍的积分加速。积分和布尔的收益均来自同一几何方法，计为一项。[载荷范围与计时](shared-load/attainable-range.md) · [几何证据与适用范围](contour-bounds/section-chain.md)
 
 第三项已从轴向直棱柱推广到规则交线与正面积平面重合并存时的刚体运动。一个首次接触的方盒算例左右导数为 −6.25 和 +1.00 mm³/rad，任何单一梯度的最小最坏误差为 3.625 mm³/rad。两个一级齿轮姿态与独立切片体积的斜率差偏差分别为 0.00347% 和 0.00124%。现有裁剪程序在已准备的齿轮折线上更快。第三项的收益是方向变化率和可核查的精度。[定理、论文算法对照与英文表述](contour-bounds/directional-rates.md)
+
+## English contribution statements
+
+1. **Attainable tooth loads under tolerances.** For independent intervals of tooth stiffness and initial clearance, we compute sharp bounds on any fixed linear projection of shared contact loads. Each endpoint comes with parameters that attain it. Across 25 reducer poses, the exact solver computed both torque bounds in 68.19 ms in aggregate, compared with 477.44 ms for a piecewise linear-programming reference. [Derivation and solver comparison](shared-load/attainable-range.md)
+2. **Pressure resultants from trimmed CAD boundaries.** We retain rational intersection curves and assign their multiplicities from the incident faces when integrating uniform pressure. Three rational spans per spherical cap met an area tolerance of \(5\times10^{-8}\) mm² for which optimal inscribed polygons required 2,612–70,692 segments. Across four held-out reducer poses, aggregate geometry-query time decreased from 58.27 to 44.91 s relative to complete B-Rep intersection. [Curve and Boolean comparisons](contour-bounds/section-chain.md)
+3. **Directional rates at coincident boundaries.** We compute both one-sided rates of overlap-volume change under a prescribed rigid motion, accounting for coincident faces with aligned and opposed normals. A first-contact example had exact rates of −6.25 and +1.00 mm³/rad, so every single linear prediction incurs an error of at least 3.625 mm³/rad in one direction. Independent volume slices agreed with the predicted slope jumps to within 0.0035% on two spur-gear poses. [Proof and directional controls](contour-bounds/directional-rates.md)
+4. **Residual frictional torque at a prescribed force.** We bound the torque compatible with a prescribed tangential force by constructing an admissible traction field and a separate virtual-power bound. On an elongated contact patch, rotating an 8 N force through 90° changed the torque capacity from 18.049 to 33.311 N·mm. A calibrated ellipsoid predicted 30.033 N·mm for both orientations. Independent area integration agreed with twelve normalized gear-cap queries to within 0.00060%. [Feasibility construction and published solver comparison](friction-capacity/README.md)
 
 ## 基线怎样使用和更新
 

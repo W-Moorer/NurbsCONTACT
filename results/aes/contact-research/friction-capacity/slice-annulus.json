@@ -1,0 +1,173 @@
+{
+ "case": "annulus",
+ "rows": [
+  {
+   "subdivisions": 8,
+   "force": [
+    "0",
+    "0"
+   ],
+   "force_error": 5.640737679958272e-16,
+   "torque": 8.984520098139603,
+   "absolute_difference": 0.05251693889743336,
+   "multiplier": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "subdivisions": 8,
+   "force": [
+    "0",
+    "4/5"
+   ],
+   "force_error": 7.772895373607576e-16,
+   "torque": 4.1413395586402295,
+   "absolute_difference": 0.022785213077168187,
+   "multiplier": [
+    -5.33554683826163e-15,
+    10.990530917235253
+   ]
+  },
+  {
+   "subdivisions": 8,
+   "force": [
+    "4/5",
+    "0"
+   ],
+   "force_error": 7.81052399316604e-16,
+   "torque": 4.140006000032992,
+   "absolute_difference": 0.024118772904918373,
+   "multiplier": [
+    10.99096696820644,
+    0.006192812749393973
+   ]
+  },
+  {
+   "subdivisions": 8,
+   "force": [
+    "12/25",
+    "16/25"
+   ],
+   "force_error": 1.2325475812854657e-15,
+   "torque": 4.139486892702324,
+   "absolute_difference": 0.024637880239579246,
+   "multiplier": [
+    6.598693660545453,
+    8.790121933396817
+   ]
+  },
+  {
+   "subdivisions": 32,
+   "force": [
+    "0",
+    "0"
+   ],
+   "force_error": 5.115679280943389e-16,
+   "torque": 9.033742391532304,
+   "absolute_difference": 0.003294645504732685,
+   "multiplier": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "subdivisions": 32,
+   "force": [
+    "0",
+    "4/5"
+   ],
+   "force_error": 2.7864652572168602e-15,
+   "torque": 4.162698500100161,
+   "absolute_difference": 0.0014262716172366297,
+   "multiplier": [
+    -2.1252564947109637e-15,
+    11.05128508097701
+   ]
+  },
+  {
+   "subdivisions": 32,
+   "force": [
+    "4/5",
+    "0"
+   ],
+   "force_error": 2.5535337899345443e-15,
+   "torque": 4.1626115485743345,
+   "absolute_difference": 0.0015132243635758158,
+   "multiplier": [
+    11.051259245052675,
+    0.0003515610577760022
+   ]
+  },
+  {
+   "subdivisions": 32,
+   "force": [
+    "12/25",
+    "16/25"
+   ],
+   "force_error": 4.219212682712273e-15,
+   "torque": 4.16257735952847,
+   "absolute_difference": 0.0015474134134336737,
+   "multiplier": [
+    6.631025727801085,
+    8.840777234918347
+   ]
+  },
+  {
+   "subdivisions": 128,
+   "force": [
+    "0",
+    "0"
+   ],
+   "force_error": 4.803764458660607e-16,
+   "torque": 9.03683107315935,
+   "absolute_difference": 0.00020596387768634372,
+   "multiplier": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "subdivisions": 128,
+   "force": [
+    "0",
+    "4/5"
+   ],
+   "force_error": 2.1304645379454984e-15,
+   "torque": 4.164035612062957,
+   "absolute_difference": 8.915965444078466e-05,
+   "multiplier": [
+    -9.60386907685215e-16,
+    11.05501665208528
+   ]
+  },
+  {
+   "subdivisions": 128,
+   "force": [
+    "4/5",
+    "0"
+   ],
+   "force_error": 2.8938170737306545e-15,
+   "torque": 4.164030170511829,
+   "absolute_difference": 9.460242608128056e-05,
+   "multiplier": [
+    11.05501504286136,
+    2.2004186655097064e-05
+   ]
+  },
+  {
+   "subdivisions": 128,
+   "force": [
+    "12/25",
+    "16/25"
+   ],
+   "force_error": 3.756755865433588e-15,
+   "torque": 4.164028030542731,
+   "absolute_difference": 9.674239917245586e-05,
+   "multiplier": [
+    6.633025943623406,
+    8.843997631879352
+   ]
+  }
+ ]
+}
