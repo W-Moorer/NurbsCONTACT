@@ -1,0 +1,45 @@
+{
+ "case": "held-stage1-34981",
+ "volume_mm3": 0.15393377607800598,
+ "caps": [
+  {
+   "z": -12.0,
+   "normal_z": -1.0,
+   "area_mm2": 0.003447009377160576
+  },
+  {
+   "z": 12.0,
+   "normal_z": 1.0,
+   "area_mm2": 0.0034470093766874634
+  },
+  {
+   "z": -12.0,
+   "normal_z": -1.0,
+   "area_mm2": 0.0029668982762104455
+  },
+  {
+   "z": 12.0,
+   "normal_z": 1.0,
+   "area_mm2": 0.002966898276210423
+  }
+ ],
+ "predicted_slope_jump_mm2": 0.012827815306268907,
+ "differences": [
+  {
+   "step_mm": 0.1,
+   "minus_volume_mm3": 0.15329235203150582,
+   "plus_volume_mm3": 0.15329235204311287,
+   "left_slope_mm2": 0.006414240465001664,
+   "right_slope_mm2": -0.006414240348931177,
+   "departure_from_predicted_jump_mm2": 6.655076639338481e-07
+  },
+  {
+   "step_mm": 0.01,
+   "minus_volume_mm3": 0.15386960358748808,
+   "plus_volume_mm3": 0.15386960358820084,
+   "left_slope_mm2": 0.00641724905179053,
+   "right_slope_mm2": -0.006417248980514212,
+   "departure_from_predicted_jump_mm2": 6.682726035834793e-06
+  }
+ ]
+}
