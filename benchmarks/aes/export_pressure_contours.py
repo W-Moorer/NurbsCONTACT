@@ -1,0 +1,126 @@
+"""Export oriented edges of actual STEP common solids for pressure-moment metrology."""
+
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+
+import OCP
+from OCP.BRep import BRep_Tool
+from OCP.BRepAdaptor import BRepAdaptor_Curve
+from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
+from OCP.BRepGProp import BRepGProp
+from OCP.Geom import Geom_TrimmedCurve
+from OCP.GeomConvert import GeomConvert, GeomConvert_BSplineCurveToBezierCurve
+from OCP.GProp import GProp_GProps
+from OCP.IFSelect import IFSelect_RetDone
+from OCP.STEPControl import STEPControl_Reader
+from OCP.TopAbs import TopAbs_EDGE, TopAbs_FACE, TopAbs_FORWARD, TopAbs_REVERSED, TopAbs_SOLID
+from OCP.TopExp import TopExp_Explorer
+from OCP.TopLoc import TopLoc_Location
+from OCP.TopTools import TopTools_IndexedMapOfShape, TopTools_ListOfShape
+from OCP.TopoDS import TopoDS
+from OCP.gp import gp_Ax1, gp_Dir, gp_Pnt, gp_Trsf, gp_Vec
+
+from cpu_backend_run import digest
+
+
+def explore(shape, kind):
+    it = TopExp_Explorer(shape, kind)
+    while it.More():
+        yield it.Current()
+        it.Next()
+
+
+def solid(path, pose):
+    reader = STEPControl_Reader()
+    if reader.ReadFile(str(path)) != IFSelect_RetDone or not reader.TransferRoots():
+        raise ValueError(f"STEP import failed for {path.name}")
+    transform = gp_Trsf()
+    if pose[6]:
+        transform.SetRotation(gp_Ax1(gp_Pnt(), gp_Dir(*pose[3:6])), pose[6])
+    transform.SetTranslationPart(gp_Vec(*(1000 * x for x in pose[:3])))
+    return reader.OneShape().Moved(TopLoc_Location(transform))
+
+
+def controls(edge):
+    adaptor = BRepAdaptor_Curve(edge)
+    curve = BRep_Tool.Curve_s(edge, 0., 0.)
+    trimmed = Geom_TrimmedCurve(curve, adaptor.FirstParameter(), adaptor.LastParameter())
+    pieces = GeomConvert_BSplineCurveToBezierCurve(GeomConvert.CurveToBSplineCurve_s(trimmed))
+    arcs = []
+    for i in range(1, pieces.NbArcs() + 1):
+        arc = pieces.Arc(i)
+        arcs.append([[*arc.Pole(j).Coord(), arc.Weight(j)] for j in range(1, arc.NbPoles() + 1)])
+    return arcs
+
+
+def extract(a, b):
+    op = BRepAlgoAPI_Common()
+    args, tools = TopTools_ListOfShape(), TopTools_ListOfShape()
+    args.Append(a)
+    tools.Append(b)
+    op.SetArguments(args)
+    op.SetTools(tools)
+    op.SetNonDestructive(True)
+    op.Build()
+    if not op.IsDone():
+        raise ValueError("Incomplete STEP intersection")
+    owners = []
+    for body in (a, b):
+        faces = TopTools_IndexedMapOfShape()
+        for f in explore(body, TopAbs_FACE):
+            faces.Add(f)
+            for subface in op.Modified(f):
+                faces.Add(subface)
+        owners.append(faces)
+    result = []
+    for region in explore(op.Shape(), TopAbs_SOLID):
+        mass = GProp_GProps()
+        BRepGProp.VolumeProperties_s(region, mass, 1e-10, True)
+        if mass.Mass() <= 0:
+            raise ValueError("Nonpositive overlap volume")
+        edges = TopTools_IndexedMapOfShape()
+        signed = Counter()
+        face_edges = []
+        for face in explore(region, TopAbs_FACE):
+            on_a, on_b = (owner.Contains(face) for owner in owners)
+            if not (on_a or on_b):
+                raise ValueError("Missing origin for boolean face")
+            if on_a and on_b:
+                continue
+            row = []
+            for shape in explore(face, TopAbs_EDGE):
+                edge = TopoDS.Edge_s(shape)
+                if BRep_Tool.Degenerated_s(edge):
+                    continue
+                if edge.Orientation() not in (TopAbs_FORWARD, TopAbs_REVERSED):
+                    raise ValueError("Unexpected edge orientation")
+                sign = 1 if edge.Orientation() == TopAbs_FORWARD else -1
+                if on_b:
+                    sign *= -1
+                idx = edges.Add(edge)
+                signed[idx] += sign
+                row.append(sign * idx)
+            face_edges.append(row)
+        result.append(dict(center_mm=mass.CentreOfMass().Coord(), volume_mm3=mass.Mass(),
+                           face_edges=face_edges, edges=[dict(id=i, coefficient=signed[i],
+                           spans=controls(TopoDS.Edge_s(edges.FindKey(i)))) for i in range(1, edges.Extent()+1)]))
+    return result
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("poses", type=Path)
+    p.add_argument("solids", type=Path)
+    p.add_argument("stage", type=int)
+    p.add_argument("step", type=int)
+    p.add_argument("out", type=Path)
+    a = p.parse_args()
+    case = next(s for s in json.loads(a.poses.read_text())["stages"] if s["stage"] == a.stage)
+    pose = case["poses"][case["steps"].index(a.step)]
+    paths = [a.solids/(name+".step") for name in case["parts"]]
+    result = dict(occt_binding=OCP.__version__, stage=a.stage, step=a.step, pose=pose,
+                  poses_sha256=digest(a.poses), solids={path.name:digest(path) for path in paths},
+                  regions=extract(solid(paths[0], pose[:7]), solid(paths[1], pose[7:])))
+    a.out.write_text(json.dumps(result, separators=(",", ":"), allow_nan=False)+"\n", encoding="utf-8")
