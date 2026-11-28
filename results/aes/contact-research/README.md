@@ -15,6 +15,8 @@
 
 第三项已从轴向直棱柱推广到规则交线与正面积平面重合并存时的刚体运动。一个首次接触的方盒算例左右导数为 −6.25 和 +1.00 mm³/rad，任何单一梯度的最小最坏误差为 3.625 mm³/rad。两个一级齿轮姿态与独立切片体积的斜率差偏差分别为 0.00347% 和 0.00124%。现有裁剪程序在已准备的齿轮折线上更快。第三项的收益是方向变化率和可核查的精度。[定理、论文算法对照与英文表述](contour-bounds/directional-rates.md)
 
+八垫夹具把多区承载、倾转接触切换和剩余摩擦扭矩放在同一个几何上验证。另附八球冠的平衡与扰动对照，以及真实减速器 25 姿态的三档载荷复扫。[复杂算例、实测数值及台架设计](complex-cases/README.md)
+
 ## English contribution statements
 
 1. **Attainable tooth loads under tolerances.** For independent intervals of tooth stiffness and initial clearance, we compute sharp bounds on any fixed linear projection of shared contact loads. Each endpoint comes with parameters that attain it. Across 25 reducer poses, the exact solver computed both torque bounds in 68.19 ms in aggregate, compared with 477.44 ms for a piecewise linear-programming reference. [Derivation and solver comparison](shared-load/attainable-range.md)

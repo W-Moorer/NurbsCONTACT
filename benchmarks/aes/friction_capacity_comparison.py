@@ -35,15 +35,16 @@ def patches(name):
     ]
 
 
-def author_solver(name, n, backend="python"):
+def author_solver(name, n, backend="python", *, rectangles=None):
     # Coordinates inside the author code are metres. Supply exact cell masses for
     # the same continuous rectangular patches, including partially covered cells.
     h = 20 / n
     lo = np.arange(n) * h - 10
+    rectangles = CASES[name] if rectangles is None else rectangles
 
     def pressure(shape, fn):
         values = np.zeros(shape)
-        for a, b, c, d, p in CASES[name]:
+        for a, b, c, d, p in rectangles:
             dx = np.maximum(0, np.minimum(lo + h, c) - np.maximum(lo, a))
             dy = np.maximum(0, np.minimum(lo + h, d) - np.maximum(lo, b))
             values += p * dy[::-1, None] * dx[None, :]
