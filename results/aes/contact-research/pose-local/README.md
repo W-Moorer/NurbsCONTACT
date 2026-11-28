@@ -1,5 +1,7 @@
 # 复用粗筛时的同姿态载荷复现
 
+论文对照复核。Elandt 等算法 1 已从当前姿态确定性地重建接触面。这里量化的是本项目中缓存窗口造成的误差和修复成本。[论文算法](https://arxiv.org/pdf/1904.11433) · [对照总表](../README.md)
+
 缓存上一步的最近特征可加速连续几何查询，接触边界上的自适应积分也有先例。在项目已有自适应方法中，上一步找到的内部弦还会决定积分窗口。在二级第 16 步，保持当前几何、四个面组和第 12 阶规则相同，只交换前向和反向历史产生的窗口，轴力矩随窗口从 278.241 变为 282.482 N·m。该交叉试验把窗口引入的偏差从积分阶次及面组变化中分离了出来。[窗口和逐组原始数据](../../cpu-bezier/boundary/window-exchange/README.md) · [Lin 和 Canny 的连续距离查询](https://web.stanford.edu/class/cs277/resources/papers/Lin1991.pdf) · [Duong 等的边界自适应接触积分](https://arxiv.org/abs/1712.01179)
 
 新增选项 `--method cad-boundary --cubature pose-adaptive`。相对位姿的位移与转角通过包围盒检验时，继续使用带余量的候选叶对。按当前位姿重新进行盒重叠、方向及深度检验。对留下的候选按得分、侧别、采样点和曲面块编号排序，重新搜索见证点、构造连通分组和局部积分窗口。上一帧的见证点、连接路径和阻挡点不参与本帧决策。几何离散、共享弹性模型和自适应停止阈值均与消融相同。启动全新的接触查询器构成冷对照，预编译零件在同一进程内复用。
@@ -25,7 +27,7 @@
 
 两次闭环的完整逐步响应、统计 CSV、程序与场景指纹和调用参数保存在[原始记录压缩包](runtime.zip)。
 
-## Manuscript text
+## English description of the measured result
 
 We distinguish temporal coherence in candidate discovery from history dependence in pressure integration. Swapping only the integration windows at a fixed reducer pose changed shaft torque by 4.24 N·m. We retain padded broad-phase candidates but reconstruct the witnesses, connectivity, and integration windows from the current pose. Across 48 held-out poses, forward, reverse, and cold evaluations produced identical reported wrenches, whereas the preceding adaptive rule exhibited a 4.72 N·m order-dependent difference. In a separate small-motion replay the method avoided 67 of 84 broad-phase rebuilds while reproducing cold evaluation. A 500-step closed-loop check took 36.31 s versus 34.77 s for the preceding rule.
 

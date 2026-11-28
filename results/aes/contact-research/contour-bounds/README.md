@@ -1,5 +1,7 @@
 # 给定有向接触边界的压力几何证书
 
+论文对照复核。解析多项式积分与严格积分误差界在既有论文中均有先例。各算法在相同绝对半径下的实测、适用曲线和计算代价见[配对试验](paper-comparison.md)。
+
 已有 STEP 后端对重叠实体逐面访问有向边，用自适应 Gauss–Kronrod 对面积向量和压力矩的六个分量分别积分。数值结果用于确定法向和压力力臂。Stokes 降维及裁剪几何上的精确多项式求积均有先例。本实验研究同一力律下的可验证输出：合并带符号的边，直接计算多项式段，给变权有理段返回严格区间，并在方向无法归一化时显式返回未决。[原实现](../../../../src/cad_solid_contact.cpp) · [Gunderman、Weiss 和 Evans](https://arxiv.org/abs/2101.06497) · [曲面实体多项式积分](https://www.sciencedirect.com/science/article/abs/pii/S0167839620301011)
 
 ## 可计算对象与证明
@@ -41,7 +43,7 @@ M_o=\int_S r\times n\,dS=-\tfrac12\oint_{\partial S}\|r\|^2\,dr.
 
 本结果对已交付曲线的积分提供保证。端点识别、STEP 布尔求交、曲线转 Bézier 与重叠域质心来自数值几何软件。真实实体的拓扑完备性、侵入弦深和整步净力仍各有误差来源。43.2% 衡量曲线段工作量；此实验没有测量生产闭环的提速。
 
-## Manuscript text within the tested scope
+## English description of the measured result
 
 We accumulate the signed incidence of each trimming edge before bounding the pressure-area vector and its first moment. Constant-weight Bézier spans admit exact rational integration. For positive, variable weights, a Bernstein residual bounds the error of each scalar integral and yields enclosures for the resultant direction and pressure arm whenever the vector area is bounded away from zero. Across nine reducer contact regions, signed-edge accumulation reduced the number of span evaluations from 287 to 163. The certificate applies to the supplied boundary representation.
 

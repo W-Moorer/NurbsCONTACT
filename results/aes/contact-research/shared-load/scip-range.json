@@ -1,0 +1,3927 @@
+{
+ "pyscipopt": "6.0.0",
+ "scip": [
+  10,
+  0,
+  0
+ ],
+ "time_limit_per_endpoint_s": 2.0,
+ "rounds": 4,
+ "timing": "One warm-up then alternating order. Both endpoints; includes model setup, solve, exact witnesses and backend teardown.",
+ "cases": [
+  {
+   "case": "interior-switch",
+   "exact": [
+    "8/3",
+    "4"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 2.666666666666668,
+       "dual": 2.666666666666668,
+       "nodes": 3
+      },
+      {
+       "status": "optimal",
+       "primal": 4.0,
+       "dual": 4.0,
+       "nodes": 3
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.3322676295501878e-15,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 2.666666666666668,
+       "dual": 2.666666666666668,
+       "nodes": 3
+      },
+      {
+       "status": "optimal",
+       "primal": 4.0,
+       "dual": 4.0,
+       "nodes": 3
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.3322676295501878e-15,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 2.666666666666668,
+       "dual": 2.666666666666668,
+       "nodes": 3
+      },
+      {
+       "status": "optimal",
+       "primal": 4.0,
+       "dual": 4.0,
+       "nodes": 3
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.3322676295501878e-15,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 2.666666666666668,
+       "dual": 2.666666666666668,
+       "nodes": 3
+      },
+      {
+       "status": "optimal",
+       "primal": 4.0,
+       "dual": 4.0,
+       "nodes": 3
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.3322676295501878e-15,
+      0.0
+     ]
+    }
+   ],
+   "exact_ns": [
+    3534500,
+    2615600,
+    2020600,
+    2121400
+   ],
+   "scip_ns": [
+    79134500,
+    70588300,
+    70983500,
+    74244200
+   ],
+   "median_exact_ns": 2368500.0,
+   "median_scip_ns": 72613850.0
+  },
+  {
+   "case": "stage1-271",
+   "exact": [
+    "7048007/125",
+    "7048118/125"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.056000000004,
+       "dual": 56384.056000000004,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.943999999996,
+       "dual": 56384.943999999996,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      7.275957614183426e-12,
+      7.275957614183426e-12
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.056000000004,
+       "dual": 56384.056000000004,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.943999999996,
+       "dual": 56384.943999999996,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      7.275957614183426e-12,
+      7.275957614183426e-12
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.056000000004,
+       "dual": 56384.056000000004,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.943999999996,
+       "dual": 56384.943999999996,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      7.275957614183426e-12,
+      7.275957614183426e-12
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.056000000004,
+       "dual": 56384.056000000004,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.943999999996,
+       "dual": 56384.943999999996,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      7.275957614183426e-12,
+      7.275957614183426e-12
+     ]
+    }
+   ],
+   "exact_ns": [
+    1626600,
+    1431400,
+    1724100,
+    1593700
+   ],
+   "scip_ns": [
+    193749200,
+    182548100,
+    207841000,
+    192757500
+   ],
+   "median_exact_ns": 1610150.0,
+   "median_scip_ns": 193253350.0
+  },
+  {
+   "case": "stage1-1891",
+   "exact": [
+    "174422901/3125",
+    "175325701/3125"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": 55815.32832000116,
+       "dual": 55815.32832,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 56104.22431999861,
+       "dual": 56104.22432,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.1568772606551647e-09,
+      1.3897079043090343e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": 55815.32832000116,
+       "dual": 55815.32832,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 56104.22431999861,
+       "dual": 56104.22432,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.1568772606551647e-09,
+      1.3897079043090343e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": 55815.32832000116,
+       "dual": 55815.32832,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 56104.22431999861,
+       "dual": 56104.22432,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.1568772606551647e-09,
+      1.3897079043090343e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": 55815.32832000116,
+       "dual": 55815.32832,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 56104.22431999861,
+       "dual": 56104.22432,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.1568772606551647e-09,
+      1.3897079043090343e-09
+     ]
+    }
+   ],
+   "exact_ns": [
+    1762200,
+    1404700,
+    1704400,
+    1430500
+   ],
+   "scip_ns": [
+    177341700,
+    165991000,
+    164763200,
+    191322700
+   ],
+   "median_exact_ns": 1567450.0,
+   "median_scip_ns": 171666350.0
+  },
+  {
+   "case": "stage1-5077",
+   "exact": [
+    "7048007/125",
+    "7048118/125"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.056000000004,
+       "dual": 56384.056000000004,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.943999999996,
+       "dual": 56384.943999999996,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      7.275957614183426e-12,
+      7.275957614183426e-12
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.056000000004,
+       "dual": 56384.056000000004,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.943999999996,
+       "dual": 56384.943999999996,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      7.275957614183426e-12,
+      7.275957614183426e-12
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.056000000004,
+       "dual": 56384.056000000004,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.943999999996,
+       "dual": 56384.943999999996,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      7.275957614183426e-12,
+      7.275957614183426e-12
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.056000000004,
+       "dual": 56384.056000000004,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.943999999996,
+       "dual": 56384.943999999996,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      7.275957614183426e-12,
+      7.275957614183426e-12
+     ]
+    }
+   ],
+   "exact_ns": [
+    1841400,
+    1498900,
+    1885500,
+    1510200
+   ],
+   "scip_ns": [
+    206308200,
+    200190900,
+    176949900,
+    222212100
+   ],
+   "median_exact_ns": 1675800.0,
+   "median_scip_ns": 203249550.0
+  },
+  {
+   "case": "stage1-14653",
+   "exact": [
+    "56384",
+    "56384"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.0,
+       "dual": 56384.0,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.0,
+       "dual": 56384.0,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.0,
+       "dual": 56384.0,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.0,
+       "dual": 56384.0,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.0,
+       "dual": 56384.0,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.0,
+       "dual": 56384.0,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.0,
+       "dual": 56384.0,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.0,
+       "dual": 56384.0,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "exact_ns": [
+    977600,
+    926700,
+    1314500,
+    998400
+   ],
+   "scip_ns": [
+    137342300,
+    143472900,
+    142062900,
+    133283600
+   ],
+   "median_exact_ns": 988000.0,
+   "median_scip_ns": 139702600.0
+  },
+  {
+   "case": "stage1-25171",
+   "exact": [
+    "7047838/125",
+    "7047912/125"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56382.704,
+       "dual": 56382.704,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56383.296,
+       "dual": 56383.296,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56382.704,
+       "dual": 56382.704,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56383.296,
+       "dual": 56383.296,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56382.704,
+       "dual": 56382.704,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56383.296,
+       "dual": 56383.296,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56382.704,
+       "dual": 56382.704,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56383.296,
+       "dual": 56383.296,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "exact_ns": [
+    3254700,
+    3179600,
+    2151700,
+    1872700
+   ],
+   "scip_ns": [
+    347404000,
+    321454900,
+    309401500,
+    294390700
+   ],
+   "median_exact_ns": 2665650.0,
+   "median_scip_ns": 315428200.0
+  },
+  {
+   "case": "stage1-34981",
+   "exact": [
+    "7048007/125",
+    "7048118/125"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.056000000004,
+       "dual": 56384.056000000004,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.943999999996,
+       "dual": 56384.943999999996,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      7.275957614183426e-12,
+      7.275957614183426e-12
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.056000000004,
+       "dual": 56384.056000000004,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.943999999996,
+       "dual": 56384.943999999996,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      7.275957614183426e-12,
+      7.275957614183426e-12
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.056000000004,
+       "dual": 56384.056000000004,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.943999999996,
+       "dual": 56384.943999999996,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      7.275957614183426e-12,
+      7.275957614183426e-12
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 56384.056000000004,
+       "dual": 56384.056000000004,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 56384.943999999996,
+       "dual": 56384.943999999996,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      7.275957614183426e-12,
+      7.275957614183426e-12
+     ]
+    }
+   ],
+   "exact_ns": [
+    1994700,
+    1668900,
+    1951000,
+    2707900
+   ],
+   "scip_ns": [
+    253280600,
+    290683700,
+    260895200,
+    292258600
+   ],
+   "median_exact_ns": 1972850.0,
+   "median_scip_ns": 275789450.0
+  },
+  {
+   "case": "stage2-13",
+   "exact": [
+    "387299347/6250",
+    "387482497/6250"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61967.89551999107,
+       "dual": 61967.89551999107,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61997.199519999995,
+       "dual": 61997.199519999995,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.927599992603064e-09,
+      7.275957614183426e-12
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61967.89551999107,
+       "dual": 61967.89551999107,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61997.199519999995,
+       "dual": 61997.199519999995,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.927599992603064e-09,
+      7.275957614183426e-12
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61967.89551999107,
+       "dual": 61967.89551999107,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61997.199519999995,
+       "dual": 61997.199519999995,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.927599992603064e-09,
+      7.275957614183426e-12
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61967.89551999107,
+       "dual": 61967.89551999107,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61997.199519999995,
+       "dual": 61997.199519999995,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.927599992603064e-09,
+      7.275957614183426e-12
+     ]
+    }
+   ],
+   "exact_ns": [
+    4603400,
+    4099900,
+    5581100,
+    4461300
+   ],
+   "scip_ns": [
+    430807000,
+    410517400,
+    415185800,
+    410933000
+   ],
+   "median_exact_ns": 4532350.0,
+   "median_scip_ns": 413059400.0
+  },
+  {
+   "case": "stage2-16",
+   "exact": [
+    "7739608/125",
+    "7747267/125"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61916.86399999983,
+       "dual": 61916.86399999983,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61978.13600000017,
+       "dual": 61978.13600000017,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.7462298274040222e-10,
+      1.7462298274040222e-10
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61916.86399999983,
+       "dual": 61916.86399999983,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61978.13600000017,
+       "dual": 61978.13600000017,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.7462298274040222e-10,
+      1.7462298274040222e-10
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61916.86399999983,
+       "dual": 61916.86399999983,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61978.13600000017,
+       "dual": 61978.13600000017,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.7462298274040222e-10,
+      1.7462298274040222e-10
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61916.86399999983,
+       "dual": 61916.86399999983,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61978.13600000017,
+       "dual": 61978.13600000017,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.7462298274040222e-10,
+      1.7462298274040222e-10
+     ]
+    }
+   ],
+   "exact_ns": [
+    4153000,
+    3810900,
+    6306900,
+    5858900
+   ],
+   "scip_ns": [
+    316139900,
+    331342300,
+    301088700,
+    337326300
+   ],
+   "median_exact_ns": 5005950.0,
+   "median_scip_ns": 323741100.0
+  },
+  {
+   "case": "stage2-2741",
+   "exact": [
+    "387323629/6250",
+    "387495679/6250"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": 61971.780640001685,
+       "dual": 61971.780640000004,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 61999.30863999766,
+       "dual": 61999.30864,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.6880221664905548e-09,
+      2.342858351767063e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": 61971.780640001685,
+       "dual": 61971.780640000004,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 61999.30863999766,
+       "dual": 61999.30864,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.6880221664905548e-09,
+      2.342858351767063e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": 61971.780640001685,
+       "dual": 61971.780640000004,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 61999.30863999766,
+       "dual": 61999.30864,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.6880221664905548e-09,
+      2.342858351767063e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": 61971.780640001685,
+       "dual": 61971.780640000004,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 61999.30863999766,
+       "dual": 61999.30864,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.6880221664905548e-09,
+      2.342858351767063e-09
+     ]
+    }
+   ],
+   "exact_ns": [
+    4627600,
+    4950600,
+    4602500,
+    4228500
+   ],
+   "scip_ns": [
+    295307100,
+    313132600,
+    330164400,
+    328782100
+   ],
+   "median_exact_ns": 4615050.0,
+   "median_scip_ns": 320957350.0
+  },
+  {
+   "case": "stage2-9317",
+   "exact": [
+    "387313691/6250",
+    "387493141/6250"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61970.190560000505,
+       "dual": 61970.190560000505,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 61998.9025599978,
+       "dual": 61998.90256,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      5.020410753786564e-10,
+      2.204615157097578e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61970.190560000505,
+       "dual": 61970.190560000505,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 61998.9025599978,
+       "dual": 61998.90256,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      5.020410753786564e-10,
+      2.204615157097578e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61970.190560000505,
+       "dual": 61970.190560000505,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 61998.9025599978,
+       "dual": 61998.90256,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      5.020410753786564e-10,
+      2.204615157097578e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61970.190560000505,
+       "dual": 61970.190560000505,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 61998.9025599978,
+       "dual": 61998.90256,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      5.020410753786564e-10,
+      2.204615157097578e-09
+     ]
+    }
+   ],
+   "exact_ns": [
+    3995100,
+    5028900,
+    5632000,
+    4166200
+   ],
+   "scip_ns": [
+    331961100,
+    328607400,
+    344300700,
+    336548800
+   ],
+   "median_exact_ns": 4597550.0,
+   "median_scip_ns": 334254950.0
+  },
+  {
+   "case": "stage2-12",
+   "exact": [
+    "12403737/200",
+    "10856057/175"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 62018.684999993995,
+       "dual": 62018.684999993995,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62034.61142857841,
+       "dual": 62034.61142857841,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      6.002665031701326e-09,
+      6.984919309616089e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 62018.684999993995,
+       "dual": 62018.684999993995,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62034.61142857841,
+       "dual": 62034.61142857841,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      6.002665031701326e-09,
+      6.984919309616089e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 62018.684999993995,
+       "dual": 62018.684999993995,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62034.61142857841,
+       "dual": 62034.61142857841,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      6.002665031701326e-09,
+      6.984919309616089e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 62018.684999993995,
+       "dual": 62018.684999993995,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62034.61142857841,
+       "dual": 62034.61142857841,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      6.002665031701326e-09,
+      6.984919309616089e-09
+     ]
+    }
+   ],
+   "exact_ns": [
+    5466100,
+    5643600,
+    4902700,
+    5983800
+   ],
+   "scip_ns": [
+    323375900,
+    333544600,
+    323043600,
+    344884700
+   ],
+   "median_exact_ns": 5554850.0,
+   "median_scip_ns": 328460250.0
+  },
+  {
+   "case": "stage2-15",
+   "exact": [
+    "386950489/6250",
+    "387344539/6250"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61912.07823999982,
+       "dual": 61912.07823999982,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61975.12624000018,
+       "dual": 61975.12624000018,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.8189894035458565e-10,
+      1.8189894035458565e-10
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61912.07823999982,
+       "dual": 61912.07823999982,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61975.12624000018,
+       "dual": 61975.12624000018,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.8189894035458565e-10,
+      1.8189894035458565e-10
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61912.07823999982,
+       "dual": 61912.07823999982,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61975.12624000018,
+       "dual": 61975.12624000018,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.8189894035458565e-10,
+      1.8189894035458565e-10
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61912.07823999982,
+       "dual": 61912.07823999982,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61975.12624000018,
+       "dual": 61975.12624000018,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.8189894035458565e-10,
+      1.8189894035458565e-10
+     ]
+    }
+   ],
+   "exact_ns": [
+    6452600,
+    6086800,
+    6312000,
+    5586400
+   ],
+   "scip_ns": [
+    320772900,
+    309986300,
+    294557900,
+    290066000
+   ],
+   "median_exact_ns": 6199400.0,
+   "median_scip_ns": 302272100.0
+  },
+  {
+   "case": "stage2-17",
+   "exact": [
+    "387144929/6250",
+    "387435379/6250"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61943.188639999855,
+       "dual": 61943.188639999855,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61989.66064000016,
+       "dual": 61989.66064000016,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.4551915228366852e-10,
+      1.6007106751203537e-10
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61943.188639999855,
+       "dual": 61943.188639999855,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61989.66064000016,
+       "dual": 61989.66064000016,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.4551915228366852e-10,
+      1.6007106751203537e-10
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61943.188639999855,
+       "dual": 61943.188639999855,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61989.66064000016,
+       "dual": 61989.66064000016,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.4551915228366852e-10,
+      1.6007106751203537e-10
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61943.188639999855,
+       "dual": 61943.188639999855,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61989.66064000016,
+       "dual": 61989.66064000016,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.4551915228366852e-10,
+      1.6007106751203537e-10
+     ]
+    }
+   ],
+   "exact_ns": [
+    5065500,
+    4300100,
+    5653600,
+    5415300
+   ],
+   "scip_ns": [
+    329395600,
+    360947200,
+    321464000,
+    300985000
+   ],
+   "median_exact_ns": 5240400.0,
+   "median_scip_ns": 325429800.0
+  },
+  {
+   "case": "stage2-2740",
+   "exact": [
+    "193660713/3125",
+    "193745813/3125"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61971.4281599917,
+       "dual": 61971.4281599917,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61998.66016,
+       "dual": 61998.66016,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.301867637783289e-09,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61971.4281599917,
+       "dual": 61971.4281599917,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61998.66016,
+       "dual": 61998.66016,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.301867637783289e-09,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61971.4281599917,
+       "dual": 61971.4281599917,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61998.66016,
+       "dual": 61998.66016,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.301867637783289e-09,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61971.4281599917,
+       "dual": 61971.4281599917,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61998.66016,
+       "dual": 61998.66016,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.301867637783289e-09,
+      0.0
+     ]
+    }
+   ],
+   "exact_ns": [
+    5509900,
+    4930400,
+    3403100,
+    4040600
+   ],
+   "scip_ns": [
+    344884700,
+    321263600,
+    326062100,
+    334303000
+   ],
+   "median_exact_ns": 4485500.0,
+   "median_scip_ns": 330182550.0
+  },
+  {
+   "case": "stage2-2742",
+   "exact": [
+    "1549423/25",
+    "1550052/25"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61976.92000000005,
+       "dual": 61976.92000000005,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62002.08000000005,
+       "dual": 62002.08000000005,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      5.093170329928398e-11,
+      5.093170329928398e-11
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61976.92000000005,
+       "dual": 61976.92000000005,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62002.08000000005,
+       "dual": 62002.08000000005,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      5.093170329928398e-11,
+      5.093170329928398e-11
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61976.92000000005,
+       "dual": 61976.92000000005,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62002.08000000005,
+       "dual": 62002.08000000005,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      5.093170329928398e-11,
+      5.093170329928398e-11
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61976.92000000005,
+       "dual": 61976.92000000005,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62002.08000000005,
+       "dual": 62002.08000000005,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      5.093170329928398e-11,
+      5.093170329928398e-11
+     ]
+    }
+   ],
+   "exact_ns": [
+    2123800,
+    1849100,
+    2019000,
+    1698400
+   ],
+   "scip_ns": [
+    250135100,
+    216946900,
+    210505200,
+    248361900
+   ],
+   "median_exact_ns": 1934050.0,
+   "median_scip_ns": 232654400.0
+  },
+  {
+   "case": "stage2-9316",
+   "exact": [
+    "193655744/3125",
+    "193744544/3125"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61969.83807999134,
+       "dual": 61969.83807999134,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61998.25408000864,
+       "dual": 61998.25408000864,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.658389560878277e-09,
+      8.64383764564991e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61969.83807999134,
+       "dual": 61969.83807999134,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61998.25408000864,
+       "dual": 61998.25408000864,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.658389560878277e-09,
+      8.64383764564991e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61969.83807999134,
+       "dual": 61969.83807999134,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61998.25408000864,
+       "dual": 61998.25408000864,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.658389560878277e-09,
+      8.64383764564991e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61969.83807999134,
+       "dual": 61969.83807999134,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61998.25408000864,
+       "dual": 61998.25408000864,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.658389560878277e-09,
+      8.64383764564991e-09
+     ]
+    }
+   ],
+   "exact_ns": [
+    4651400,
+    4328300,
+    4444800,
+    4123900
+   ],
+   "scip_ns": [
+    457327800,
+    475089600,
+    457527700,
+    463799600
+   ],
+   "median_exact_ns": 4386550.0,
+   "median_scip_ns": 460663650.0
+  },
+  {
+   "case": "stage2-9318",
+   "exact": [
+    "7746872/125",
+    "7750128/125"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61974.97599999997,
+       "dual": 61974.97599999997,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 62001.0239999979,
+       "dual": 62001.024000000005,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      2.9103830456733704e-11,
+      2.0954757928848267e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61974.97599999997,
+       "dual": 61974.97599999997,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 62001.0239999979,
+       "dual": 62001.024000000005,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      2.9103830456733704e-11,
+      2.0954757928848267e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61974.97599999997,
+       "dual": 61974.97599999997,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 62001.0239999979,
+       "dual": 62001.024000000005,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      2.9103830456733704e-11,
+      2.0954757928848267e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61974.97599999997,
+       "dual": 61974.97599999997,
+       "nodes": 1
+      },
+      {
+       "status": "gaplimit",
+       "primal": 62001.0239999979,
+       "dual": 62001.024000000005,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      2.9103830456733704e-11,
+      2.0954757928848267e-09
+     ]
+    }
+   ],
+   "exact_ns": [
+    1735700,
+    1425800,
+    2002500,
+    1851400
+   ],
+   "scip_ns": [
+    223359300,
+    216270100,
+    205224500,
+    198394000
+   ],
+   "median_exact_ns": 1793550.0,
+   "median_scip_ns": 210747300.0
+  },
+  {
+   "case": "stage2-25000",
+   "exact": [
+    "542026963/8750",
+    "154997177/2500"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61945.93862855258,
+       "dual": 61945.93862855258,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61998.87080001184,
+       "dual": 61998.87080001184,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.8844730220735073e-08,
+      1.1845258995890617e-08
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61945.93862855258,
+       "dual": 61945.93862855258,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61998.87080001184,
+       "dual": 61998.87080001184,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.8844730220735073e-08,
+      1.1845258995890617e-08
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61945.93862855258,
+       "dual": 61945.93862855258,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61998.87080001184,
+       "dual": 61998.87080001184,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.8844730220735073e-08,
+      1.1845258995890617e-08
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61945.93862855258,
+       "dual": 61945.93862855258,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61998.87080001184,
+       "dual": 61998.87080001184,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.8844730220735073e-08,
+      1.1845258995890617e-08
+     ]
+    }
+   ],
+   "exact_ns": [
+    5915700,
+    4239400,
+    5790800,
+    4737300
+   ],
+   "scip_ns": [
+    288474900,
+    294911400,
+    276757300,
+    305567700
+   ],
+   "median_exact_ns": 5264050.0,
+   "median_scip_ns": 291693150.0
+  },
+  {
+   "case": "stage2-37500",
+   "exact": [
+    "7748279/125",
+    "7750721/125"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": 61986.23200000134,
+       "dual": 61986.231999999996,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62005.76800000009,
+       "dual": 62005.76800000009,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.3387762010097504e-09,
+      9.458744898438454e-11
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": 61986.23200000134,
+       "dual": 61986.231999999996,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62005.76800000009,
+       "dual": 62005.76800000009,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.3387762010097504e-09,
+      9.458744898438454e-11
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": 61986.23200000134,
+       "dual": 61986.231999999996,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62005.76800000009,
+       "dual": 62005.76800000009,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.3387762010097504e-09,
+      9.458744898438454e-11
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": 61986.23200000134,
+       "dual": 61986.231999999996,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62005.76800000009,
+       "dual": 62005.76800000009,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.3387762010097504e-09,
+      9.458744898438454e-11
+     ]
+    }
+   ],
+   "exact_ns": [
+    1910600,
+    1669900,
+    2128600,
+    1467900
+   ],
+   "scip_ns": [
+    205752600,
+    207888500,
+    210006100,
+    190275900
+   ],
+   "median_exact_ns": 1790250.0,
+   "median_scip_ns": 206820550.0
+  },
+  {
+   "case": "stage2-271",
+   "exact": [
+    "38708933/625",
+    "309963631/5000"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61934.292799980205,
+       "dual": 61934.292799980205,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61992.72620001352,
+       "dual": 61992.72620001352,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.9797880668193102e-08,
+      1.3526005204766989e-08
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61934.292799980205,
+       "dual": 61934.292799980205,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61992.72620001352,
+       "dual": 61992.72620001352,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.9797880668193102e-08,
+      1.3526005204766989e-08
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61934.292799980205,
+       "dual": 61934.292799980205,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61992.72620001352,
+       "dual": 61992.72620001352,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.9797880668193102e-08,
+      1.3526005204766989e-08
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61934.292799980205,
+       "dual": 61934.292799980205,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61992.72620001352,
+       "dual": 61992.72620001352,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.9797880668193102e-08,
+      1.3526005204766989e-08
+     ]
+    }
+   ],
+   "exact_ns": [
+    5589300,
+    5213200,
+    5353900,
+    5195400
+   ],
+   "scip_ns": [
+    282781500,
+    279667200,
+    282000400,
+    294767400
+   ],
+   "median_exact_ns": 5283550.0,
+   "median_scip_ns": 282390950.0
+  },
+  {
+   "case": "stage2-1891",
+   "exact": [
+    "193609383/3125",
+    "193722233/3125"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61955.00255998914,
+       "dual": 61955.00255998914,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61991.11456,
+       "dual": 61991.11456,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.0863004717975855e-08,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61955.00255998914,
+       "dual": 61955.00255998914,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61991.11456,
+       "dual": 61991.11456,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.0863004717975855e-08,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61955.00255998914,
+       "dual": 61955.00255998914,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61991.11456,
+       "dual": 61991.11456,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.0863004717975855e-08,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61955.00255998914,
+       "dual": 61955.00255998914,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61991.11456,
+       "dual": 61991.11456,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.0863004717975855e-08,
+      0.0
+     ]
+    }
+   ],
+   "exact_ns": [
+    5676600,
+    4684600,
+    5882300,
+    4517300
+   ],
+   "scip_ns": [
+    394001100,
+    348795300,
+    417702700,
+    408266300
+   ],
+   "median_exact_ns": 5180600.0,
+   "median_scip_ns": 401133700.0
+  },
+  {
+   "case": "stage2-5077",
+   "exact": [
+    "7749126/125",
+    "7751124/125"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61993.007999995185,
+       "dual": 61993.007999995185,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62008.992,
+       "dual": 62008.992,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      4.816683940589428e-09,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61993.007999995185,
+       "dual": 61993.007999995185,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62008.992,
+       "dual": 62008.992,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      4.816683940589428e-09,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61993.007999995185,
+       "dual": 61993.007999995185,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62008.992,
+       "dual": 62008.992,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      4.816683940589428e-09,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61993.007999995185,
+       "dual": 61993.007999995185,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62008.992,
+       "dual": 62008.992,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      4.816683940589428e-09,
+      0.0
+     ]
+    }
+   ],
+   "exact_ns": [
+    5025000,
+    3902400,
+    5040000,
+    4189200
+   ],
+   "scip_ns": [
+    354067200,
+    336580700,
+    347040100,
+    361699900
+   ],
+   "median_exact_ns": 4607100.0,
+   "median_scip_ns": 350553650.0
+  },
+  {
+   "case": "stage2-14653",
+   "exact": [
+    "7748647/125",
+    "7750978/125"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61989.175999994375,
+       "dual": 61989.175999994375,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62007.824000005596,
+       "dual": 62007.824000005596,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      5.624315235763788e-09,
+      5.5952114053070545e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61989.175999994375,
+       "dual": 61989.175999994375,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62007.824000005596,
+       "dual": 62007.824000005596,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      5.624315235763788e-09,
+      5.5952114053070545e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61989.175999994375,
+       "dual": 61989.175999994375,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62007.824000005596,
+       "dual": 62007.824000005596,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      5.624315235763788e-09,
+      5.5952114053070545e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61989.175999994375,
+       "dual": 61989.175999994375,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 62007.824000005596,
+       "dual": 62007.824000005596,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      5.624315235763788e-09,
+      5.5952114053070545e-09
+     ]
+    }
+   ],
+   "exact_ns": [
+    4560600,
+    4102400,
+    4215300,
+    3997400
+   ],
+   "scip_ns": [
+    472968200,
+    472581700,
+    452304100,
+    442056600
+   ],
+   "median_exact_ns": 4158850.0,
+   "median_scip_ns": 462442900.0
+  },
+  {
+   "case": "stage2-25171",
+   "exact": [
+    "269524356/4375",
+    "154727653/2500"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61605.56708559118,
+       "dual": 61605.56708559118,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61891.061200106145,
+       "dual": 61891.061200106145,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.2310192687436938e-07,
+      1.06148945633322e-07
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61605.56708559118,
+       "dual": 61605.56708559118,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61891.061200106145,
+       "dual": 61891.061200106145,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.2310192687436938e-07,
+      1.06148945633322e-07
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61605.56708559118,
+       "dual": 61605.56708559118,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61891.061200106145,
+       "dual": 61891.061200106145,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.2310192687436938e-07,
+      1.06148945633322e-07
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61605.56708559118,
+       "dual": 61605.56708559118,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61891.061200106145,
+       "dual": 61891.061200106145,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.2310192687436938e-07,
+      1.06148945633322e-07
+     ]
+    }
+   ],
+   "exact_ns": [
+    5275900,
+    4778600,
+    6013500,
+    5313900
+   ],
+   "scip_ns": [
+    307252200,
+    298881300,
+    321287300,
+    304965800
+   ],
+   "median_exact_ns": 5294900.0,
+   "median_scip_ns": 306109000.0
+  },
+  {
+   "case": "stage2-34981",
+   "exact": [
+    "193657588/3125",
+    "193742688/3125"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61970.42815999158,
+       "dual": 61970.42815999158,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61997.66016,
+       "dual": 61997.66016,
+       "nodes": 3
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.425558917224407e-09,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61970.42815999158,
+       "dual": 61970.42815999158,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61997.66016,
+       "dual": 61997.66016,
+       "nodes": 3
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.425558917224407e-09,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61970.42815999158,
+       "dual": 61970.42815999158,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61997.66016,
+       "dual": 61997.66016,
+       "nodes": 3
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.425558917224407e-09,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 61970.42815999158,
+       "dual": 61970.42815999158,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 61997.66016,
+       "dual": 61997.66016,
+       "nodes": 3
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.425558917224407e-09,
+      0.0
+     ]
+    }
+   ],
+   "exact_ns": [
+    5531100,
+    5301300,
+    4491700,
+    6654100
+   ],
+   "scip_ns": [
+    826903900,
+    861676800,
+    870316300,
+    959462200
+   ],
+   "median_exact_ns": 5416200.0,
+   "median_scip_ns": 865996550.0
+  },
+  {
+   "case": "generated-2-0",
+   "exact": [
+    "53/2",
+    "40"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 26.5,
+       "dual": 26.5,
+       "nodes": 2
+      },
+      {
+       "status": "optimal",
+       "primal": 40.00000000809,
+       "dual": 40.00000000809,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      8.089998004834342e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 26.5,
+       "dual": 26.5,
+       "nodes": 2
+      },
+      {
+       "status": "optimal",
+       "primal": 40.00000000809,
+       "dual": 40.00000000809,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      8.089998004834342e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 26.5,
+       "dual": 26.5,
+       "nodes": 2
+      },
+      {
+       "status": "optimal",
+       "primal": 40.00000000809,
+       "dual": 40.00000000809,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      8.089998004834342e-09
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 26.5,
+       "dual": 26.5,
+       "nodes": 2
+      },
+      {
+       "status": "optimal",
+       "primal": 40.00000000809,
+       "dual": 40.00000000809,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      8.089998004834342e-09
+     ]
+    }
+   ],
+   "exact_ns": [
+    2344500,
+    1949800,
+    2116100,
+    1721700
+   ],
+   "scip_ns": [
+    375245200,
+    334015100,
+    323902300,
+    315633400
+   ],
+   "median_exact_ns": 2032950.0,
+   "median_scip_ns": 328958700.0
+  },
+  {
+   "case": "generated-2-1",
+   "exact": [
+    "-16",
+    "-8"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": -16.0,
+       "dual": -16.000000001,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": -8.0,
+       "dual": -8.0,
+       "nodes": 6
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.000000082740371e-09,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": -16.0,
+       "dual": -16.000000001,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": -8.0,
+       "dual": -8.0,
+       "nodes": 6
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.000000082740371e-09,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": -16.0,
+       "dual": -16.000000001,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": -8.0,
+       "dual": -8.0,
+       "nodes": 6
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.000000082740371e-09,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "gaplimit",
+       "primal": -16.0,
+       "dual": -16.000000001,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": -8.0,
+       "dual": -8.0,
+       "nodes": 6
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.000000082740371e-09,
+      0.0
+     ]
+    }
+   ],
+   "exact_ns": [
+    2289000,
+    1488500,
+    1983200,
+    1724500
+   ],
+   "scip_ns": [
+    197899400,
+    212078100,
+    217505600,
+    253302900
+   ],
+   "median_exact_ns": 1853850.0,
+   "median_scip_ns": 214791850.0
+  },
+  {
+   "case": "generated-2-2",
+   "exact": [
+    "24",
+    "24"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 24.0,
+       "dual": 24.0,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 24.0,
+       "dual": 24.0,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 24.0,
+       "dual": 24.0,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 24.0,
+       "dual": 24.0,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 24.0,
+       "dual": 24.0,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 24.0,
+       "dual": 24.0,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": 24.0,
+       "dual": 24.0,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 24.0,
+       "dual": 24.0,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "exact_ns": [
+    2641600,
+    1889300,
+    1678500,
+    1413400
+   ],
+   "scip_ns": [
+    64000900,
+    60443200,
+    44332200,
+    43301500
+   ],
+   "median_exact_ns": 1783900.0,
+   "median_scip_ns": 52387700.0
+  },
+  {
+   "case": "generated-4-0",
+   "exact": [
+    "-16",
+    "-68/5"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -16.000000000889983,
+       "dual": -16.000000000889983,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": -13.6,
+       "dual": -13.6,
+       "nodes": 4
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.899831982489559e-10,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -16.000000000889983,
+       "dual": -16.000000000889983,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": -13.6,
+       "dual": -13.6,
+       "nodes": 4
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.899831982489559e-10,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -16.000000000889983,
+       "dual": -16.000000000889983,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": -13.6,
+       "dual": -13.6,
+       "nodes": 4
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.899831982489559e-10,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -16.000000000889983,
+       "dual": -16.000000000889983,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": -13.6,
+       "dual": -13.6,
+       "nodes": 4
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      8.899831982489559e-10,
+      0.0
+     ]
+    }
+   ],
+   "exact_ns": [
+    2339700,
+    2069800,
+    4270500,
+    4245900
+   ],
+   "scip_ns": [
+    315123300,
+    299182700,
+    360347700,
+    333255000
+   ],
+   "median_exact_ns": 3292800.0,
+   "median_scip_ns": 324189150.0
+  },
+  {
+   "case": "generated-4-1",
+   "exact": [
+    "-96",
+    "-16/3"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -95.99999999999999,
+       "dual": -95.99999999999999,
+       "nodes": 2
+      },
+      {
+       "status": "optimal",
+       "primal": -5.3333333333333295,
+       "dual": -5.3333333333333295,
+       "nodes": 5
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.4210854715202004e-14,
+      3.552713678800501e-15
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -95.99999999999999,
+       "dual": -95.99999999999999,
+       "nodes": 2
+      },
+      {
+       "status": "optimal",
+       "primal": -5.3333333333333295,
+       "dual": -5.3333333333333295,
+       "nodes": 5
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.4210854715202004e-14,
+      3.552713678800501e-15
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -95.99999999999999,
+       "dual": -95.99999999999999,
+       "nodes": 2
+      },
+      {
+       "status": "optimal",
+       "primal": -5.3333333333333295,
+       "dual": -5.3333333333333295,
+       "nodes": 5
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.4210854715202004e-14,
+      3.552713678800501e-15
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -95.99999999999999,
+       "dual": -95.99999999999999,
+       "nodes": 2
+      },
+      {
+       "status": "optimal",
+       "primal": -5.3333333333333295,
+       "dual": -5.3333333333333295,
+       "nodes": 5
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      1.4210854715202004e-14,
+      3.552713678800501e-15
+     ]
+    }
+   ],
+   "exact_ns": [
+    7980500,
+    6916900,
+    6550300,
+    5790500
+   ],
+   "scip_ns": [
+    1384941000,
+    1361418200,
+    1326597700,
+    1264146500
+   ],
+   "median_exact_ns": 6733600.0,
+   "median_scip_ns": 1344007950.0
+  },
+  {
+   "case": "generated-4-2",
+   "exact": [
+    "-128",
+    "-272/3"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -128.0,
+       "dual": -128.0,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": -90.66666666666664,
+       "dual": -90.66666666666664,
+       "nodes": 4
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      2.842170943040401e-14
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -128.0,
+       "dual": -128.0,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": -90.66666666666664,
+       "dual": -90.66666666666664,
+       "nodes": 4
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      2.842170943040401e-14
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -128.0,
+       "dual": -128.0,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": -90.66666666666664,
+       "dual": -90.66666666666664,
+       "nodes": 4
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      2.842170943040401e-14
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -128.0,
+       "dual": -128.0,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": -90.66666666666664,
+       "dual": -90.66666666666664,
+       "nodes": 4
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      2.842170943040401e-14
+     ]
+    }
+   ],
+   "exact_ns": [
+    2485500,
+    2254500,
+    2967200,
+    2539300
+   ],
+   "scip_ns": [
+    331028900,
+    356885800,
+    334650900,
+    316155300
+   ],
+   "median_exact_ns": 2512400.0,
+   "median_scip_ns": 332839900.0
+  },
+  {
+   "case": "generated-8-0",
+   "exact": [
+    "-3448/17",
+    "91/10"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -202.8235294117647,
+       "dual": -202.8235294117647,
+       "nodes": 5
+      },
+      {
+       "status": "optimal",
+       "primal": 9.10000000000002,
+       "dual": 9.10000000000002,
+       "nodes": 13
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      1.9539925233402755e-14
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -202.8235294117647,
+       "dual": -202.8235294117647,
+       "nodes": 5
+      },
+      {
+       "status": "optimal",
+       "primal": 9.10000000000002,
+       "dual": 9.10000000000002,
+       "nodes": 13
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      1.9539925233402755e-14
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -202.8235294117647,
+       "dual": -202.8235294117647,
+       "nodes": 5
+      },
+      {
+       "status": "optimal",
+       "primal": 9.10000000000002,
+       "dual": 9.10000000000002,
+       "nodes": 13
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      1.9539925233402755e-14
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -202.8235294117647,
+       "dual": -202.8235294117647,
+       "nodes": 5
+      },
+      {
+       "status": "optimal",
+       "primal": 9.10000000000002,
+       "dual": 9.10000000000002,
+       "nodes": 13
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      1.9539925233402755e-14
+     ]
+    }
+   ],
+   "exact_ns": [
+    20164400,
+    15321400,
+    18834300,
+    16332200
+   ],
+   "scip_ns": [
+    1922379100,
+    1960273900,
+    1897983100,
+    1801782800
+   ],
+   "median_exact_ns": 17583250.0,
+   "median_scip_ns": 1910181100.0
+  },
+  {
+   "case": "generated-8-1",
+   "exact": [
+    "799/18",
+    "1440/11"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": 8.50943396226415,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 130.9090909090909,
+       "dual": 130.9090909090909,
+       "nodes": 3
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      null,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": 8.50943396226415,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 130.9090909090909,
+       "dual": 130.9090909090909,
+       "nodes": 3
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      null,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": 8.50943396226415,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 130.9090909090909,
+       "dual": 130.9090909090909,
+       "nodes": 3
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      null,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": 8.50943396226415,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 130.9090909090909,
+       "dual": 130.9090909090909,
+       "nodes": 3
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      null,
+      0.0
+     ]
+    }
+   ],
+   "exact_ns": [
+    19796300,
+    19568500,
+    21930000,
+    20879600
+   ],
+   "scip_ns": [
+    2915305200,
+    2953088700,
+    3016900800,
+    3037312000
+   ],
+   "median_exact_ns": 20337950.0,
+   "median_scip_ns": 2984994750.0
+  },
+  {
+   "case": "generated-8-2",
+   "exact": [
+    "-1334/11",
+    "564/13"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": -168.80970624235005,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 43.38461538461539,
+       "dual": 43.38461538461539,
+       "nodes": 6
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      null,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": -128.4315166737408,
+       "nodes": 3
+      },
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": 70.64992774566474,
+       "nodes": 2
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      null,
+      null
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": -168.80970624235005,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 43.38461538461539,
+       "dual": 43.38461538461539,
+       "nodes": 6
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      null,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": -168.80970624235005,
+       "nodes": 1
+      },
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": 70.64992774566474,
+       "nodes": 2
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      null,
+      null
+     ]
+    }
+   ],
+   "exact_ns": [
+    18879800,
+    15595400,
+    19538600,
+    19791000
+   ],
+   "scip_ns": [
+    3972907000,
+    4009499500,
+    3870148100,
+    3113883100
+   ],
+   "median_exact_ns": 19209200.0,
+   "median_scip_ns": 3921527550.0
+  },
+  {
+   "case": "generated-16-0",
+   "exact": [
+    "-6174/41",
+    "177"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": -393.91398016212116,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 177.0,
+       "dual": 177.0,
+       "nodes": 33
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      null,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": -393.91398016212116,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 177.0,
+       "dual": 177.0,
+       "nodes": 33
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      null,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": -393.91398016212116,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 177.0,
+       "dual": 177.0,
+       "nodes": 33
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      null,
+      0.0
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": -393.91398016212116,
+       "nodes": 1
+      },
+      {
+       "status": "optimal",
+       "primal": 177.0,
+       "dual": 177.0,
+       "nodes": 33
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      null,
+      0.0
+     ]
+    }
+   ],
+   "exact_ns": [
+    63949300,
+    58944700,
+    64474900,
+    48338100
+   ],
+   "scip_ns": [
+    2614561400,
+    2931553700,
+    3056788600,
+    2810325100
+   ],
+   "median_exact_ns": 61447000.0,
+   "median_scip_ns": 2870939400.0
+  },
+  {
+   "case": "generated-16-1",
+   "exact": [
+    "-5005/17",
+    "577/15"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -294.4117647058824,
+       "dual": -294.4117647058824,
+       "nodes": 27
+      },
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": 349.7313432835821,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      null
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -294.4117647058824,
+       "dual": -294.4117647058824,
+       "nodes": 27
+      },
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": 349.7313432835821,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      null
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "timelimit",
+       "primal": -209.0,
+       "dual": -298.76513761467885,
+       "nodes": 15
+      },
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": 349.7313432835821,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      85.41176470588238,
+      null
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -294.4117647058824,
+       "dual": -294.4117647058824,
+       "nodes": 27
+      },
+      {
+       "status": "timelimit",
+       "primal": null,
+       "dual": 349.7313432835821,
+       "nodes": 1
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      null
+     ]
+    }
+   ],
+   "exact_ns": [
+    27589200,
+    34754600,
+    35407300,
+    39903300
+   ],
+   "scip_ns": [
+    3000169200,
+    2933565300,
+    4014640800,
+    3917018700
+   ],
+   "median_exact_ns": 35080950.0,
+   "median_scip_ns": 3458593950.0
+  },
+  {
+   "case": "generated-16-2",
+   "exact": [
+    "-87",
+    "14619/40"
+   ],
+   "trials": [
+    {
+     "scip": [
+      {
+       "status": "timelimit",
+       "primal": -87.0,
+       "dual": -99.96352583586608,
+       "nodes": 13
+      },
+      {
+       "status": "optimal",
+       "primal": 365.47499999999997,
+       "dual": 365.47499999999997,
+       "nodes": 12
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      12.96352583586608,
+      5.684341886080802e-14
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -87.0,
+       "dual": -87.0,
+       "nodes": 14
+      },
+      {
+       "status": "optimal",
+       "primal": 365.47499999999997,
+       "dual": 365.47499999999997,
+       "nodes": 12
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      5.684341886080802e-14
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -87.0,
+       "dual": -87.0,
+       "nodes": 14
+      },
+      {
+       "status": "optimal",
+       "primal": 365.47499999999997,
+       "dual": 365.47499999999997,
+       "nodes": 12
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      5.684341886080802e-14
+     ]
+    },
+    {
+     "scip": [
+      {
+       "status": "optimal",
+       "primal": -87.0,
+       "dual": -87.0,
+       "nodes": 14
+      },
+      {
+       "status": "optimal",
+       "primal": 365.47499999999997,
+       "dual": 365.47499999999997,
+       "nodes": 12
+      }
+     ],
+     "max_endpoint_discrepancy": [
+      0.0,
+      5.684341886080802e-14
+     ]
+    }
+   ],
+   "exact_ns": [
+    45176400,
+    59494500,
+    52612900,
+    56056500
+   ],
+   "scip_ns": [
+    2184156700,
+    2129910400,
+    2220008000,
+    2038624400
+   ],
+   "median_exact_ns": 54334700.0,
+   "median_scip_ns": 2157033550.0
+  }
+ ]
+}

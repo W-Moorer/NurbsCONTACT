@@ -1,5 +1,7 @@
 # 承载区出现时的罚刚度分摊
 
+论文对照复核。删除浅区的实验测量罚力律的切换敏感性。逐齿刚度不同时，等深对称势会丢失齿间分摊差异。基于 2024 年论文方程的替代方向见[载荷可达范围](attainable-range.md)。
+
 冻结的两种 CPU 方法都把每个正深度区的弹性载荷除以正深度区数。独立弹簧累加则保留各区完整刚度。两者在一个有效区上相同，四个同深区并联时总力分别为单区的 1 倍和 4 倍。连续压力场和面积加权的接触势给出了不同的物理模型。本文研究分区深度罚力在换区时怎样同时控制单区标定、连续性和能量一致性。已有研究用光滑范数近似最大值；本文的结论是接触标定条件的冲突、显式放宽量及其可测代价。[压力场接触](https://arxiv.org/abs/1904.11433) · [面积加权接触势](https://arxiv.org/abs/2307.15908) · [范数聚合](https://pure.tudelft.nl/ws/portalfiles/portal/9821531/postprint.pdf)
 
 ## 输入、要求和证明
@@ -18,7 +20,7 @@ Xu 和 Barbič 按接触法向及力矩方向调整刚度，以控制六自由�
 
 对 $k=1.6\times10^8$ N/m 的两并联深度做一次矩形加载卸载，角点为 (0,0)、(20,0)、(20,5)、(0,5) µm。共享律闭合路径做功 0.015 J，深度加权为 0.007843 J，独立弹簧和连续势的绝对积分残差均低于 $6\times10^{-18}$ J。另在非对称和并列最大深度处用中心差分计算势梯度，最大归一化偏差为 $5.59\times10^{-11}$。力律替换相对原 STEP 共享模型的单帧轴矩最大变化达到 193.14 N·m。该值体现明显的载荷重分配。真实齿刚度、不同齿对的弹性耦合和全机构机械功还需材料或实测数据；冻结动力学继续使用原有共享法。
 
-## Manuscript text
+## English description of the measured result
 
 We identify a discontinuity in count-normalized patch stiffness and isolate its contribution to shaft torque on identical STEP contact regions. Exact equal-depth calibration, zero-depth deletion, and a nonnegative conservative response force the depth potential to depend only on the maximum penetration, which precludes differentiability at positive ties. A power-norm potential relaxes calibration by a prescribed amount while preserving single-patch response and continuous patch entry. With at most four patches and a 5% allowance, the maximum torque sensitivity to removing the shallowest patch decreased from 89.94 to 4.54 N·m across the multipatch reducer poses. The alternative also changed the nominal torque distribution, which requires independent mechanical calibration.
 

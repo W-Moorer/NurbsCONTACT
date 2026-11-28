@@ -1,5 +1,7 @@
 # 有限平底从动件下的承载弧识别和逐弧峰值
 
+论文对照复核。Dhande 与 Rajaram 的表 2 已经计算这组等宽凸轮的解析位移；51 个姿态均为一致性验证。有限工作面上相切与重合的保证另见下文。[论文对照总表](../README.md)
+
 给定一个静态姿态，有限采样可以给出若干受压点；当接触区窄于采样间距时，同一查询可能返回零或低估侵入峰值。本方法在有限宽平底工作面上给出**每一条严格受压弧、弧内见证参数，以及逐弧法向压入上确界的包围区间**。接触轮廓来自输入几何。曲线求交和根隔离均已有成熟方法。Sederberg 和 Nishita 研究了 Bézier 裁剪，Xiao 等研究了直线与曲线或曲面的全交点，Dhande 和 Rajaram 给出了等宽凸轮族的解析位移。本项目研究有限工作面、承载连通性和力误差界的联合计算。[曲线裁剪](https://doi.org/10.1016/0010-4485(90)90039-F) · [直线与曲线求交](https://arxiv.org/abs/1902.01814) · [等宽凸轮原文](https://citeseerx.ist.psu.edu/document?doi=e8e3c38ff1d1e409f44a58886669295db63b14a9&repid=rep1&type=pdf)
 
 ## 输入契约与结果
@@ -18,7 +20,7 @@
 - **非圆等宽凸轮。** 从 Dhande 和 Rajaram 的 Type I 参数族选取 $a,b,c,d=(5,4,3,2)$ mm，使六段圆弧可由有理控制点精确表示。按 7° 的增量从 3° 至 353° 取 51 个姿态，固定工作面高度 3.5 mm。独立使用原文表 2 的分段运动学公式，32 个有载和 19 个无载姿态均与计算相符，逐帧包围解析峰值。这是该公开参数族上的单独设置。[对应角度、解析值与包围](results.json)
 - **窄区、重根和有限板边。** 构造已知严格正区宽度为 $2^{-38}$ 的多项式曲线，峰值为 $2^{-78}$。每段均匀取 16、96、384 和 4,096 个子区间时，所有节点均漏掉该正弧；证书识别一个连通区且包围精确峰值。将两根合并成相切点时没有正弧；将相切点两侧翻转为正深度时得到两个被零点隔开的受压区。半径 5 的圆受限于 $3<x<4, y>0$ 时，峰值上确界精确为 4，整圆支撑给出的 5 超出了有效工作面。另检查共线段和全圆周连通情形。[解析构造与断言](../../../../benchmarks/aes/check_profile_contacts.py)
 
-## Manuscript text
+## English description of the measured result
 
 For an extruded rational profile against a flat follower with a finite working footprint, we compute every strictly loaded profile arc and enclose its supremal penetration. Joint isolation of footprint crossings and depth stationary points handles tangencies, coincident boundaries, and the periodic seam. The resulting force enclosures contained independent analytical values at all 69 eccentric-cam poses and the depth enclosures matched all 51 configurations of a noncircular constant-breadth cam. At the same eccentric-cam poses, the archived mesh and compiled-CAD controls exhibited maximum normal-force errors of 0.267 and 4.472 N, respectively. The certificate concerns the supplied profile and fixed pose.
 

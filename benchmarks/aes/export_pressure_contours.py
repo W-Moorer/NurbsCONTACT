@@ -55,6 +55,33 @@ def controls(edge):
     return arcs
 
 
+def annular_end_face(path):
+    """Export the upper planar face of the archived 10/8 mm annulus for metrology."""
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    from OCP.GeomAbs import GeomAbs_Plane
+
+    body = solid(path, [0] * 7)
+    planar = []
+    for shape in explore(body, TopAbs_FACE):
+        face = TopoDS.Face_s(shape)
+        surface = BRepAdaptor_Surface(face)
+        if surface.GetType() == GeomAbs_Plane:
+            planar.append((surface.Plane().Location().Z(), face))
+    if len(planar) != 2:
+        raise ValueError("Expected the two planar end faces of the inspection ring")
+    _, face = max(planar, key=lambda pair: pair[0])
+    edges = []
+    row = []
+    for i, shape in enumerate(explore(face, TopAbs_EDGE), 1):
+        edge = TopoDS.Edge_s(shape)
+        row.append(i if edge.Orientation() == TopAbs_FORWARD else -i)
+        edges.append(dict(id=i, spans=controls(edge)))
+    if len(edges) != 2:
+        raise ValueError("Expected inner and outer circular edges")
+    return dict(occt_binding=OCP.__version__, step_sha256=digest(path),
+                region=dict(center_mm=[-1, -2, 0], face_edges=[row], edges=edges))
+
+
 def extract(a, b):
     op = BRepAlgoAPI_Common()
     args, tools = TopTools_ListOfShape(), TopTools_ListOfShape()
