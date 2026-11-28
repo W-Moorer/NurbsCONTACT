@@ -1,0 +1,791 @@
+{
+ "p": 57,
+ "max_components": 4,
+ "calibration_allowance": 0.05,
+ "equal_depth_four_ratio": 1.0498443419391628,
+ "depth_loop_m": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   2e-05,
+   0.0
+  ],
+  [
+   2e-05,
+   5e-06
+  ],
+  [
+   0.0,
+   5e-06
+  ],
+  [
+   0.0,
+   0.0
+  ]
+ ],
+ "loop_work_J": {
+  "shared": 0.014999999999999998,
+  "sum": -5.637851296924623e-18,
+  "depth-weighted": 0.007843435634373017,
+  "power": -5.637851296924623e-18
+ },
+ "normalized_gradient_errors": [
+  1.574520069880236e-11,
+  1.3625225392388527e-11,
+  5.588589636554288e-11
+ ],
+ "rows": [
+  {
+   "stage": 1,
+   "step": 271,
+   "regions": 2,
+   "shallow_depth_m": 9.151469430661072e-06,
+   "common_jump_limit_Nm": -41.29112582665541,
+   "own_shallow_share_Nm": 41.27902827525452,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 82.57015410190994,
+     "finite_omission_Nm": -0.01209755140089186,
+     "sum_normal_N": 1464.4091195071092
+    },
+    "sum": {
+     "shaft_Nm": 165.14030820381987,
+     "finite_omission_Nm": 82.55805655050904,
+     "sum_normal_N": 2928.8182390142183
+    },
+    "depth-weighted": {
+     "shaft_Nm": 82.57015553941955,
+     "finite_omission_Nm": -0.012096113891267635,
+     "sum_normal_N": 1464.4091401841788
+    },
+    "power": {
+     "shaft_Nm": 84.60297397752905,
+     "finite_omission_Nm": 2.0207223242182337,
+     "sum_normal_N": 1500.4615839795194
+    }
+   }
+  },
+  {
+   "stage": 1,
+   "step": 1891,
+   "regions": 2,
+   "shallow_depth_m": 9.491226496996773e-06,
+   "common_jump_limit_Nm": -48.88023418792057,
+   "own_shallow_share_Nm": 42.07215276247261,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 90.95238695039319,
+     "finite_omission_Nm": -6.808081425447959,
+     "sum_normal_N": 1626.1939484969112
+    },
+    "sum": {
+     "shaft_Nm": 181.90477390078638,
+     "finite_omission_Nm": 84.14430552494522,
+     "sum_normal_N": 3252.3878969938223
+    },
+    "depth-weighted": {
+     "shaft_Nm": 91.40284611277481,
+     "finite_omission_Nm": -6.357622263066332,
+     "sum_normal_N": 1633.3131897091248
+    },
+    "power": {
+     "shaft_Nm": 97.76850993331398,
+     "finite_omission_Nm": 0.008041557472829357,
+     "sum_normal_N": 1733.9522245075896
+    }
+   }
+  },
+  {
+   "stage": 1,
+   "step": 5077,
+   "regions": 2,
+   "shallow_depth_m": 8.240968094504569e-06,
+   "common_jump_limit_Nm": -37.18040353790926,
+   "own_shallow_share_Nm": 37.17203837787684,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 74.3524419157861,
+     "finite_omission_Nm": -0.008365160032418828,
+     "sum_normal_N": 1318.6693181104329
+    },
+    "sum": {
+     "shaft_Nm": 148.7048838315722,
+     "finite_omission_Nm": 74.34407675575368,
+     "sum_normal_N": 2637.3386362208657
+    },
+    "depth-weighted": {
+     "shaft_Nm": 74.35244264164406,
+     "finite_omission_Nm": -0.0083644341744602,
+     "sum_normal_N": 1318.669328039094
+    },
+    "power": {
+     "shaft_Nm": 76.18294299400168,
+     "finite_omission_Nm": 1.8221359181831644,
+     "sum_normal_N": 1351.1337968551265
+    }
+   }
+  },
+  {
+   "stage": 1,
+   "step": 14653,
+   "regions": 1,
+   "shallow_depth_m": 8.284993466315202e-06,
+   "common_jump_limit_Nm": 0.0,
+   "own_shallow_share_Nm": 74.74271280835893,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 74.74271280835893,
+     "finite_omission_Nm": 74.74271280835893,
+     "sum_normal_N": 1325.5989546104324
+    },
+    "sum": {
+     "shaft_Nm": 74.74271280835893,
+     "finite_omission_Nm": 74.74271280835893,
+     "sum_normal_N": 1325.5989546104324
+    },
+    "depth-weighted": {
+     "shaft_Nm": 74.74271280835893,
+     "finite_omission_Nm": 74.74271280835893,
+     "sum_normal_N": 1325.5989546104324
+    },
+    "power": {
+     "shaft_Nm": 74.74271280835893,
+     "finite_omission_Nm": 74.74271280835893,
+     "sum_normal_N": 1325.5989546104324
+    }
+   }
+  },
+  {
+   "stage": 1,
+   "step": 25171,
+   "regions": 2,
+   "shallow_depth_m": 6.246654306512694e-06,
+   "common_jump_limit_Nm": -28.18843873676147,
+   "own_shallow_share_Nm": 28.176070959767294,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 56.36450969652876,
+     "finite_omission_Nm": -0.012367776994175017,
+     "sum_normal_N": 999.6675144000974
+    },
+    "sum": {
+     "shaft_Nm": 112.72901939305753,
+     "finite_omission_Nm": 56.35214191953459,
+     "sum_normal_N": 1999.3350288001948
+    },
+    "depth-weighted": {
+     "shaft_Nm": 56.36451220586188,
+     "finite_omission_Nm": -0.012365267661060386,
+     "sum_normal_N": 999.6675555519057
+    },
+    "power": {
+     "shaft_Nm": 57.752165005110164,
+     "finite_omission_Nm": 1.375287531587226,
+     "sum_normal_N": 1024.2784493722052
+    }
+   }
+  },
+  {
+   "stage": 1,
+   "step": 34981,
+   "regions": 2,
+   "shallow_depth_m": 7.575015223480147e-06,
+   "common_jump_limit_Nm": -34.17343601469849,
+   "own_shallow_share_Nm": 34.16820328328447,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 68.34163929798297,
+     "finite_omission_Nm": -0.005232731414018588,
+     "sum_normal_N": 1212.0644155785756
+    },
+    "sum": {
+     "shaft_Nm": 136.68327859596593,
+     "finite_omission_Nm": 68.33640656656894,
+     "sum_normal_N": 2424.128831157151
+    },
+    "depth-weighted": {
+     "shaft_Nm": 68.34163956556259,
+     "finite_omission_Nm": -0.005232463834389023,
+     "sum_normal_N": 1212.0644187479602
+    },
+    "power": {
+     "shaft_Nm": 70.02415535435141,
+     "finite_omission_Nm": 1.6772833249544306,
+     "sum_normal_N": 1241.9043753880187
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 13,
+   "regions": 3,
+   "shallow_depth_m": 7.322249105744157e-06,
+   "common_jump_limit_Nm": -66.26343544326484,
+   "own_shallow_share_Nm": 24.27235848218157,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 156.79922936871125,
+     "finite_omission_Nm": -41.99107696108328,
+     "sum_normal_N": 2528.6430923167864
+    },
+    "sum": {
+     "shaft_Nm": 470.3976881061338,
+     "finite_omission_Nm": 72.8170754465447,
+     "sum_normal_N": 7585.929276950359
+    },
+    "depth-weighted": {
+     "shaft_Nm": 179.3352144908013,
+     "finite_omission_Nm": -19.455127630825743,
+     "sum_normal_N": 2892.80586729059
+    },
+    "power": {
+     "shaft_Nm": 203.6859875604291,
+     "finite_omission_Nm": 3.2882977631608666e-23,
+     "sum_normal_N": 3286.142776724242
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 16,
+   "regions": 4,
+   "shallow_depth_m": 9.290390282463356e-07,
+   "common_jump_limit_Nm": -92.25400385732382,
+   "own_shallow_share_Nm": 2.3137582587555925,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 279.07576983072704,
+     "finite_omission_Nm": -89.94024559856824,
+     "sum_normal_N": 4549.347582072624
+    },
+    "sum": {
+     "shaft_Nm": 1116.3030793229082,
+     "finite_omission_Nm": 9.25503303502237,
+     "sum_normal_N": 18197.390328290498
+    },
+    "depth-weighted": {
+     "shaft_Nm": 409.18497203006655,
+     "finite_omission_Nm": -3.2937518104622945,
+     "sum_normal_N": 6636.352262708582
+    },
+    "power": {
+     "shaft_Nm": 472.2140386703136,
+     "finite_omission_Nm": 1.618014193045154e-93,
+     "sum_normal_N": 7622.8098401627885
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 2741,
+   "regions": 3,
+   "shallow_depth_m": 2.699044696274327e-06,
+   "common_jump_limit_Nm": -64.85147799128895,
+   "own_shallow_share_Nm": 8.94896002310735,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 138.65191600568522,
+     "finite_omission_Nm": -55.902517968181584,
+     "sum_normal_N": 2236.425199179207
+    },
+    "sum": {
+     "shaft_Nm": 415.95574801705567,
+     "finite_omission_Nm": 26.84688006932205,
+     "sum_normal_N": 6709.275597537622
+    },
+    "depth-weighted": {
+     "shaft_Nm": 183.75984215526086,
+     "finite_omission_Nm": -10.794613793948479,
+     "sum_normal_N": 2964.4849050933426
+    },
+    "power": {
+     "shaft_Nm": 199.34525184252473,
+     "finite_omission_Nm": 5.757327562114746e-47,
+     "sum_normal_N": 3215.986606527396
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 9317,
+   "regions": 3,
+   "shallow_depth_m": 2.2160331192253176e-06,
+   "common_jump_limit_Nm": -67.12802132547438,
+   "own_shallow_share_Nm": 7.348007792423073,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 141.60405044337182,
+     "finite_omission_Nm": -59.7800135330513,
+     "sum_normal_N": 2284.1501556219027
+    },
+    "sum": {
+     "shaft_Nm": 424.8121513301155,
+     "finite_omission_Nm": 22.04402337726922,
+     "sum_normal_N": 6852.450466865708
+    },
+    "depth-weighted": {
+     "shaft_Nm": 192.10452090265528,
+     "finite_omission_Nm": -9.27956552156515,
+     "sum_normal_N": 3099.179308797755
+    },
+    "power": {
+     "shaft_Nm": 206.34305372496902,
+     "finite_omission_Nm": 1.3813180743533555e-52,
+     "sum_normal_N": 3328.928692642364
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 12,
+   "regions": 3,
+   "shallow_depth_m": 3.25557660367715e-07,
+   "common_jump_limit_Nm": -7.853032847492119,
+   "own_shallow_share_Nm": 1.0777286523222755,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 16.78379434730651,
+     "finite_omission_Nm": -6.775304195169843,
+     "sum_normal_N": 270.6250826201225
+    },
+    "sum": {
+     "shaft_Nm": 50.35138304191953,
+     "finite_omission_Nm": 3.233185956966827,
+     "sum_normal_N": 811.8752478603674
+    },
+    "depth-weighted": {
+     "shaft_Nm": 22.25500523347614,
+     "finite_omission_Nm": -1.3040932680817827,
+     "sum_normal_N": 358.86139911402347
+    },
+    "power": {
+     "shaft_Nm": 24.139099798211603,
+     "finite_omission_Nm": 5.740181737488196e-48,
+     "sum_normal_N": 389.24564288942753
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 15,
+   "regions": 4,
+   "shallow_depth_m": 9.597572945123557e-06,
+   "common_jump_limit_Nm": -84.96785465666886,
+   "own_shallow_share_Nm": 23.89523156801943,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 278.79879553802607,
+     "finite_omission_Nm": -61.072623088649436,
+     "sum_normal_N": 4526.81478250257
+    },
+    "sum": {
+     "shaft_Nm": 1115.1951821521043,
+     "finite_omission_Nm": 95.58092627207772,
+     "sum_normal_N": 18107.25913001028
+    },
+    "depth-weighted": {
+     "shaft_Nm": 392.25891811639974,
+     "finite_omission_Nm": -27.491665388314765,
+     "sum_normal_N": 6342.862532791365
+    },
+    "power": {
+     "shaft_Nm": 469.20878669642076,
+     "finite_omission_Nm": 1.416878649141326e-36,
+     "sum_normal_N": 7574.658047656629
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 17,
+   "regions": 3,
+   "shallow_depth_m": 2.0250978671619986e-05,
+   "common_jump_limit_Nm": -120.56902056890262,
+   "own_shallow_share_Nm": 63.89907302611443,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 305.0371141639197,
+     "finite_omission_Nm": -56.669947542788194,
+     "sum_normal_N": 4971.496111868253
+    },
+    "sum": {
+     "shaft_Nm": 915.1113424917589,
+     "finite_omission_Nm": 191.6972190783433,
+     "sum_normal_N": 14914.488335604761
+    },
+    "depth-weighted": {
+     "shaft_Nm": 324.77257352456206,
+     "finite_omission_Nm": -36.93444692505645,
+     "sum_normal_N": 5272.968436447467
+    },
+    "power": {
+     "shaft_Nm": 370.6094534241951,
+     "finite_omission_Nm": 4.0451813277103147e-13,
+     "sum_normal_N": 5980.871763679166
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 2740,
+   "regions": 3,
+   "shallow_depth_m": 7.097264092531521e-06,
+   "common_jump_limit_Nm": -61.764834939607645,
+   "own_shallow_share_Nm": 23.524378181034084,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 147.0540480602494,
+     "finite_omission_Nm": -38.24045675857357,
+     "sum_normal_N": 2371.4152613213887
+    },
+    "sum": {
+     "shaft_Nm": 441.1621441807481,
+     "finite_omission_Nm": 70.57313454310226,
+     "sum_normal_N": 7114.245783964167
+    },
+    "depth-weighted": {
+     "shaft_Nm": 166.98292551785607,
+     "finite_omission_Nm": -18.311609753321783,
+     "sum_normal_N": 2693.44511747983
+    },
+    "power": {
+     "shaft_Nm": 189.85767797908102,
+     "finite_omission_Nm": 2.742183542628657e-22,
+     "sum_normal_N": 3062.9367295611273
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 2742,
+   "regions": 2,
+   "shallow_depth_m": 1.8480909524355108e-05,
+   "common_jump_limit_Nm": -91.72441175448209,
+   "own_shallow_share_Nm": 91.58643288156973,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 183.31084463605183,
+     "finite_omission_Nm": -0.1379788729123561,
+     "sum_normal_N": 2957.1409912985846
+    },
+    "sum": {
+     "shaft_Nm": 366.62168927210365,
+     "finite_omission_Nm": 183.17286576313947,
+     "sum_normal_N": 5914.281982597169
+    },
+    "depth-weighted": {
+     "shaft_Nm": 183.31085375647316,
+     "finite_omission_Nm": -0.13796975249101706,
+     "sum_normal_N": 2957.141004219005
+    },
+    "power": {
+     "shaft_Nm": 187.82426523039265,
+     "finite_omission_Nm": 4.375441721428501,
+     "sum_normal_N": 3029.94320147683
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 9316,
+   "regions": 3,
+   "shallow_depth_m": 6.92364535034542e-06,
+   "common_jump_limit_Nm": -64.58764600794274,
+   "own_shallow_share_Nm": 22.95067784248218,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 152.12596985836763,
+     "finite_omission_Nm": -41.63696816546055,
+     "sum_normal_N": 2453.2784601726657
+    },
+    "sum": {
+     "shaft_Nm": 456.377909575103,
+     "finite_omission_Nm": 68.85203352744654,
+     "sum_normal_N": 7359.835380517997
+    },
+    "depth-weighted": {
+     "shaft_Nm": 174.96170178378492,
+     "finite_omission_Nm": -18.80126900094455,
+     "sum_normal_N": 2822.2454942870386
+    },
+    "power": {
+     "shaft_Nm": 198.53471343171938,
+     "finite_omission_Nm": 5.859347904796726e-24,
+     "sum_normal_N": 3202.9860744000225
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 9318,
+   "regions": 2,
+   "shallow_depth_m": 1.9201540811889996e-05,
+   "common_jump_limit_Nm": -95.30080474566132,
+   "own_shallow_share_Nm": 95.15406066341774,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 190.45486540907905,
+     "finite_omission_Nm": -0.14674408224358615,
+     "sum_normal_N": 3072.4328235544795
+    },
+    "sum": {
+     "shaft_Nm": 380.9097308181581,
+     "finite_omission_Nm": 190.30812132683548,
+     "sum_normal_N": 6144.865647108959
+    },
+    "depth-weighted": {
+     "shaft_Nm": 190.4548743067483,
+     "finite_omission_Nm": -0.14673518457435364,
+     "sum_normal_N": 3072.432834850194
+    },
+    "power": {
+     "shaft_Nm": 195.14415863474724,
+     "finite_omission_Nm": 4.542549143424594,
+     "sum_normal_N": 3148.073417234529
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 25000,
+   "regions": 3,
+   "shallow_depth_m": 1.642652214438229e-05,
+   "common_jump_limit_Nm": -54.368844773744854,
+   "own_shallow_share_Nm": 54.35175831543922,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 163.08944786292892,
+     "finite_omission_Nm": -0.017086458305616503,
+     "sum_normal_N": 2631.5753542502757
+    },
+    "sum": {
+     "shaft_Nm": 489.2683435887868,
+     "finite_omission_Nm": 163.05527494631767,
+     "sum_normal_N": 7894.726062750827
+    },
+    "depth-weighted": {
+     "shaft_Nm": 163.0899364265869,
+     "finite_omission_Nm": -0.017297847542820932,
+     "sum_normal_N": 2631.581484687846
+    },
+    "power": {
+     "shaft_Nm": 169.5052685456634,
+     "finite_omission_Nm": 2.364810587325458,
+     "sum_normal_N": 2734.994328698968
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 37500,
+   "regions": 2,
+   "shallow_depth_m": 1.4684066410853115e-05,
+   "common_jump_limit_Nm": -72.87203783024324,
+   "own_shallow_share_Nm": 72.78943548572299,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 145.66147331596625,
+     "finite_omission_Nm": -0.08260234452025372,
+     "sum_normal_N": 2349.5229656812135
+    },
+    "sum": {
+     "shaft_Nm": 291.3229466319325,
+     "finite_omission_Nm": 145.57887097144598,
+     "sum_normal_N": 4699.045931362427
+    },
+    "depth-weighted": {
+     "shaft_Nm": 145.66147585922678,
+     "finite_omission_Nm": -0.08259980125971822,
+     "sum_normal_N": 2349.522967908503
+    },
+    "power": {
+     "shaft_Nm": 149.24766621006037,
+     "finite_omission_Nm": 3.503590549573886,
+     "sum_normal_N": 2407.3661545131517
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 271,
+   "regions": 3,
+   "shallow_depth_m": 1.5412173203034652e-05,
+   "common_jump_limit_Nm": -51.12731527803754,
+   "own_shallow_share_Nm": 50.82951186962834,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 153.08414242570345,
+     "finite_omission_Nm": -0.2978034084092016,
+     "sum_normal_N": 2470.484501146064
+    },
+    "sum": {
+     "shaft_Nm": 459.2524272771103,
+     "finite_omission_Nm": 152.48853560888503,
+     "sum_normal_N": 7411.453503438192
+    },
+    "depth-weighted": {
+     "shaft_Nm": 153.0848067109531,
+     "finite_omission_Nm": -0.29731506185999024,
+     "sum_normal_N": 2470.4907878571357
+    },
+    "power": {
+     "shaft_Nm": 159.1157989295467,
+     "finite_omission_Nm": 1.958911608251313,
+     "sum_normal_N": 2567.574846560124
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 1891,
+   "regions": 3,
+   "shallow_depth_m": 1.4043844263989219e-05,
+   "common_jump_limit_Nm": -78.8551872328763,
+   "own_shallow_share_Nm": 46.54817366905409,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 204.2585481348067,
+     "finite_omission_Nm": -32.30701356382222,
+     "sum_normal_N": 3293.8313733951477
+    },
+    "sum": {
+     "shaft_Nm": 612.7756444044201,
+     "finite_omission_Nm": 139.64452100716227,
+     "sum_normal_N": 9881.494120185444
+    },
+    "depth-weighted": {
+     "shaft_Nm": 214.526147489569,
+     "finite_omission_Nm": -22.039505675785346,
+     "sum_normal_N": 3460.1765768125824
+    },
+    "power": {
+     "shaft_Nm": 242.39354960243074,
+     "finite_omission_Nm": 6.862219242615892e-12,
+     "sum_normal_N": 3911.216599310616
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 5077,
+   "regions": 3,
+   "shallow_depth_m": 2.6191623104980115e-06,
+   "common_jump_limit_Nm": -41.15469091602309,
+   "own_shallow_share_Nm": 8.3783131284903,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 90.68769496053648,
+     "finite_omission_Nm": -32.77637778753279,
+     "sum_normal_N": 1467.239851175821
+    },
+    "sum": {
+     "shaft_Nm": 272.0630848816094,
+     "finite_omission_Nm": 25.1349393854709,
+     "sum_normal_N": 4401.719553527463
+    },
+    "depth-weighted": {
+     "shaft_Nm": 114.10264135987222,
+     "finite_omission_Nm": -9.361430893533726,
+     "sum_normal_N": 1841.6396077757558
+    },
+    "power": {
+     "shaft_Nm": 126.50362114517031,
+     "finite_omission_Nm": 7.629612067446529e-37,
+     "sum_normal_N": 2040.3515060184943
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 14653,
+   "regions": 3,
+   "shallow_depth_m": 4.559550079140766e-06,
+   "common_jump_limit_Nm": -47.55777037212855,
+   "own_shallow_share_Nm": 14.574686045101714,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 109.69022678935883,
+     "finite_omission_Nm": -32.983084327026845,
+     "sum_normal_N": 1777.3421557295428
+    },
+    "sum": {
+     "shaft_Nm": 329.07068036807647,
+     "finite_omission_Nm": 43.72405813530514,
+     "sum_normal_N": 5332.026467188629
+    },
+    "depth-weighted": {
+     "shaft_Nm": 129.1350703743198,
+     "finite_omission_Nm": -13.53823942231796,
+     "sum_normal_N": 2086.2062867636946
+    },
+    "power": {
+     "shaft_Nm": 146.1857252693266,
+     "finite_omission_Nm": 8.120076486384596e-27,
+     "sum_normal_N": 2357.903959115486
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 25171,
+   "regions": 3,
+   "shallow_depth_m": 1.127772993094487e-05,
+   "common_jump_limit_Nm": -41.30434229286382,
+   "own_shallow_share_Nm": 36.715422815239364,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 119.32410740096702,
+     "finite_omission_Nm": -4.588919477624458,
+     "sum_normal_N": 1933.7907540970377
+    },
+    "sum": {
+     "shaft_Nm": 357.97232220290107,
+     "finite_omission_Nm": 110.14626844571809,
+     "sum_normal_N": 5801.372262291114
+    },
+    "depth-weighted": {
+     "shaft_Nm": 119.6310634529838,
+     "finite_omission_Nm": -4.28195880592218,
+     "sum_normal_N": 1938.1171156695393
+    },
+    "power": {
+     "shaft_Nm": 126.98681985796887,
+     "finite_omission_Nm": 0.023564827428958116,
+     "sum_normal_N": 2048.100357199392
+    }
+   }
+  },
+  {
+   "stage": 2,
+   "step": 34981,
+   "regions": 3,
+   "shallow_depth_m": 1.1651429470666804e-05,
+   "common_jump_limit_Nm": -58.011229025110026,
+   "own_shallow_share_Nm": 38.60289314473458,
+   "policies": {
+    "shared": {
+     "shaft_Nm": 154.62535119495462,
+     "finite_omission_Nm": -19.408335880375457,
+     "sum_normal_N": 2493.2192452374734
+    },
+    "sum": {
+     "shaft_Nm": 463.8760535848639,
+     "finite_omission_Nm": 115.80867943420374,
+     "sum_normal_N": 7479.657735712421
+    },
+    "depth-weighted": {
+     "shaft_Nm": 159.5217279576496,
+     "finite_omission_Nm": -14.51200255490265,
+     "sum_normal_N": 2572.560392269655
+    },
+    "power": {
+     "shaft_Nm": 178.3200727982374,
+     "finite_omission_Nm": 3.5356648659318692e-09,
+     "sum_normal_N": 2876.8379722379977
+    }
+   }
+  }
+ ]
+}
