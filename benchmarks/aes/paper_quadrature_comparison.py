@@ -44,7 +44,7 @@ def power(coeff):
     return fmpq_poly(out)
 
 
-def terms(region, canonical):
+def boundary_forms(region, canonical):
     incidence = Counter()
     for face in region["face_edges"]:
         for edge in face:
@@ -65,8 +65,13 @@ def terms(region, canonical):
             squared = sum(p * p for p in x)
             area = [x[(i + 1) % 3] * dx[(i + 2) % 3] - x[(i + 2) % 3] * dx[(i + 1) % 3] for i in range(3)]
             moment = [squared * (p * w.derivative() - d * w) for p, d in zip(x, dx)]
-            denominators = [w**2] * 3 + [w**4] * 3
-            yield [(n * sign / 2, den) for n, den in zip(area + moment, denominators)]
+            yield w, [n * sign / 2 for n in area + moment]
+
+
+def terms(region, canonical):
+    for weight, numerators in boundary_forms(region, canonical):
+        denominators = [weight**2] * 3 + [weight**4] * 3
+        yield list(zip(numerators, denominators, strict=True))
 
 
 def evaluate(region, mode):

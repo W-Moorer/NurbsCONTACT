@@ -82,8 +82,8 @@ def annular_end_face(path):
                 region=dict(center_mm=[-1, -2, 0], face_edges=[row], edges=edges))
 
 
-def extract(a, b):
-    op = BRepAlgoAPI_Common()
+def extract(a, b, *, moment_origin=None, filler=None):
+    op = BRepAlgoAPI_Common() if filler is None else BRepAlgoAPI_Common(filler)
     args, tools = TopTools_ListOfShape(), TopTools_ListOfShape()
     args.Append(a)
     tools.Append(b)
@@ -101,17 +101,48 @@ def extract(a, b):
             for subface in op.Modified(f):
                 faces.Add(subface)
         owners.append(faces)
+    return extract_skins(op.Shape(), lambda face: tuple(owner.Contains(face) for owner in owners), moment_origin)
+
+
+def native_common_chains(a, b, origin, filler):
+    """Retrieve owners from the kernel's reverse map, without scanning all input faces."""
+    from OCP.BOPAlgo import BOPAlgo_BOP, BOPAlgo_COMMON
+
+    op = BOPAlgo_BOP()
+    op.AddArgument(a)
+    op.AddTool(b)
+    op.SetOperation(BOPAlgo_COMMON)
+    op.SetNonDestructive(True)
+    op.SetToFillHistory(False)
+    op.PerformWithFiller(filler)
+    if op.HasErrors():
+        raise ValueError("Native Boolean common failed")
+    origins = op.Origins()
+    ds = filler.DS()
+
+    def owners(face):
+        sources = list(origins.Find(face)) if origins.IsBound(face) else [face]
+        ranks = {ds.Rank(idx) for source in sources if 0 <= (idx := ds.Index(source)) < ds.NbSourceShapes()}
+        return 0 in ranks, 1 in ranks
+
+    return extract_skins(op.Shape(), owners, origin)
+
+
+def extract_skins(common_shape, owners, moment_origin):
     result = []
-    for region in explore(op.Shape(), TopAbs_SOLID):
-        mass = GProp_GProps()
-        BRepGProp.VolumeProperties_s(region, mass, 1e-10, True)
-        if mass.Mass() <= 0:
-            raise ValueError("Nonpositive overlap volume")
+    for region in explore(common_shape, TopAbs_SOLID):
+        fields = dict(center_mm=moment_origin)
+        if moment_origin is None:
+            mass = GProp_GProps()
+            BRepGProp.VolumeProperties_s(region, mass, 1e-10, True)
+            if mass.Mass() <= 0:
+                raise ValueError("Nonpositive overlap volume")
+            fields.update(center_mm=mass.CentreOfMass().Coord(), volume_mm3=mass.Mass())
         edges = TopTools_IndexedMapOfShape()
         signed = Counter()
         face_edges = []
         for face in explore(region, TopAbs_FACE):
-            on_a, on_b = (owner.Contains(face) for owner in owners)
+            on_a, on_b = owners(face)
             if not (on_a or on_b):
                 raise ValueError("Missing origin for boolean face")
             if on_a and on_b:
@@ -130,9 +161,9 @@ def extract(a, b):
                 signed[idx] += sign
                 row.append(sign * idx)
             face_edges.append(row)
-        result.append(dict(center_mm=mass.CentreOfMass().Coord(), volume_mm3=mass.Mass(),
-                           face_edges=face_edges, edges=[dict(id=i, coefficient=signed[i],
-                           spans=controls(TopoDS.Edge_s(edges.FindKey(i)))) for i in range(1, edges.Extent()+1)]))
+        result.append(dict(**fields, face_edges=face_edges, edges=[
+            dict(id=i, coefficient=signed[i], spans=controls(TopoDS.Edge_s(edges.FindKey(i)))
+                 if moment_origin is None or signed[i] else []) for i in range(1, edges.Extent()+1)]))
     return result
 
 
