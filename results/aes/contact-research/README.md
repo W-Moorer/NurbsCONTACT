@@ -1,6 +1,10 @@
 # 论文算法对照与创新点复核
 
-已有四个可写入英文方法与结果的计算问题。第一，齿刚度及间隙有公差时，给出可达载荷、力矩范围及其参数见证。第二，在裁剪 CAD 曲线上直接求均匀压力几何矩，量化达到相同精度所需的边界段及留出姿态的几何查询耗时。第三，共面接触在给定微动下求重叠体积的两个单侧变化率，判定何时一个梯度会丢失方向信息。第四，在给定切向合力后，求接触面仍可承受的扭矩区间，给出可行切向力密度与超载判据。前三项分别处理法向载荷分摊、给定面压的积分和几何的一阶变化；第四项处理分布摩擦约束下的逆问题。论文中的材料和压力假设须随对应结果一并报告。[载荷范围](shared-load/attainable-range.md) · [压力几何矩](contour-bounds/section-chain.md) · [单侧变化率](contour-bounds/directional-rates.md) · [摩擦扭矩余量](friction-capacity/README.md)
+当前采用已发表论文中的数据评价四个候选方向。齿轮台架、三维曲面积分、体积导数和圆盘启滑四组文献分别支持不同的结论，图表位置、实测量及适用范围见[已发表算例的结果分析](published-results.md)。
+
+## 项目早期计算记录
+
+此前的项目计算围绕以下四个问题。第一，齿刚度及间隙有公差时，给出可达载荷、力矩范围及其参数见证。第二，在裁剪 CAD 曲线上直接求均匀压力几何矩，量化达到相同精度所需的边界段及留出姿态的几何查询耗时。第三，共面接触在给定微动下求重叠体积的两个单侧变化率，判定何时一个梯度会丢失方向信息。第四，在给定切向合力后，求接触面仍可承受的扭矩区间，给出可行切向力密度与超载判据。前三项分别处理法向载荷分摊、给定面压的积分和几何的一阶变化；第四项处理分布摩擦约束下的逆问题。论文中的材料和压力假设须随对应结果一并报告。[载荷范围](shared-load/attainable-range.md) · [压力几何矩](contour-bounds/section-chain.md) · [单侧变化率](contour-bounds/directional-rates.md) · [摩擦扭矩余量](friction-capacity/README.md)
 
 | 研究问题 | 论文中实际执行的算法 | 同问题下的证据与取舍 |
 | --- | --- | --- |
@@ -15,9 +19,9 @@
 
 第三项已从轴向直棱柱推广到规则交线与正面积平面重合并存时的刚体运动。一个首次接触的方盒算例左右导数为 −6.25 和 +1.00 mm³/rad，任何单一梯度的最小最坏误差为 3.625 mm³/rad。两个一级齿轮姿态与独立切片体积的斜率差偏差分别为 0.00347% 和 0.00124%。现有裁剪程序在已准备的齿轮折线上更快。第三项的收益是方向变化率和可核查的精度。[定理、论文算法对照与英文表述](contour-bounds/directional-rates.md)
 
-八垫夹具把多区承载、倾转接触切换和剩余摩擦扭矩放在同一个几何上验证。另附八球冠的平衡与扰动对照，以及真实减速器 25 姿态的三档载荷复扫。[复杂算例、实测数值及台架设计](complex-cases/README.md)
+八垫夹具把多区承载、倾转接触切换和剩余摩擦扭矩放在同一个几何上验证。另附八球冠的平衡与扰动对照，以及真实减速器 25 姿态的三档载荷复扫。[已归档的项目算例与计算结果](complex-cases/README.md)
 
-## English contribution statements
+## Archived contribution statements based on project calculations
 
 1. **Attainable tooth loads under tolerances.** For independent intervals of tooth stiffness and initial clearance, we compute sharp bounds on any fixed linear projection of shared contact loads. Each endpoint comes with parameters that attain it. Across 25 reducer poses, the exact solver computed both torque bounds in 68.19 ms in aggregate, compared with 477.44 ms for a piecewise linear-programming reference. [Derivation and solver comparison](shared-load/attainable-range.md)
 2. **Pressure resultants from trimmed CAD boundaries.** We retain rational intersection curves and assign their multiplicities from the incident faces when integrating uniform pressure. Three rational spans per spherical cap met an area tolerance of \(5\times10^{-8}\) mm² for which optimal inscribed polygons required 2,612–70,692 segments. Across four held-out reducer poses, aggregate geometry-query time decreased from 58.27 to 44.91 s relative to complete B-Rep intersection. [Curve and Boolean comparisons](contour-bounds/section-chain.md)
