@@ -4,6 +4,7 @@
 #include <deque>
 #include <unordered_map>
 #include <set>
+#include <tuple>
 #include <utility>
 
 namespace nc::compiled {
@@ -259,7 +260,8 @@ struct Detection {
         double mag = length(n);
         return {j.p, mag ? scale(n, f.info.orientation / mag) : Vec{}, uv, mag};
     }
-    std::optional<Witness> find(Pair ids, std::vector<Proposal> &proposals, const Seed *prior) const {
+    std::optional<Witness> find(Pair ids, std::vector<Proposal> &proposals, const Seed *prior,
+                                bool pose_local) const {
         double best = -infinity;
         Seed seed{};
         if (prior) {
@@ -268,8 +270,10 @@ struct Detection {
                 return w;
             seed = *prior;
         }
-        std::sort(proposals.begin(), proposals.end(),
-                  [](const auto &a, const auto &b) { return a.score > b.score; });
+        std::sort(proposals.begin(), proposals.end(), [pose_local](const auto &a, const auto &b) {
+            if (!pose_local || a.score != b.score) return a.score > b.score;
+            return std::tie(a.side, a.site, a.tile) < std::tie(b.side, b.site, b.tile);
+        });
         std::vector<std::pair<int, int>> tried;
         for (auto &p : proposals) {
             std::pair k{p.side, p.site};
@@ -670,18 +674,25 @@ class CompiledPair final : public RegionQuery {
         const auto tic = Clock::now();
         Candidates pairs;
         Candidates reverse;
+        const std::array window_versions{windows_[0].version, windows_[1].version};
         contact_tasks::ranges(2, 1, [&](auto first, auto end) {
             for (int side = static_cast<int>(first); side < static_cast<int>(end); ++side)
                 collect(*bodies_[side], *bodies_[1 - side], query.rel[1 - side], side, reach_,
                         windows_[side], side ? reverse : pairs);
         });
+        for (int side = 0; side < 2; ++side) {
+            if (!windows_[side].active) continue;
+            if (windows_[side].version == window_versions[side]) ++work.cad_window_reuses;
+            else ++work.cad_window_builds;
+        }
         pairs.merge(reverse);
         for (auto &[ids, more] : reverse) {
             auto &ordered = pairs.at(ids);
             ordered.insert(ordered.end(), more.begin(), more.end());
         }
-        for (auto &[ids, seed] : previous_)
-            pairs.try_emplace(ids);
+        const bool pose_local = integration_ && integration_->pose_local;
+        if (!pose_local)
+            for (auto &[ids, seed] : previous_) pairs.try_emplace(ids);
         auto now = Clock::now();
         work.cad_patch_broad_s += std::chrono::duration<double>(now - tic).count();
         std::vector<Witness> found;
@@ -695,13 +706,14 @@ class CompiledPair final : public RegionQuery {
             for (auto i = first; i < end; ++i) {
                 auto &[ids, proposals] = *candidates[i];
                 const auto seed = previous.find(ids);
-                confirmed[i] = query.find(ids, proposals, seed == previous.end() ? nullptr : &seed->second);
+                confirmed[i] = query.find(ids, proposals, seed == previous.end() ? nullptr : &seed->second,
+                                          pose_local);
             }
         });
         for (std::size_t i = 0; i < confirmed.size(); ++i) {
             if (!confirmed[i]) continue;
             found.push_back(*confirmed[i]);
-            next.emplace_hint(next.end(), candidates[i]->first, confirmed[i]->seed);
+            if (!pose_local) next.emplace_hint(next.end(), candidates[i]->first, confirmed[i]->seed);
         }
         previous_ = std::move(next);
         const auto search = Clock::now();
@@ -715,9 +727,11 @@ class CompiledPair final : public RegionQuery {
                 if (labels[i] == labels[j])
                     continue;
                 auto key = std::pair{found[i].faces, found[j].faces};
-                query.blockers = &next_blockers[key];
-                if (auto b = blockers_.find(key); b != blockers_.end())
-                    *query.blockers = std::move(b->second);
+                if (!pose_local) {
+                    query.blockers = &next_blockers[key];
+                    if (auto b = blockers_.find(key); b != blockers_.end())
+                        *query.blockers = std::move(b->second);
+                }
                 bool joined = false;
                 std::vector<Vec> path;
                 if (auto it = paths_.find(key); it != paths_.end()) {
@@ -737,7 +751,7 @@ class CompiledPair final : public RegionQuery {
                 if (joined || query.connected(found[i], found[j], 5, path)) {
                     int old = labels[j];
                     std::replace(labels.begin(), labels.end(), old, labels[i]);
-                    if (!path.empty())
+                    if (!pose_local && !path.empty())
                         next_paths.emplace(key, std::move(path));
                 }
             }

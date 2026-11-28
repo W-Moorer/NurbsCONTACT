@@ -21,6 +21,11 @@ def analytic():
     exact = [-1, -1, 1, Q(7,6), -Q(7,6), 0]
     values, unit, _ = integrate_region(patch, 0, 0)
     assert values == [[v, v] for v in exact] and unit is not None
+    tiny = Q(1, 2**120)
+    square = [(0,0,0,1), (tiny,0,0,1), (tiny,tiny,0,1), (0,tiny,0,1)]
+    scaled = region([[p,q] for p,q in zip(square, square[1:]+square[:1])])
+    _, normal, _ = integrate_region(scaled, 0, 0)
+    assert normal is not None and normal[2] == (1,1)
 
     # A rational quadratic quarter circle has controls (1,0),(1,1),(0,1)
     # and weights (1,1,2). Rotation supplies the other three quarters.

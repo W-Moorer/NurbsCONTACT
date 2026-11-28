@@ -81,6 +81,11 @@ def root_bound(x, bits=96):
     """Bracket a nonnegative rational square root on a binary grid."""
     if x < 0:
         raise ValueError("Negative squared norm")
+    if x == 0:
+        return Q(0), Q(0)
+    if x < Q(1, 1 << (2*bits)):
+        # Keep a positive lower bound even when the input length unit is very small.
+        bits += (x.denominator.bit_length()-x.numerator.bit_length()+2)//2
     scale = 1 << bits
     q = isqrt((x.numerator*scale*scale)//x.denominator)
     lo = Q(q, scale)

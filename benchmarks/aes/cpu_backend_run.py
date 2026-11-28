@@ -94,7 +94,7 @@ def run(exe, scene, directory, method, scope, solver, penalty_stiffness=None, ge
 
 
 def quadrature_options(parser):
-    parser.add_argument("--cubature", choices=("adaptive", "fixed96"))
+    parser.add_argument("--cubature", choices=("adaptive", "pose-adaptive", "fixed96"))
     parser.add_argument("--force-tol-n", type=float)
     parser.add_argument("--moment-tol-nm", type=float)
 

@@ -7,26 +7,29 @@ int main(int argc, char **argv) {
     using namespace nc;
     using namespace nc::dynamics;
     try {
+        const bool reset_each = argc > 1 && std::string_view(argv[argc-1]) == "--reset-each";
+        if (reset_each) --argc;
         const bool edges = argc == 5 && std::string_view(argv[4]) == "--audit-chart-edges";
         const bool boundary = (argc == 5 || argc == 10) && std::string_view(argv[4]) == "--trim-boundary";
         if (argc != 4 && !edges && !boundary)
             throw std::invalid_argument(
                 "nc_compiled_poses A.ncpart B.ncpart maximum_depth_m [--audit-chart-edges|--trim-boundary "
-                "[adaptive|fixed96 K exponent force_N moment_Nm]]");
+                "[adaptive|pose-adaptive|fixed96 K exponent force_N moment_Nm]] [--reset-each]");
         auto sites = edges ? compiled::DiscoverySites::audit_chart_edges : compiled::DiscoverySites::face_grid;
         if (boundary)
             sites = compiled::DiscoverySites::trim_boundary;
         std::optional<compiled::LoadQuadrature> rule;
         if (argc == 10) {
             const std::string_view mode = argv[5];
-            if (mode != "fixed96" && mode != "adaptive")
+            if (mode != "fixed96" && mode != "adaptive" && mode != "pose-adaptive")
                 throw std::invalid_argument("unknown quadrature mode");
             rule =
                 compiled::LoadQuadrature{std::stod(argv[6]), std::stod(argv[7]),         std::stod(argv[8]),
-                                         std::stod(argv[9]), mode == "fixed96" ? 96 : 0, true};
+                                         std::stod(argv[9]), mode == "fixed96" ? 96 : 0, true, mode == "pose-adaptive"};
         }
-        auto pair = compiled::region_query(compiled::load_solid(argv[1], sites),
-                                           compiled::load_solid(argv[2], sites), std::stod(argv[3]), rule);
+        const auto a = compiled::load_solid(argv[1], sites), b = compiled::load_solid(argv[2], sites);
+        const double reach = std::stod(argv[3]);
+        auto pair = compiled::region_query(a, b, reach, rule);
         std::cout << std::setprecision(17);
         while ((std::cin >> std::ws).peek() != std::char_traits<char>::eof()) {
             ContactPose pose[2];
@@ -41,6 +44,7 @@ int main(int argc, char **argv) {
             ContactWork work;
             const auto start = std::chrono::steady_clock::now();
             try {
+                if (reset_each) pair = compiled::region_query(a, b, reach, rule);
                 compiled::GroupFaces groups;
                 const auto regions = pair->with_faces(pose[0], pose[1], work, groups);
                 std::cout << "{\"regions\":[";
@@ -77,6 +81,8 @@ int main(int argc, char **argv) {
                       << std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count()
                       << ",\"rules\":" << work.cad_quadrature_rules
                       << ",\"converged\":" << work.cad_quadrature_converged
+                      << ",\"broad_s\":" << work.cad_patch_broad_s << ",\"window_builds\":" << work.cad_window_builds
+                      << ",\"window_reuses\":" << work.cad_window_reuses
                       << ",\"search_s\":" << work.cad_patch_search_s
                       << ",\"group_s\":" << work.cad_patch_group_s << ",\"area_s\":" << work.cad_patch_area_s
                       << "}\n"

@@ -142,6 +142,7 @@ struct SurfaceOptions {
     std::optional<double> spectral_radius;
     std::optional<double> force_tolerance, moment_tolerance;
     std::optional<bool> fixed_cubature;
+    bool pose_local_cubature{};
     bool chen() const { return method=="chen-2024" || method=="chen-2026"; }
     bool compiled() const { return method=="cad-compiled" || method=="cad-boundary"; }
     bool patch() const { return compiled() || method=="cad-patch" || method=="cad-bezier" || method=="cad-bezier-bounds" || method=="cad-bezier-relocate"; }
@@ -455,7 +456,7 @@ Input read_scene(const Path& path,double deflection,std::optional<PairBackend> p
                         throw std::invalid_argument("load quadrature requires frictionless elastic penalty contact");
                     rule=compiled::LoadQuadrature{m.stiffness,m.exponent,surface_options.force_tolerance.value_or(0),
                                                   surface_options.moment_tolerance.value_or(0),surface_options.fixed_cubature.value_or(false) ? 96 : 0,
-                                                  surface_options.share_penalty_stiffness};
+                                                  surface_options.share_penalty_stiffness,surface_options.pose_local_cubature};
                 }
                 pair.regions=compiled::region_query(parts.at(files[pair.a]),parts.at(files[pair.b]),pair.material.maximum_depth,rule);
             }
@@ -1528,7 +1529,7 @@ int main(int argc,char** argv) {
                         "[pair-occt|pair-mesh|pair-brep [DISTANCE_TOL_M [MAX_NODES [EVENT_TOL_S]]]]\n"
                         "  or append --method bvh-aabb|bvh-obb|mesh-aabb|mesh-obb|mesh-sap [--mesh-dir DIR] [--solver LAW] "
                         "[--event-tol-s SECONDS --ccd-tol-m METRES] [--mesh-region-scope local|full|fcl|finite|contour-ray] [--penalty-stiffness per-region|shared] [--geometry-update newton|predictor] [--spectral-radius RHO]\n"
-                        "  or append --method cad-compiled|cad-boundary [--compiled-dir DIR] [--force-tol-n N --moment-tol-nm NM --cubature adaptive|fixed96]\n"
+                        "  or append --method cad-compiled|cad-boundary [--compiled-dir DIR] [--force-tol-n N --moment-tol-nm NM --cubature adaptive|pose-adaptive|fixed96]\n"
                         "  or append --method cad-occt|cad-local|cad-patch|cad-bezier|cad-bezier-bounds|cad-bezier-relocate|chen-2024|chen-2026 [--solver LAW] [--event-tol-s SECONDS --ccd-tol-m METRES]\n"
                         "  LAW: penalty|sap|lagrange|augmented-lagrange|lcp|ncp|soccp [--progress FILE]\n";
             return 2;
@@ -1549,8 +1550,9 @@ int main(int argc,char** argv) {
                 else if (key=="--force-tol-n") surface.force_tolerance=std::stod(argv[i+1]);
                 else if (key=="--moment-tol-nm") surface.moment_tolerance=std::stod(argv[i+1]);
                 else if (key=="--cubature") {
-                    if (value!="adaptive" && value!="fixed96") throw std::invalid_argument("invalid cubature policy");
+                    if (value!="adaptive" && value!="pose-adaptive" && value!="fixed96") throw std::invalid_argument("invalid cubature policy");
                     surface.fixed_cubature=value=="fixed96";
+                    surface.pose_local_cubature=value=="pose-adaptive";
                 }
                 else if (key=="--mesh-dir") surface.mesh_directory=argv[i+1];
                 else if (key=="--spectral-radius") surface.spectral_radius=std::stod(argv[i+1]);

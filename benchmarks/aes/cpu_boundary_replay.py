@@ -40,7 +40,7 @@ def replay(config, exe, assets, method, reverse=False, force_n=10.0, moment_nm=0
             args = [*files, str(limit)]
             if method != "cad-compiled":
                 args += ["--trim-boundary"]
-            if method in ("adaptive", "fixed96"):
+            if method in ("adaptive", "pose-adaptive", "fixed96"):
                 args += [method, str(stiffness), "1", str(force_n), str(moment_nm)]
         records = list(zip(stage["steps"], stage["poses"], strict=True))
         if reverse:
@@ -73,7 +73,7 @@ def replay(config, exe, assets, method, reverse=False, force_n=10.0, moment_nm=0
         cold_start_per_pose=cold,
         executable_sha256=digest(exe),
         assets=fingerprints,
-        quadrature_tolerances=[force_n, moment_nm] if method == "adaptive" else None,
+        quadrature_tolerances=[force_n, moment_nm] if method in ("adaptive", "pose-adaptive") else None,
         rows=rows,
     )
 
@@ -85,7 +85,7 @@ if __name__ == "__main__":
     p.add_argument("assets", type=Path)
     p.add_argument(
         "method",
-        choices=("mesh-obb", "cad-compiled", "cad-boundary", "adaptive", "fixed96", "step", "step-refined"),
+        choices=("mesh-obb", "cad-compiled", "cad-boundary", "adaptive", "pose-adaptive", "fixed96", "step", "step-refined"),
     )
     p.add_argument("out", type=Path)
     p.add_argument("--reverse", action="store_true", help="Process the same poses in reverse order")

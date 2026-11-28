@@ -31,6 +31,8 @@ struct LoadQuadrature {
     double stiffness, exponent, force_tolerance, moment_tolerance;
     int reference_order;
     bool shared_stiffness{};
+    // Recompute witnesses and connectivity at the current pose; reuse covered broad-phase leaves.
+    bool pose_local{};
 };
 class RegionQuery : public dynamics::PairRegionQuery {
   public:
