@@ -1,0 +1,1199 @@
+{
+ "case": "held-stage2-2740",
+ "voftools": "6.0",
+ "numpy": "2.1.2",
+ "target_abs_error": 1e-08,
+ "rows": [
+  {
+   "cap": 0,
+   "velocity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "omega": [
+    0.6,
+    0.8,
+    0.0
+   ],
+   "reference": 0.011411934488185838,
+   "certified_radius": 3.427636848280404e-57,
+   "cad_median_ns": 3327900,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 8,
+     "native": 0.010768919031472517,
+     "vector": 0.010768919031476401,
+     "error": 0.0006430154567133202,
+     "curve_sampling_ns": 2327000,
+     "fan_setup_ns": 1400100,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 1214100,
+      "vector": 639800
+     }
+    },
+    {
+     "subdivisions": 4,
+     "vertices": 20,
+     "native": 0.0113717408770951,
+     "vector": 0.011371740877099253,
+     "error": 4.019361109073791e-05,
+     "curve_sampling_ns": 1516500,
+     "fan_setup_ns": 694500,
+     "richardson": 0.011411929000136605,
+     "richardson_error": 5.488049232074688e-09,
+     "query_medians_ns": {
+      "native": 929700,
+      "vector": 585900
+     }
+    },
+    {
+     "subdivisions": 16,
+     "vertices": 68,
+     "native": 0.011409422367418378,
+     "vector": 0.0114094223673974,
+     "error": 2.5121207674599216e-06,
+     "curve_sampling_ns": 1231400,
+     "fan_setup_ns": 834300,
+     "richardson": 0.011411934466773263,
+     "richardson_error": 2.1412574838231002e-11,
+     "query_medians_ns": {
+      "native": 1051500,
+      "vector": 665200
+     }
+    },
+    {
+     "subdivisions": 64,
+     "vertices": 260,
+     "native": 0.011411777480529127,
+     "vector": 0.011411777480559262,
+     "error": 1.5700765671096406e-07,
+     "curve_sampling_ns": 1364800,
+     "fan_setup_ns": 1602400,
+     "richardson": 0.011411934488069844,
+     "richardson_error": 1.1599401994466518e-13,
+     "query_medians_ns": {
+      "native": 1176200,
+      "vector": 1005200
+     }
+    },
+    {
+     "subdivisions": 256,
+     "vertices": 1028,
+     "native": 0.01141192467521331,
+     "vector": 0.011411924675209592,
+     "error": 9.812972528305819e-09,
+     "curve_sampling_ns": 2798500,
+     "fan_setup_ns": 6231800,
+     "richardson": 0.011411934488192254,
+     "richardson_error": 6.4167421376382094e-15,
+     "query_medians_ns": {
+      "native": 2575200,
+      "vector": 1110500
+     }
+    }
+   ]
+  },
+  {
+   "cap": 0,
+   "velocity": [
+    0,
+    0,
+    0.23
+   ],
+   "omega": [
+    0.6,
+    0.8,
+    0
+   ],
+   "reference": 0.010945303202279936,
+   "certified_radius": 2.471781687357581e-57,
+   "cad_median_ns": 4401900,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 8,
+     "native": 0.01032869992139629,
+     "vector": 0.010328699921400265,
+     "error": 0.0006166032808836465,
+     "curve_sampling_ns": 1384700,
+     "fan_setup_ns": 710200,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 1123700,
+      "vector": 693300
+     }
+    },
+    {
+     "subdivisions": 4,
+     "vertices": 20,
+     "native": 0.010906760498999635,
+     "vector": 0.010906760499003174,
+     "error": 3.85427032803011e-05,
+     "curve_sampling_ns": 1281900,
+     "fan_setup_ns": 678500,
+     "richardson": 0.010945297870839858,
+     "richardson_error": 5.33144007761055e-09,
+     "query_medians_ns": {
+      "native": 1053200,
+      "vector": 709700
+     }
+    },
+    {
+     "subdivisions": 16,
+     "vertices": 68,
+     "native": 0.010942894263822705,
+     "vector": 0.01094289426380303,
+     "error": 2.408938457230947e-06,
+     "curve_sampling_ns": 1335100,
+     "fan_setup_ns": 882100,
+     "richardson": 0.010945303181477576,
+     "richardson_error": 2.080235983470402e-11,
+     "query_medians_ns": {
+      "native": 1025700,
+      "vector": 613300
+     }
+    },
+    {
+     "subdivisions": 64,
+     "vertices": 260,
+     "native": 0.01094515264352136,
+     "vector": 0.010945152643550024,
+     "error": 1.505587585749757e-07,
+     "curve_sampling_ns": 1356000,
+     "fan_setup_ns": 1798700,
+     "richardson": 0.010945303202167939,
+     "richardson_error": 1.1199721705601462e-13,
+     "query_medians_ns": {
+      "native": 1180900,
+      "vector": 731100
+     }
+    },
+    {
+     "subdivisions": 256,
+     "vertices": 1028,
+     "native": 0.010945293792362604,
+     "vector": 0.010945293792359707,
+     "error": 9.409917331448803e-09,
+     "curve_sampling_ns": 2440300,
+     "fan_setup_ns": 8702900,
+     "richardson": 0.010945303202285353,
+     "richardson_error": 5.4175414154755686e-15,
+     "query_medians_ns": {
+      "native": 2894600,
+      "vector": 1244200
+     }
+    }
+   ]
+  },
+  {
+   "cap": 0,
+   "velocity": [
+    0,
+    0,
+    -0.1
+   ],
+   "omega": [
+    -0.8,
+    0.6,
+    0
+   ],
+   "reference": 0.007921550472125621,
+   "certified_radius": 3.990197429399051e-57,
+   "cad_median_ns": 3764700,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 8,
+     "native": 0.007468048274054192,
+     "vector": 0.007468048274057552,
+     "error": 0.0004535021980714288,
+     "curve_sampling_ns": 1862800,
+     "fan_setup_ns": 786600,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 898100,
+      "vector": 628600
+     }
+    },
+    {
+     "subdivisions": 4,
+     "vertices": 20,
+     "native": 0.007893205466447858,
+     "vector": 0.007893205466450696,
+     "error": 2.834500567776288e-05,
+     "curve_sampling_ns": 1247700,
+     "fan_setup_ns": 961100,
+     "richardson": 0.007921549279274102,
+     "richardson_error": 1.1928515189496558e-09,
+     "query_medians_ns": {
+      "native": 1008600,
+      "vector": 715400
+     }
+    },
+    {
+     "subdivisions": 16,
+     "vertices": 68,
+     "native": 0.007919778904918868,
+     "vector": 0.007919778904904423,
+     "error": 1.771567206753158e-06,
+     "curve_sampling_ns": 1326200,
+     "fan_setup_ns": 866000,
+     "richardson": 0.007921550467483602,
+     "richardson_error": 4.642019407752329e-12,
+     "query_medians_ns": {
+      "native": 917700,
+      "vector": 710800
+     }
+    },
+    {
+     "subdivisions": 64,
+     "vertices": 260,
+     "native": 0.007921439749135986,
+     "vector": 0.00792143974915809,
+     "error": 1.1072298963452076e-07,
+     "curve_sampling_ns": 1404500,
+     "fan_setup_ns": 1663500,
+     "richardson": 0.007921550472083795,
+     "richardson_error": 4.1825917729276796e-14,
+     "query_medians_ns": {
+      "native": 1120300,
+      "vector": 754700
+     }
+    },
+    {
+     "subdivisions": 256,
+     "vertices": 1028,
+     "native": 0.007921543551943242,
+     "vector": 0.00792154355194059,
+     "error": 6.920182378522544e-09,
+     "curve_sampling_ns": 1799300,
+     "fan_setup_ns": 5253800,
+     "richardson": 0.007921550472130393,
+     "richardson_error": 4.772224282412196e-15,
+     "query_medians_ns": {
+      "native": 2410900,
+      "vector": 1133100
+     }
+    }
+   ]
+  },
+  {
+   "cap": 0,
+   "velocity": [
+    0,
+    0,
+    1
+   ],
+   "omega": [
+    0,
+    0,
+    0
+   ],
+   "reference": 0.0020288316778517457,
+   "certified_radius": 5.6256058289906616e-58,
+   "cad_median_ns": 2389000,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 8,
+     "native": 0.0019139961307645947,
+     "vector": 0.001913996130765807,
+     "error": 0.00011483554708715095,
+     "curve_sampling_ns": 1394900,
+     "fan_setup_ns": 718600,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 915700,
+      "vector": 673400
+     }
+    },
+    {
+     "subdivisions": 4,
+     "vertices": 20,
+     "native": 0.0020216538178079446,
+     "vector": 0.0020216538178090297,
+     "error": 7.177860043801072e-06,
+     "curve_sampling_ns": 1258300,
+     "fan_setup_ns": 683900,
+     "richardson": 0.002028830996944168,
+     "richardson_error": 6.809075777172713e-10,
+     "query_medians_ns": {
+      "native": 920500,
+      "vector": 575400
+     }
+    },
+    {
+     "subdivisions": 16,
+     "vertices": 68,
+     "native": 0.0020283830591116825,
+     "vector": 0.0020283830591059596,
+     "error": 4.486187400632065e-07,
+     "curve_sampling_ns": 1328700,
+     "fan_setup_ns": 810500,
+     "richardson": 0.0020288316751985985,
+     "richardson_error": 2.653147233161457e-12,
+     "query_medians_ns": {
+      "native": 858400,
+      "vector": 567600
+     }
+    },
+    {
+     "subdivisions": 64,
+     "vertices": 260,
+     "native": 0.0020288036391624686,
+     "vector": 0.00202880363917061,
+     "error": 2.8038689277049694e-08,
+     "curve_sampling_ns": 1321300,
+     "fan_setup_ns": 1579500,
+     "richardson": 0.002028831677832521,
+     "richardson_error": 1.922463924164397e-14,
+     "query_medians_ns": {
+      "native": 1030700,
+      "vector": 684400
+     }
+    },
+    {
+     "subdivisions": 256,
+     "vertices": 1028,
+     "native": 0.0020288299254351827,
+     "vector": 0.0020288299254342655,
+     "error": 1.7524165629896615e-09,
+     "curve_sampling_ns": 1796600,
+     "fan_setup_ns": 5219100,
+     "richardson": 0.0020288316778533638,
+     "richardson_error": 1.6180633222173668e-15,
+     "query_medians_ns": {
+      "native": 2402000,
+      "vector": 1058700
+     }
+    }
+   ]
+  },
+  {
+   "cap": 1,
+   "velocity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "omega": [
+    0.6,
+    0.8,
+    0.0
+   ],
+   "reference": 0.03262631955150096,
+   "certified_radius": 2.2405966697850396e-57,
+   "cad_median_ns": 5304200,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 12,
+     "native": 0.030117618457314126,
+     "vector": 0.03011761845731328,
+     "error": 0.0025087010941868305,
+     "curve_sampling_ns": 1923900,
+     "fan_setup_ns": 555600,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 573400,
+      "vector": 542900
+     }
+    },
+    {
+     "subdivisions": 4,
+     "vertices": 36,
+     "native": 0.03246947202264594,
+     "vector": 0.03246947202264578,
+     "error": 0.00015684752885501696,
+     "curve_sampling_ns": 2180700,
+     "fan_setup_ns": 593900,
+     "richardson": 0.03262626226033473,
+     "richardson_error": 5.729116622776864e-08,
+     "query_medians_ns": {
+      "native": 557400,
+      "vector": 515500
+     }
+    },
+    {
+     "subdivisions": 16,
+     "vertices": 132,
+     "native": 0.032616516371200444,
+     "vector": 0.03261651637119971,
+     "error": 9.803180300513303e-06,
+     "curve_sampling_ns": 1859800,
+     "fan_setup_ns": 1145500,
+     "richardson": 0.03262631932777074,
+     "richardson_error": 2.2373021490995626e-10,
+     "query_medians_ns": {
+      "native": 512300,
+      "vector": 571200
+     }
+    },
+    {
+     "subdivisions": 64,
+     "vertices": 516,
+     "native": 0.03262570685191104,
+     "vector": 0.03262570685191304,
+     "error": 6.126995899177756e-07,
+     "curve_sampling_ns": 2332500,
+     "fan_setup_ns": 2443700,
+     "richardson": 0.03262631955062508,
+     "richardson_error": 8.758757608084977e-13,
+     "query_medians_ns": {
+      "native": 1238700,
+      "vector": 795700
+     }
+    },
+    {
+     "subdivisions": 256,
+     "vertices": 2052,
+     "native": 0.032626281257777445,
+     "vector": 0.03262628125777358,
+     "error": 3.8293723511606537e-08,
+     "curve_sampling_ns": 3072900,
+     "fan_setup_ns": 9241800,
+     "richardson": 0.03262631955150187,
+     "richardson_error": 9.159339953157541e-16,
+     "query_medians_ns": {
+      "native": 4050000,
+      "vector": 1594600
+     }
+    },
+    {
+     "subdivisions": 1024,
+     "vertices": 8196,
+     "native": 0.03262631715813759,
+     "vector": 0.03262631715814306,
+     "error": 2.393363368602408e-09,
+     "curve_sampling_ns": 8775000,
+     "fan_setup_ns": 53046600,
+     "richardson": 0.032626319551494934,
+     "richardson_error": 6.022959908591474e-15,
+     "query_medians_ns": {
+      "native": 16649100,
+      "vector": 4712900
+     }
+    }
+   ]
+  },
+  {
+   "cap": 1,
+   "velocity": [
+    0,
+    0,
+    0.23
+   ],
+   "omega": [
+    0.6,
+    0.8,
+    0
+   ],
+   "reference": 0.03605620746889069,
+   "certified_radius": 2.2409078205489326e-57,
+   "cad_median_ns": 5786200,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 12,
+     "native": 0.03328154687081038,
+     "vector": 0.0332815468708101,
+     "error": 0.0027746605980803127,
+     "curve_sampling_ns": 2614100,
+     "fan_setup_ns": 680900,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 573600,
+      "vector": 536400
+     }
+    },
+    {
+     "subdivisions": 4,
+     "vertices": 36,
+     "native": 0.03588272827026732,
+     "vector": 0.03588272827026742,
+     "error": 0.0001734791986233719,
+     "curve_sampling_ns": 2011400,
+     "fan_setup_ns": 602600,
+     "richardson": 0.03605614036356444,
+     "richardson_error": 6.710532624715215e-08,
+     "query_medians_ns": {
+      "native": 584400,
+      "vector": 557000
+     }
+    },
+    {
+     "subdivisions": 16,
+     "vertices": 132,
+     "native": 0.03604536477328946,
+     "vector": 0.036045364773288485,
+     "error": 1.0842695601233354e-05,
+     "curve_sampling_ns": 2148900,
+     "fan_setup_ns": 1221800,
+     "richardson": 0.036056207206824266,
+     "richardson_error": 2.6206642411708003e-10,
+     "query_medians_ns": {
+      "native": 538500,
+      "vector": 583500
+     }
+    },
+    {
+     "subdivisions": 64,
+     "vertices": 516,
+     "native": 0.03605552979945371,
+     "vector": 0.03605552979945609,
+     "error": 6.776694369825531e-07,
+     "curve_sampling_ns": 2069200,
+     "fan_setup_ns": 2581000,
+     "richardson": 0.03605620746786466,
+     "richardson_error": 1.0260334248890501e-12,
+     "query_medians_ns": {
+      "native": 1110800,
+      "vector": 784400
+     }
+    },
+    {
+     "subdivisions": 256,
+     "vertices": 2052,
+     "native": 0.0360561651145508,
+     "vector": 0.03605616511454736,
+     "error": 4.2354339889472126e-08,
+     "curve_sampling_ns": 3017700,
+     "fan_setup_ns": 8316300,
+     "richardson": 0.03605620746889061,
+     "richardson_error": 8.326672684688674e-17,
+     "query_medians_ns": {
+      "native": 3783500,
+      "vector": 1472900
+     }
+    },
+    {
+     "subdivisions": 1024,
+     "vertices": 8196,
+     "native": 0.03605620482173957,
+     "vector": 0.0360562048217443,
+     "error": 2.6471511233028266e-09,
+     "curve_sampling_ns": 6552500,
+     "fan_setup_ns": 39051000,
+     "richardson": 0.036056207468885486,
+     "richardson_error": 5.204170427930421e-15,
+     "query_medians_ns": {
+      "native": 14618000,
+      "vector": 4322300
+     }
+    }
+   ]
+  },
+  {
+   "cap": 1,
+   "velocity": [
+    0,
+    0,
+    -0.1
+   ],
+   "omega": [
+    -0.8,
+    0.6,
+    0
+   ],
+   "reference": 0.021685476265886475,
+   "certified_radius": 1.9577606230323587e-57,
+   "cad_median_ns": 5962500,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 12,
+     "native": 0.01997122448326294,
+     "vector": 0.01997122448326256,
+     "error": 0.0017142517826235354,
+     "curve_sampling_ns": 2086800,
+     "fan_setup_ns": 698600,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 600700,
+      "vector": 528900
+     }
+    },
+    {
+     "subdivisions": 4,
+     "vertices": 36,
+     "native": 0.021578232412152436,
+     "vector": 0.021578232412152346,
+     "error": 0.00010724385373403825,
+     "curve_sampling_ns": 2552000,
+     "fan_setup_ns": 629300,
+     "richardson": 0.021685366274078403,
+     "richardson_error": 1.0999180807130804e-07,
+     "query_medians_ns": {
+      "native": 589900,
+      "vector": 533500
+     }
+    },
+    {
+     "subdivisions": 16,
+     "vertices": 132,
+     "native": 0.02167877312217229,
+     "vector": 0.02167877312217162,
+     "error": 6.7031437141831796e-06,
+     "curve_sampling_ns": 1946700,
+     "fan_setup_ns": 913400,
+     "richardson": 0.021685475836173616,
+     "richardson_error": 4.2971285904580547e-10,
+     "query_medians_ns": {
+      "native": 677200,
+      "vector": 682600
+     }
+    },
+    {
+     "subdivisions": 64,
+     "vertices": 516,
+     "native": 0.021685057317830072,
+     "vector": 0.021685057317830773,
+     "error": 4.1894805640277366e-07,
+     "curve_sampling_ns": 2250100,
+     "fan_setup_ns": 2734200,
+     "richardson": 0.021685476264207255,
+     "richardson_error": 1.6792192636394532e-12,
+     "query_medians_ns": {
+      "native": 1249600,
+      "vector": 837400
+     }
+    },
+    {
+     "subdivisions": 256,
+     "vertices": 2052,
+     "native": 0.0216854500816293,
+     "vector": 0.021685450081626877,
+     "error": 2.618425717568207e-08,
+     "curve_sampling_ns": 2964200,
+     "fan_setup_ns": 13017600,
+     "richardson": 0.021685476265882582,
+     "richardson_error": 3.892719480091955e-15,
+     "query_medians_ns": {
+      "native": 4718800,
+      "vector": 1836700
+     }
+    },
+    {
+     "subdivisions": 1024,
+     "vertices": 8196,
+     "native": 0.021685474629364595,
+     "vector": 0.02168547462937022,
+     "error": 1.6365218798164438e-09,
+     "curve_sampling_ns": 7167500,
+     "fan_setup_ns": 42279300,
+     "richardson": 0.021685476265880282,
+     "richardson_error": 6.192962809237201e-15,
+     "query_medians_ns": {
+      "native": 16156300,
+      "vector": 4736800
+     }
+    }
+   ]
+  },
+  {
+   "cap": 1,
+   "velocity": [
+    0,
+    0,
+    1
+   ],
+   "omega": [
+    0,
+    0,
+    0
+   ],
+   "reference": 0.014912556162564055,
+   "certified_radius": 1.832678011199566e-57,
+   "cad_median_ns": 3749500,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 12,
+     "native": 0.013756210493464982,
+     "vector": 0.013756210493464448,
+     "error": 0.0011563456690990726,
+     "curve_sampling_ns": 2722300,
+     "fan_setup_ns": 859700,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 752000,
+      "vector": 748600
+     }
+    },
+    {
+     "subdivisions": 4,
+     "vertices": 36,
+     "native": 0.014840244554876758,
+     "vector": 0.014840244554876696,
+     "error": 7.231160768729657e-05,
+     "curve_sampling_ns": 2568400,
+     "fan_setup_ns": 722600,
+     "richardson": 0.01491251349230421,
+     "richardson_error": 4.2670259844598823e-08,
+     "query_medians_ns": {
+      "native": 819400,
+      "vector": 778700
+     }
+    },
+    {
+     "subdivisions": 16,
+     "vertices": 132,
+     "native": 0.014908036530821622,
+     "vector": 0.01490803653082076,
+     "error": 4.519631742432376e-06,
+     "curve_sampling_ns": 3196000,
+     "fan_setup_ns": 1754200,
+     "richardson": 0.014912555995884614,
+     "richardson_error": 1.6667944108261779e-10,
+     "query_medians_ns": {
+      "native": 780700,
+      "vector": 837300
+     }
+    },
+    {
+     "subdivisions": 64,
+     "vertices": 516,
+     "native": 0.014912273684968542,
+     "vector": 0.014912273684969798,
+     "error": 2.824775955125036e-07,
+     "curve_sampling_ns": 2385100,
+     "fan_setup_ns": 2879300,
+     "richardson": 0.01491255616191167,
+     "richardson_error": 6.523843965045018e-13,
+     "query_medians_ns": {
+      "native": 1468000,
+      "vector": 990300
+     }
+    },
+    {
+     "subdivisions": 256,
+     "vertices": 2052,
+     "native": 0.014912538507713385,
+     "vector": 0.014912538507712058,
+     "error": 1.76548506699431e-08,
+     "curve_sampling_ns": 3614100,
+     "fan_setup_ns": 10860200,
+     "richardson": 0.014912556162563042,
+     "richardson_error": 1.0130785099704553e-15,
+     "query_medians_ns": {
+      "native": 5926300,
+      "vector": 2644700
+     }
+    },
+    {
+     "subdivisions": 1024,
+     "vertices": 8196,
+     "native": 0.014912555059132844,
+     "vector": 0.014912555059135822,
+     "error": 1.1034312109858835e-09,
+     "curve_sampling_ns": 9507200,
+     "fan_setup_ns": 42432200,
+     "richardson": 0.014912556162560809,
+     "richardson_error": 3.245667623552606e-15,
+     "query_medians_ns": {
+      "native": 14470800,
+      "vector": 4490400
+     }
+    }
+   ]
+  },
+  {
+   "cap": 2,
+   "velocity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "omega": [
+    0.6,
+    0.8,
+    0.0
+   ],
+   "reference": 0.0018494579572463535,
+   "certified_radius": 8.644195280770206e-60,
+   "cad_median_ns": 8282100,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 12,
+     "native": 0.0016897262878210265,
+     "vector": 0.0016897262878210265,
+     "error": 0.000159731669425327,
+     "curve_sampling_ns": 2400500,
+     "fan_setup_ns": 754700,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 2213500,
+      "vector": 650900
+     }
+    },
+    {
+     "subdivisions": 4,
+     "vertices": 36,
+     "native": 0.0018393862570297397,
+     "vector": 0.0018393862570297394,
+     "error": 1.007170021661381e-05,
+     "curve_sampling_ns": 2040900,
+     "fan_setup_ns": 701400,
+     "richardson": 0.0018493635883103205,
+     "richardson_error": 9.436893603294479e-08,
+     "query_medians_ns": {
+      "native": 2234300,
+      "vector": 652300
+     }
+    },
+    {
+     "subdivisions": 16,
+     "vertices": 132,
+     "native": 0.0018488277821817355,
+     "vector": 0.001848827782181738,
+     "error": 6.301750646179119e-07,
+     "curve_sampling_ns": 2165400,
+     "fan_setup_ns": 1038200,
+     "richardson": 0.0018494572171918685,
+     "richardson_error": 7.400544849243268e-10,
+     "query_medians_ns": {
+      "native": 2468000,
+      "vector": 792400
+     }
+    },
+    {
+     "subdivisions": 64,
+     "vertices": 516,
+     "native": 0.001849418569667649,
+     "vector": 0.0018494185696676534,
+     "error": 3.938757870444558e-08,
+     "curve_sampling_ns": 2480300,
+     "fan_setup_ns": 4090700,
+     "richardson": 0.0018494579555000431,
+     "richardson_error": 1.7463103445941597e-12,
+     "query_medians_ns": {
+      "native": 3577600,
+      "vector": 1054700
+     }
+    },
+    {
+     "subdivisions": 256,
+     "vertices": 2052,
+     "native": 0.0018494554955096082,
+     "vector": 0.0018494554955096115,
+     "error": 2.4617367452243327e-09,
+     "curve_sampling_ns": 3704100,
+     "fan_setup_ns": 10325500,
+     "richardson": 0.0018494579572324056,
+     "richardson_error": 1.394782726815702e-14,
+     "query_medians_ns": {
+      "native": 8347000,
+      "vector": 1875900
+     }
+    }
+   ]
+  },
+  {
+   "cap": 2,
+   "velocity": [
+    0,
+    0,
+    0.23
+   ],
+   "omega": [
+    0.6,
+    0.8,
+    0
+   ],
+   "reference": 0.0036763718402237334,
+   "certified_radius": 3.2146371456141927e-59,
+   "cad_median_ns": 8302500,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 12,
+     "native": 0.0033994813371666203,
+     "vector": 0.00339948133716662,
+     "error": 0.000276890503057113,
+     "curve_sampling_ns": 2323900,
+     "fan_setup_ns": 761600,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 1925200,
+      "vector": 662700
+     }
+    },
+    {
+     "subdivisions": 4,
+     "vertices": 36,
+     "native": 0.003658999262971563,
+     "vector": 0.003658999262971566,
+     "error": 1.7372577252170417e-05,
+     "curve_sampling_ns": 2569700,
+     "fan_setup_ns": 741200,
+     "richardson": 0.0036763004580252262,
+     "richardson_error": 7.138219850714306e-08,
+     "query_medians_ns": {
+      "native": 2196700,
+      "vector": 671700
+     }
+    },
+    {
+     "subdivisions": 16,
+     "vertices": 132,
+     "native": 0.0036752860250874693,
+     "vector": 0.0036752860250874758,
+     "error": 1.0858151362641046e-06,
+     "curve_sampling_ns": 2086300,
+     "fan_setup_ns": 1043800,
+     "richardson": 0.0036763718092285296,
+     "richardson_error": 3.0995203799399906e-11,
+     "query_medians_ns": {
+      "native": 3078300,
+      "vector": 1076900
+     }
+    },
+    {
+     "subdivisions": 64,
+     "vertices": 516,
+     "native": 0.0036763039771027144,
+     "vector": 0.0036763039771027357,
+     "error": 6.786312101896355e-08,
+     "curve_sampling_ns": 2655500,
+     "fan_setup_ns": 3564100,
+     "richardson": 0.0036763718405703975,
+     "richardson_error": 3.4666410367312217e-13,
+     "query_medians_ns": {
+      "native": 2849800,
+      "vector": 958800
+     }
+    },
+    {
+     "subdivisions": 256,
+     "vertices": 2052,
+     "native": 0.0036763675987738914,
+     "vector": 0.003676367598773852,
+     "error": 4.2414498419539315e-09,
+     "curve_sampling_ns": 3045300,
+     "fan_setup_ns": 9351900,
+     "richardson": 0.0036763718402186363,
+     "richardson_error": 5.0970512532888534e-15,
+     "query_medians_ns": {
+      "native": 5690600,
+      "vector": 1795000
+     }
+    }
+   ]
+  },
+  {
+   "cap": 2,
+   "velocity": [
+    0,
+    0,
+    -0.1
+   ],
+   "omega": [
+    -0.8,
+    0.6,
+    0
+   ],
+   "reference": 0.0032227815863898465,
+   "certified_radius": 1.229437509250945e-58,
+   "cad_median_ns": 9734100,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 12,
+     "native": 0.002949083137707187,
+     "vector": 0.0029490831377071876,
+     "error": 0.00027369844868265934,
+     "curve_sampling_ns": 2601300,
+     "fan_setup_ns": 770600,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 1375300,
+      "vector": 646300
+     }
+    },
+    {
+     "subdivisions": 4,
+     "vertices": 36,
+     "native": 0.0032054188417531657,
+     "vector": 0.0032054188417531652,
+     "error": 1.7362744636680808e-05,
+     "curve_sampling_ns": 3169300,
+     "fan_setup_ns": 996500,
+     "richardson": 0.0032225078886895645,
+     "richardson_error": 2.736977002819503e-07,
+     "query_medians_ns": {
+      "native": 1750300,
+      "vector": 839200
+     }
+    },
+    {
+     "subdivisions": 16,
+     "vertices": 132,
+     "native": 0.0032216952535282397,
+     "vector": 0.003221695253528242,
+     "error": 1.0863328616067362e-06,
+     "curve_sampling_ns": 2180500,
+     "fan_setup_ns": 1027700,
+     "richardson": 0.003222780347646578,
+     "richardson_error": 1.238743268551501e-09,
+     "query_medians_ns": {
+      "native": 1433200,
+      "vector": 836800
+     }
+    },
+    {
+     "subdivisions": 64,
+     "vertices": 516,
+     "native": 0.003222713689626865,
+     "vector": 0.0032227136896268624,
+     "error": 6.789676298144323e-08,
+     "curve_sampling_ns": 3707100,
+     "fan_setup_ns": 2860100,
+     "richardson": 0.003222781585366774,
+     "richardson_error": 1.0230726855964267e-12,
+     "query_medians_ns": {
+      "native": 2910300,
+      "vector": 1041700
+     }
+    },
+    {
+     "subdivisions": 256,
+     "vertices": 2052,
+     "native": 0.0032227773428311233,
+     "vector": 0.0032227773428311463,
+     "error": 4.243558723165952e-09,
+     "curve_sampling_ns": 3220900,
+     "fan_setup_ns": 9777600,
+     "richardson": 0.003222781586378074,
+     "richardson_error": 1.1772700869716601e-14,
+     "query_medians_ns": {
+      "native": 8213600,
+      "vector": 1865100
+     }
+    }
+   ]
+  },
+  {
+   "cap": 2,
+   "velocity": [
+    0,
+    0,
+    1
+   ],
+   "omega": [
+    0,
+    0,
+    0
+   ],
+   "reference": 0.015806755745189978,
+   "certified_radius": 4.978412231561929e-60,
+   "cad_median_ns": 3460400,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 12,
+     "native": 0.01459343051436755,
+     "vector": 0.014593430514367548,
+     "error": 0.0012133252308224284,
+     "curve_sampling_ns": 2097300,
+     "fan_setup_ns": 653900,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 720700,
+      "vector": 640600
+     }
+    },
+    {
+     "subdivisions": 4,
+     "vertices": 36,
+     "native": 0.015730892398017414,
+     "vector": 0.015730892398017417,
+     "error": 7.586334717256393e-05,
+     "curve_sampling_ns": 1968900,
+     "fan_setup_ns": 642500,
+     "richardson": 0.01580672319026074,
+     "richardson_error": 3.255492923848191e-08,
+     "query_medians_ns": {
+      "native": 671200,
+      "vector": 546700
+     }
+    },
+    {
+     "subdivisions": 16,
+     "vertices": 132,
+     "native": 0.015802014166772124,
+     "vector": 0.015802014166772137,
+     "error": 4.7415784178543585e-06,
+     "curve_sampling_ns": 2942700,
+     "fan_setup_ns": 1549800,
+     "richardson": 0.015806755618022438,
+     "richardson_error": 1.271675403868855e-10,
+     "query_medians_ns": {
+      "native": 993000,
+      "vector": 837600
+     }
+    },
+    {
+     "subdivisions": 64,
+     "vertices": 516,
+     "native": 0.015806459396073495,
+     "vector": 0.01580645939607352,
+     "error": 2.963491164825749e-07,
+     "curve_sampling_ns": 2499000,
+     "fan_setup_ns": 2729400,
+     "richardson": 0.015806755744693587,
+     "richardson_error": 4.963911226507634e-13,
+     "query_medians_ns": {
+      "native": 1341300,
+      "vector": 1284000
+     }
+    },
+    {
+     "subdivisions": 256,
+     "vertices": 2052,
+     "native": 0.015806737223368488,
+     "vector": 0.015806737223368495,
+     "error": 1.8521821489730916e-08,
+     "curve_sampling_ns": 4472700,
+     "fan_setup_ns": 15154500,
+     "richardson": 0.015806755745188153,
+     "richardson_error": 1.824929096727601e-15,
+     "query_medians_ns": {
+      "native": 4033900,
+      "vector": 1548900
+     }
+    },
+    {
+     "subdivisions": 1024,
+     "vertices": 8196,
+     "native": 0.015806754587576445,
+     "vector": 0.015806754587576407,
+     "error": 1.1576135328095205e-09,
+     "curve_sampling_ns": 7598500,
+     "fan_setup_ns": 39503000,
+     "richardson": 0.01580675574519031,
+     "richardson_error": 3.3306690738754696e-16,
+     "query_medians_ns": {
+      "native": 17057000,
+      "vector": 4808200
+     }
+    }
+   ]
+  }
+ ]
+}

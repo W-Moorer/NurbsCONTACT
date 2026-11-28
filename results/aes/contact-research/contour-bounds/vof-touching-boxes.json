@@ -1,0 +1,140 @@
+{
+ "case": "touching-boxes",
+ "voftools": "6.0",
+ "numpy": "2.1.2",
+ "target_abs_error": 1e-08,
+ "rows": [
+  {
+   "cap": 0,
+   "velocity": [
+    0.0,
+    0.0,
+    0.75
+   ],
+   "omega": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "reference": 7.25,
+   "certified_radius": 0.0,
+   "cad_median_ns": 865000,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 4,
+     "native": 7.25,
+     "vector": 7.25,
+     "error": 0.0,
+     "curve_sampling_ns": 478500,
+     "fan_setup_ns": 1010800,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 1574200,
+      "vector": 765500
+     }
+    }
+   ]
+  },
+  {
+   "cap": 0,
+   "velocity": [
+    0,
+    0,
+    0.23
+   ],
+   "omega": [
+    0.6,
+    0.8,
+    0
+   ],
+   "reference": 4.562444444444444,
+   "certified_radius": 3.8333780331221506e-57,
+   "cad_median_ns": 2691100,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 4,
+     "native": 4.562444444444445,
+     "vector": 4.562444444444444,
+     "error": 8.881784197001252e-16,
+     "curve_sampling_ns": 545400,
+     "fan_setup_ns": 1162300,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 2241600,
+      "vector": 1041800
+     }
+    }
+   ]
+  },
+  {
+   "cap": 0,
+   "velocity": [
+    0,
+    0,
+    -0.1
+   ],
+   "omega": [
+    -0.8,
+    0.6,
+    0
+   ],
+   "reference": 5.2250000000000005,
+   "certified_radius": 1.2744735336537457e-57,
+   "cad_median_ns": 1470500,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 4,
+     "native": 5.2250000000000005,
+     "vector": 5.2250000000000005,
+     "error": 0.0,
+     "curve_sampling_ns": 339300,
+     "fan_setup_ns": 763200,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 2205700,
+      "vector": 1016200
+     }
+    }
+   ]
+  },
+  {
+   "cap": 0,
+   "velocity": [
+    0,
+    0,
+    1
+   ],
+   "omega": [
+    0,
+    0,
+    0
+   ],
+   "reference": 7.0,
+   "certified_radius": 0.0,
+   "cad_median_ns": 795400,
+   "levels": [
+    {
+     "subdivisions": 1,
+     "vertices": 4,
+     "native": 7.0,
+     "vector": 7.0,
+     "error": 0.0,
+     "curve_sampling_ns": 353800,
+     "fan_setup_ns": 738400,
+     "richardson": null,
+     "richardson_error": null,
+     "query_medians_ns": {
+      "native": 665700,
+      "vector": 632800
+     }
+    }
+   ]
+  }
+ ]
+}
