@@ -43,6 +43,9 @@ struct ContactWork {
     std::size_t boolean_queries{}, boolean_input_faces{}, local_solid_uses{}, local_solid_builds{};
     double mesh_detection_s{}, mesh_placement_s{}, mesh_boolean_s{};
     std::size_t cad_boolean_queries{};
+    std::size_t cad_impulse_footprints{}, cad_impulse_spline_faces{}, cad_impulse_rational_faces{};
+    std::size_t impulse_patch_accepts{}, impulse_patch_sites{}, impulse_patch_fallbacks{};
+    std::size_t impulse_patch_spin_rejects{}, impulse_patch_slip_rejects{}, impulse_patch_moment_rejects{}, impulse_patch_residual_rejects{};
     std::size_t cad_region_cache_hits{};
     std::size_t rejected_region_depths{};
     double last_rejected_depth_m{}, last_depth_limit_m{};

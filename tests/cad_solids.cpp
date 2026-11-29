@@ -334,6 +334,25 @@ void check(CadEventMethod chen) {
     require(overlap.size()==1,"coplanar box boundaries");
     close(overlap[0].normal[0],1.,1e-8,"box normal");
     close(overlap[0].depth_m,.001,1e-8,"box depth");
+    if (chen==CadEventMethod::conservative_advancement) {
+        const auto spline_box=BRepBuilderAPI_NurbsConvert(box).Shape();
+        const auto slab=BRepBuilderAPI_NurbsConvert(BRepPrimAPI_MakeBox(10.,20.,20.).Shape()).Shape();
+        auto footprint=cad_solid_region_query(slab,spline_box,{},chen,true);
+        ContactWork measured;
+        const auto sites=footprint->regions(origin,ContactPose{{.009,.002,.003}},measured);
+        require(sites.size()==4 && measured.cad_impulse_footprints==1 && measured.cad_impulse_spline_faces>0,
+                "trimmed B-spline caps did not return the four actual overlap corners");
+        bool corners[2][2]{};
+        for (const auto& site:sites) {
+            close(site.point[0],.0095,1e-8,"common midplane");
+            close(site.depth_m,.001,1e-8,"CAD edge depth");
+            const int y=site.point[1]>.007,z=site.point[2]>.008;
+            close(site.point[1],y ? .012:.002,1e-8,"trimmed y extent");
+            close(site.point[2],z ? .013:.003,1e-8,"trimmed z extent");
+            require(!corners[y][z],"duplicate support vertex");
+            corners[y][z]=true;
+        }
+    }
     const auto booleans=work.cad_boolean_queries;
     const auto cached=blocks->regions(origin,ContactPose{{.009,0,0}},work);
     require(cached.size()==1 && cached[0].point==overlap[0].point && work.cad_boolean_queries==booleans

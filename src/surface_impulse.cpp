@@ -140,6 +140,154 @@ void solve_blocks(std::vector<Block>& blocks,SurfaceImpulseResult& result,Impuls
     throw UnresolvedContact("contact impulse iteration did not converge");
 }
 
+struct SupportVertex { double x,y; std::size_t site; };
+double turn(SupportVertex a,SupportVertex b,SupportVertex c) {
+    return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+}
+using SupportWeights=std::vector<std::pair<std::size_t,double>>;
+
+// Coordinates are relative to the required line of action. Find the origin
+// in a vertex, segment or triangle of the projected contact footprint.
+SupportWeights support_weights(std::vector<SupportVertex> points) {
+    const SupportVertex origin{};
+    std::sort(points.begin(),points.end(),[](auto a,auto b) {
+        return a.x!=b.x ? a.x<b.x : a.y<b.y;
+    });
+    points.erase(std::unique(points.begin(),points.end(),[](auto a,auto b){return a.x==b.x && a.y==b.y;}),points.end());
+    std::vector<SupportVertex> hull;
+    auto append=[&](SupportVertex v,std::size_t start) {
+        while (hull.size()>=start+2 && turn(hull[hull.size()-2],hull.back(),v)<=0) hull.pop_back();
+        hull.push_back(v);
+    };
+    for (auto p:points) append(p,0);
+    const auto start=hull.size()-1;
+    for (auto it=points.rbegin()+1;it!=points.rend();++it) append(*it,start);
+    if (hull.size()>1) hull.pop_back();
+    double radius=0;
+    for (auto p:hull) radius=std::max(radius,std::hypot(p.x,p.y));
+    const double eps=1e-12*std::max(radius,1e-9);
+    for (auto p:hull) if (std::hypot(p.x,p.y)<=eps) return {{p.site,1.}};
+    for (std::size_t i=0;i<hull.size();++i) {
+        auto a=hull[i],b=hull[(i+1)%hull.size()];
+        const double dx=b.x-a.x,dy=b.y-a.y,s=dx*dx+dy*dy;
+        if (s==0) continue;
+        const double t=std::clamp(-(a.x*dx+a.y*dy)/s,0.,1.);
+        if (std::hypot(a.x+t*dx,a.y+t*dy)<=eps) return {{a.site,1-t},{b.site,t}};
+    }
+    for (std::size_t i=2;i<hull.size();++i) {
+        auto a=hull[0],b=hull[i-1],c=hull[i];
+        const double area=turn(a,b,c);
+        if (area<=0) continue;
+        const double wa=turn(b,c,origin)/area,wb=turn(c,a,origin)/area,wc=turn(a,b,origin)/area;
+        if (std::min({wa,wb,wc})>=0) return {{a.site,wa},{b.site,wb},{c.site,wc}};
+    }
+    return {};
+}
+
+bool predict_patch(std::vector<Block>& blocks,SurfaceImpulseResult& result,ImpulseLaw law,double tol,
+                   const PatchImpulseBody& free,const ContactPair& pair,const ContactBodyState& a,
+                   const ContactBodyState& b,const Vector& velocity,ContactWork& work) {
+    if (blocks.size()<2 || !(free.mass>0) || (free.body!=pair.a && free.body!=pair.b)) return false;
+    const auto& support=free.body==pair.a ? b : a;
+    for (const auto& twist:support.derivative)
+        if (squared(twist.angular)>0 || squared(twist.linear)>0) return false;
+    const auto& dynamic=free.body==pair.a ? a : b;
+    Vec dw=sub(a.prescribed.angular,b.prescribed.angular); // desired change of B-minus-A angular velocity
+    for (std::size_t j=0;j<velocity.size();++j)
+        dw=add(dw,scale(sub(a.derivative[j].angular,b.derivative[j].angular),velocity[j]));
+    const auto& first=blocks.front();
+    Vec incident{};
+    constexpr double predictor_speed_tol=1e-6;
+    for (std::size_t i=0;i<blocks.size();++i) {
+        const auto& block=blocks[i];
+        if (block.pair!=first.pair || length(sub(block.region.normal,first.region.normal))>1e-7) return false;
+        const Vec arm=sub(block.region.point,free.world_center);
+        if (free.prior_relative_spin && length(arm)*(*free.prior_relative_spin)>predictor_speed_tol) {
+            ++work.impulse_patch_spin_rejects;
+            return false;
+        }
+        Vec value=cross3(dw,arm);
+        for (int k=0;k<3;++k) value=add(value,scale(block.axes[k],block.bias[k]));
+        if (i==0) incident=value;
+        else if (length(sub(value,incident))>predictor_speed_tol) return false;
+    }
+    const auto n=first.region.normal;
+    const double vn=dot3(incident,n),normal=-free.mass*vn;
+    if (!(normal>0)) return false;
+    Vec tangent=scale(sub(incident,scale(n,vn)),-free.mass);
+    const double required=length(tangent),limit=first.mu*normal;
+    if (free.prior_relative_spin && limit-required<=free.mass*predictor_speed_tol) {
+        ++work.impulse_patch_slip_rejects;
+        return false;
+    }
+    if (required>limit) tangent=scale(tangent,limit/required);
+    const Vec force=add(scale(n,normal),tangent);
+    const auto local=dynamic.pose.inverse_rotate(dw);
+    const auto& I=free.inertia;
+    const Vec moment=dynamic.pose.rotate({dot3(I[0],local),dot3(I[1],local),dot3(I[2],local)});
+    const auto axes=frame(scale(force,1/length(force)));
+    const double yaw_couple=required<limit ? dot3(force,moment)/normal : 0.;
+    const Vec carried=sub(moment,scale(n,yaw_couple));
+    const Vec line=scale(cross3(force,carried),1/squared(force));
+    std::vector<SupportVertex> footprint;
+    for (std::size_t i=0;i<blocks.size();++i) {
+        const Vec r=sub(sub(blocks[i].region.point,free.world_center),line);
+        footprint.push_back({dot3(r,axes[0]),dot3(r,axes[1]),i});
+    }
+    const auto weights=support_weights(std::move(footprint));
+    if (weights.empty()) { ++work.impulse_patch_moment_rejects; return false; }
+    // A sticking patch can supply a free yaw couple: an equal and opposite
+    // tangential impulse at two sites, with unchanged total linear impulse.
+    // The original disk law and moment are checked after this correction.
+    std::vector<Vec> impulses;
+    for (auto [i,w]:weights) impulses.push_back(scale(force,w));
+    if (yaw_couple!=0 && weights.size()>1) {
+        double best=0.;
+        std::size_t first_site=0,second_site=0;
+        Vec axis{};
+        for (std::size_t i=0;i<weights.size();++i) for (std::size_t j=0;j<i;++j) {
+            auto arm=sub(blocks[weights[i].first].region.point,blocks[weights[j].first].region.point);
+            const auto direction=cross3(n,arm);
+            const double score=squared(direction)*std::min(weights[i].second,weights[j].second);
+            if (score>best) { best=score; axis=direction; first_site=i; second_site=j; }
+        }
+        if (best>0) {
+            auto couple=scale(axis,yaw_couple/squared(axis));
+            impulses[first_site]=add(impulses[first_site],couple);
+            impulses[second_site]=sub(impulses[second_site],couple);
+        }
+    }
+    Vec realized{};
+    for (std::size_t j=0;j<weights.size();++j)
+        realized=add(realized,cross3(sub(blocks[weights[j].first].region.point,free.world_center),impulses[j]));
+    double moment_scale=length(moment);
+    for (auto [i,w]:weights)
+        moment_scale+=w*length(sub(blocks[i].region.point,free.world_center))*length(force);
+    if (length(sub(moment,realized))>1e-10*std::max(moment_scale,1e-20)) {
+        ++work.impulse_patch_moment_rejects;
+        return false;
+    }
+    Vector dv(velocity.size());
+    for (std::size_t s=0;s<weights.size();++s) {
+        auto& block=blocks[weights[s].first];
+        for (int k=0;k<3;++k) {
+            block.impulse[k]=dot3(impulses[s],block.axes[k]);
+            for (std::size_t j=0;j<dv.size();++j) dv[j]+=block.impulse[k]*block.response[k][j];
+        }
+    }
+    const auto residual=natural_residual(blocks,dv,law);
+    if (residual>tol) {
+        for (auto [i,w]:weights) blocks[i].impulse={};
+        ++work.impulse_patch_residual_rejects;
+        return false;
+    }
+    result.velocity_change=std::move(dv);
+    result.residual_m_s=residual;
+    ++work.impulse_patch_accepts;
+    for (auto [i,w]:weights) if (w>0) ++work.impulse_patch_sites;
+    return true;
+}
+
 // Project onto the Coulomb cone in the R metric and differentiate the impulse
 // w.r.t. minus contact velocity. Contact coordinates are (t1,t2,n).
 struct SapProjection {
@@ -303,7 +451,8 @@ ImpulseLaw parse_impulse_law(std::string_view name) {
 
 SurfaceImpulseResult surface_impulses(ImpulseLaw law,std::span<const ContactBodyState> bodies,
         std::span<const ContactPair> pairs,const Vector& velocity,double h,
-        const InverseMass& inverse_mass,ContactWork& work,std::span<const ContactSample> previous) {
+        const InverseMass& inverse_mass,ContactWork& work,std::span<const ContactSample> previous,
+        const PatchImpulseBody* patch_body) {
     if (!(std::isfinite(h) && h>0)) throw std::invalid_argument("invalid impulse step duration");
     if (!previous.empty() && previous.size()!=pairs.size()) throw std::invalid_argument("invalid impact history");
     SurfaceImpulseResult result{Vector(velocity.size()),std::vector<ContactSample>(pairs.size())};
@@ -390,7 +539,16 @@ SurfaceImpulseResult surface_impulses(ImpulseLaw law,std::span<const ContactBody
     if (!blocks.empty()) {
         if (law==ImpulseLaw::sap) solve_sap(blocks,result,inverse_mass,tolerance);
         else if (law==ImpulseLaw::augmented_lagrange) augmented_solve(blocks,result,tolerance);
-        else solve_blocks(blocks,result,law,tolerance);
+        else {
+            bool accepted=false;
+            if (patch_body && (law==ImpulseLaw::soccp || law==ImpulseLaw::ncp)) {
+                const auto& pair=pairs[blocks.front().pair];
+                accepted=predict_patch(blocks,result,law,tolerance,*patch_body,pair,bodies[pair.a],
+                                       bodies[pair.b],velocity,work);
+                if (!accepted) ++work.impulse_patch_fallbacks;
+            }
+            if (!accepted) solve_blocks(blocks,result,law,tolerance);
+        }
     }
     for (const auto& block:blocks) {
         auto& contact=result.contacts[block.pair];

@@ -74,7 +74,18 @@ struct TranslationSample {
     Vec displacement;
 };
 
-using Drive = std::variant<std::monostate,Orbit,std::vector<TranslationSample>>;
+struct Spin {
+    double speed, start, ramp;
+    // Exact angle, angular speed and acceleration for a smoothstep speed ramp.
+    Vec motion(double time) const {
+        const double elapsed=time-start;
+        if (elapsed<=0) return {};
+        if (elapsed>=ramp) return {speed*(elapsed-.5*ramp),speed,0.};
+        const double x=elapsed/ramp;
+        return {speed*ramp*x*x*x*(1.-.5*x),speed*x*x*(3.-2*x),6.*speed*x*(1.-x)/ramp};
+    }
+};
+using Drive = std::variant<std::monostate,Orbit,std::vector<TranslationSample>,Spin>;
 
 struct Body {
     std::shared_ptr<const ContactSurface> surface;
@@ -132,6 +143,7 @@ void expect(std::istream& in,std::string_view expected) {
 struct SurfaceOptions {
     std::string method;
     std::optional<ImpulseLaw> impulse_law;
+    enum class PatchSupport { original, full, adaptive } patch_support{PatchSupport::original};
     Path mesh_directory,compiled_directory;
     Path progress_file;
     Path replay_file;
@@ -307,6 +319,11 @@ Input read_scene(const Path& path,double deflection,std::optional<PairBackend> p
             const auto kind=take<std::string>(in);
             if (kind=="orbit") {
                 body.drive=Orbit{vector(in),unit(vector(in)),number(in)};
+            } else if (kind=="spin") {
+                Spin spin{number(in),number(in),number(in)};
+                if (body.hinge>=0 || !body.translations.empty() || spin.start<0 || spin.ramp<=0)
+                    throw std::invalid_argument("spin requires a prescribed body, nonnegative start and positive ramp duration");
+                body.drive=spin;
             } else if (kind=="table") {
                 if (body.hinge>=0 || !body.translations.empty())
                     throw std::invalid_argument("tabulated drive requires a prescribed body");
@@ -322,7 +339,7 @@ Input read_scene(const Path& path,double deflection,std::optional<PairBackend> p
                 }
                 body.drive=std::move(table);
             } else {
-                throw std::invalid_argument("unknown translation drive");
+                throw std::invalid_argument("unknown body drive");
             }
         }
     }
@@ -472,7 +489,8 @@ Input read_scene(const Path& path,double deflection,std::optional<PairBackend> p
             } else if (surface_options.cad()) {
                 pair.regions=cad_solid_region_query(shapes.at(files[pair.a]),shapes.at(files[pair.b]),centers,
                     surface_options.method=="chen-2026" ? CadEventMethod::chen_2026 :
-                    surface_options.method=="chen-2024" ? CadEventMethod::chen_2024 : CadEventMethod::conservative_advancement);
+                    surface_options.method=="chen-2024" ? CadEventMethod::chen_2024 : CadEventMethod::conservative_advancement,
+                    surface_options.patch_support!=SurfaceOptions::PatchSupport::original);
             } else {
 #ifdef NC_WITH_CPU_MESH
                 pair.regions=cpu::mesh_region_query(meshes[pair.a],meshes[pair.b],cpu::mesh_method(surface_options.method),
@@ -522,6 +540,10 @@ std::vector<ContactBodyState> kinematics(const Input& input,const Vector& q,doub
             state.pose.origin=add(state.pose.origin,offset);
             state.prescribed.linear=cross3(spin,offset);
             acceleration=cross3(spin,state.prescribed.linear);
+        } else if (const auto* spin=std::get_if<Spin>(&body.drive)) {
+            const Vec motion=spin->motion(time);
+            state.pose.angle+=motion[0];
+            state.prescribed.angular=scale(state.pose.axis,motion[1]);
         } else if (const auto* table=std::get_if<std::vector<TranslationSample>>(&body.drive)) {
             const auto end=std::upper_bound(table->begin(),table->end()-1,time,
                 [](double t,const TranslationSample& row) { return t<row.time; });
@@ -550,6 +572,10 @@ double specific_force(const Accelerometer& sensor,const Body& body,const Contact
     }
     const Vec arm=pose.pose.rotate(sensor.point);
     Vec acceleration=sub(base_acceleration,gravity);
+    if (const auto* spin=std::get_if<Spin>(&body.drive)) {
+        const Vec alpha=scale(pose.pose.axis,spin->motion(state.time)[2]);
+        acceleration=add(acceleration,add(cross3(alpha,arm),cross3(pose.prescribed.angular,cross3(pose.prescribed.angular,arm))));
+    }
     for (std::size_t i=0;i<state.a.size();++i) {
         acceleration=add(acceleration,scale(pose.derivative[i].at(arm),state.a[i]));
     }
@@ -920,6 +946,7 @@ struct ImpulseSteps {
     const StepAcceptanceFunction& guard;
     ContactWork& work;
     HhtStats& stats;
+    bool adaptive_patch{};
     HhtStats smooth_stats{};
     std::size_t solves{},regions{},iterations{};
     double residual{};
@@ -949,8 +976,31 @@ struct ImpulseSteps {
                 if (body.free) body.free->angular_impulse_response(trial.q,row,dv);
             return dv;
         };
-        auto answer=surface_impulses(law,kinematics(input,trial.q,trial.time),input.pairs,
-                                     trial.v,h,inverse,work,previous);
+        const auto poses=kinematics(input,trial.q,trial.time);
+        std::optional<PatchImpulseBody> patch;
+        if (adaptive_patch && input.pairs.size()==1) {
+            const auto& pair=input.pairs.front();
+            for (auto id:{pair.a,pair.b}) {
+                const auto& body=input.bodies[id];
+                if (!body.free) continue;
+                const auto other=id==pair.a ? pair.b : pair.a;
+                const auto& support=input.bodies[other];
+                if (support.free || support.hinge>=0 || !support.translations.empty()) continue;
+                const bool driven=!std::holds_alternative<std::monostate>(support.drive);
+                std::optional<double> prior_spin;
+                if (driven) {
+                    const auto previous_poses=kinematics(input,state.q,state.time);
+                    const auto before=previous_poses[other].prescribed;
+                    const auto now=poses[other].prescribed;
+                    if (squared(now.angular)==0 || before.linear!=now.linear || before.angular!=now.angular) continue;
+                    const auto omega=previous_poses[id].pose.rotate(body.free->body_angular_velocity(state.q,state.v));
+                    prior_spin=length(sub(omega,before.angular));
+                }
+                const auto j=body.free->first;
+                patch=PatchImpulseBody{id,{trial.q[j],trial.q[j+1],trial.q[j+2]},body.mass,body.free->inertia,prior_spin};
+            }
+        }
+        auto answer=surface_impulses(law,poses,input.pairs,trial.v,h,inverse,work,previous,patch ? &*patch : nullptr);
         ++solves;
         regions+=answer.regions;
         iterations+=answer.iterations;
@@ -1254,7 +1304,8 @@ void simulate(const Path& scene,double deflection,double dt,double duration,unsi
         samples.push_back(state);
         observed_contacts.push_back(previous);
         progress_step(0,state);
-        ImpulseSteps integrator{*surface.impulse_law,input,mass,smooth ? &*smooth : nullptr,accept_step,work,stats};
+        ImpulseSteps integrator{*surface.impulse_law,input,mass,smooth ? &*smooth : nullptr,accept_step,work,stats,
+                                surface.patch_support==SurfaceOptions::PatchSupport::adaptive};
         for (std::size_t s=1;s<=steps;++s) {
             Vector normal(input.pairs.size());
             std::vector<Vec> friction(input.pairs.size());
@@ -1430,7 +1481,9 @@ void simulate(const Path& scene,double deflection,double dt,double duration,unsi
             "mesh_pair_bvh_builds,mesh_pair_bvh_reuses,mesh_patch_builds,mesh_patch_reuses,mesh_parallel_batches,mesh_max_workers,"
             "cad_region_index_s,cad_region_select_s,cad_region_common_s,cad_region_extract_s,"
             "cad_patch_queries,cad_patch_batches,cad_patch_batch_s,cad_patch_broad_s,cad_patch_search_s,cad_patch_group_s,cad_patch_area_s,cad_window_builds,cad_window_reuses,cad_path_reuses,cad_skipped_area_nodes,cad_pressure_clipped,cad_pressure_full,cad_full_blocks,cad_partial_blocks,cad_shared_columns,"
-            "cad_depth_tests,cad_depth_excluded,cad_depth_refinements,cad_depth_accepted,cad_depth_empty_blocks,cad_depth_interior_blocks,cad_quadrature_rules,cad_quadrature_converged\n"
+            "cad_depth_tests,cad_depth_excluded,cad_depth_refinements,cad_depth_accepted,cad_depth_empty_blocks,cad_depth_interior_blocks,cad_quadrature_rules,cad_quadrature_converged,"
+            "cad_impulse_footprints,cad_impulse_spline_faces,cad_impulse_rational_faces,impulse_patch_accepts,impulse_patch_sites,impulse_patch_fallbacks,"
+            "impulse_patch_spin_rejects,impulse_patch_slip_rejects,impulse_patch_moment_rejects,impulse_patch_residual_rejects\n"
         <<(n || surface.impulse_law ? wall : replay_s)<<','<<setup_s<<','<<steps<<','<<stats.accepted_steps<<','<<stats.subdivisions<<','<<stats.evaluations
         <<','<<stats.maximum_residual<<','<<work.pairs<<','<<work.culled<<','<<work.rays<<','<<work.missing
         <<','<<work.mesh.triangles<<','<<work.closest_queries<<','<<work.unresolved_queries<<','<<work.native_nodes
@@ -1450,6 +1503,10 @@ void simulate(const Path& scene,double deflection,double dt,double duration,unsi
         <<','<<work.cad_patch_search_s<<','<<work.cad_patch_group_s<<','<<work.cad_patch_area_s<<','<<work.cad_window_builds<<','<<work.cad_window_reuses<<','<<work.cad_path_reuses<<','<<work.cad_skipped_area_nodes<<','<<work.cad_pressure_clipped<<','<<work.cad_pressure_full<<','<<work.cad_full_blocks<<','<<work.cad_partial_blocks<<','<<work.cad_shared_columns;
     for (auto value:work.cad_depth_counts) report<<','<<value;
     report<<','<<work.cad_quadrature_rules<<','<<work.cad_quadrature_converged;
+    report<<','<<work.cad_impulse_footprints<<','<<work.cad_impulse_spline_faces<<','<<work.cad_impulse_rational_faces
+          <<','<<work.impulse_patch_accepts<<','<<work.impulse_patch_sites<<','<<work.impulse_patch_fallbacks
+          <<','<<work.impulse_patch_spin_rejects<<','<<work.impulse_patch_slip_rejects<<','<<work.impulse_patch_moment_rejects
+          <<','<<work.impulse_patch_residual_rejects;
     report<<'\n';
     if (!trace || !report) throw std::runtime_error("failed to write contact run");
 }
@@ -1531,6 +1588,7 @@ int main(int argc,char** argv) {
                         "[--event-tol-s SECONDS --ccd-tol-m METRES] [--mesh-region-scope local|full|fcl|finite|contour-ray] [--penalty-stiffness per-region|shared] [--geometry-update newton|predictor] [--spectral-radius RHO]\n"
                         "  or append --method cad-compiled|cad-boundary [--compiled-dir DIR] [--force-tol-n N --moment-tol-nm NM --cubature adaptive|pose-adaptive|fixed96]\n"
                         "  or append --method cad-occt|cad-local|cad-patch|cad-bezier|cad-bezier-bounds|cad-bezier-relocate|chen-2024|chen-2026 [--solver LAW] [--event-tol-s SECONDS --ccd-tol-m METRES]\n"
+                        "  cad-occt with soccp or ncp: --patch-support full|adaptive\n"
                         "  LAW: penalty|sap|lagrange|augmented-lagrange|lcp|ncp|soccp [--progress FILE]\n";
             return 2;
         }
@@ -1575,6 +1633,11 @@ int main(int argc,char** argv) {
                     event_specified=true;
                 }
                 else if (key=="--ccd-tol-m") surface.distance_tolerance=std::stod(argv[i+1]);
+                else if (key=="--patch-support") {
+                    if (value=="full") surface.patch_support=SurfaceOptions::PatchSupport::full;
+                    else if (value=="adaptive") surface.patch_support=SurfaceOptions::PatchSupport::adaptive;
+                    else throw std::invalid_argument("expected --patch-support full or adaptive");
+                }
                 else if (key=="--solver") {
                     if (value=="penalty") surface.impulse_law.reset();
                     else surface.impulse_law=parse_impulse_law(value);
@@ -1585,6 +1648,9 @@ int main(int argc,char** argv) {
                 surface.method=surface.method=="bvh-aabb" ? "mesh-aabb" : "mesh-obb";
                 if (!region_specified) surface.mesh_regions="finite";
             }
+            if (surface.patch_support!=SurfaceOptions::PatchSupport::original && (surface.method!="cad-occt" ||
+                (surface.impulse_law!=ImpulseLaw::soccp && surface.impulse_law!=ImpulseLaw::ncp)))
+                throw std::invalid_argument("CAD footprint impulses require --method cad-occt and --solver soccp or ncp");
             if (surface.patch() && surface.impulse_law)
                 throw std::invalid_argument("distributed CAD pressure requires the penalty solver");
             if (surface.force_tolerance.has_value()!=surface.moment_tolerance.has_value() ||

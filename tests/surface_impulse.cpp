@@ -18,6 +18,18 @@ public:
 private:
     double depth_;
 };
+class FourSites final : public PairRegionQuery {
+public:
+    explicit FourSites(double sign):sign_(sign) {}
+    std::vector<ContactRegion> regions(ContactPose,ContactPose,ContactWork&) const override {
+        std::vector<ContactRegion> sites;
+        for (double x:{-.15,.15}) for (double y:{-.4,.4}) sites.push_back({{x,y,-.3},{0,0,sign_},.001});
+        return sites;
+    }
+    SurfaceTransition transition(ContactPose,ContactPose,ContactPose,ContactPose,double) const override {return {};}
+private:
+    double sign_;
+};
 
 void near(double a,double b,double tol=3e-8) {
     if (!(std::abs(a-b)<=tol)) throw std::runtime_error("expected "+std::to_string(b)+", got "+std::to_string(a));
@@ -69,9 +81,48 @@ void friction(ImpulseLaw law) {
     near(stick.velocity_change[0],-.001/denom);
     near(stick.velocity_change[1],-.002/denom);
 }
+void patch(bool reversed,double mu,bool yaw=false) {
+    std::vector<ContactBodyState> bodies(2);
+    for (auto& b:bodies) b.derivative.resize(6);
+    for (int i=0;i<3;++i) {
+        bodies[1].derivative[i].linear[i]=1;
+        bodies[1].derivative[i+3].angular[i]=1;
+    }
+    auto p=pair(reversed ? 1:0,reversed ? 0:1,.001,mu);
+    p.regions=std::make_shared<FourSites>(reversed ? -1.:1.);
+    std::vector<ContactPair> pairs{p};
+    PatchImpulseBody free{1,{},1.,{{{1,0,0},{0,1,0},{0,0,1}}},{}};
+    if (yaw) free.prior_relative_spin=0.;
+    Vector velocity=yaw ? Vector{0,0,0,0,0,1e-4} : Vector{1,0,0,0,0,0};
+    auto baseline=solve(ImpulseLaw::soccp,bodies,pairs,velocity);
+    ContactWork work;
+    auto result=surface_impulses(ImpulseLaw::soccp,bodies,pairs,velocity,.01,
+                                 [](const Vector& x){return x;},work,{},&free);
+    for (std::size_t i=0;i<6;++i) near(result.velocity_change[i],baseline.velocity_change[i],2e-7);
+    if (yaw) {
+        near(result.velocity_change[5],-1e-4);
+        if (result.iterations || work.impulse_patch_accepts!=1)
+            throw std::runtime_error("sticking contact failed to balance the yaw couple");
+        free.prior_relative_spin=.1;
+        ContactWork slipping;
+        const auto rejected=surface_impulses(ImpulseLaw::soccp,bodies,pairs,velocity,.01,
+                                             [](const Vector& x){return x;},slipping,{},&free);
+        if (slipping.impulse_patch_spin_rejects!=1 || rejected.iterations!=baseline.iterations)
+            throw std::runtime_error("a rotating support must already share the accepted body spin");
+    } else if (mu==.50) {
+        near(result.velocity_change[4],0);
+        near(result.contacts[0].normal_force,10.);
+        if (result.iterations || work.impulse_patch_accepts!=1 || work.impulse_patch_sites!=2)
+            throw std::runtime_error("edge-supported slide did not pass the full residual");
+    } else if (work.impulse_patch_fallbacks!=1 || result.iterations!=baseline.iterations) {
+        throw std::runtime_error("outside support must reproduce the full solve");
+    }
+}
 }
 int main() {
     try {
+        for (bool reversed:{false,true}) for (double mu:{.5,.55}) patch(reversed,mu);
+        patch(false,.5,true);
         for (const auto name:{"sap","lcp","soccp","ncp","lagrange","augmented-lagrange"}) {
             const auto law=parse_impulse_law(name);
             if (impulse_law_name(law)!=name) return 1;

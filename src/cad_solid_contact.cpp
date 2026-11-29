@@ -4,8 +4,12 @@
 #include "nurbscontact/cad_contact_regions.hpp"
 #include <chrono>
 #include <mutex>
+#include <numeric>
 #include <deque>
 #include <BRepAdaptor_Curve.hxx>
+#include <BRepAdaptor_Surface.hxx>
+#include <Geom_BSplineCurve.hxx>
+#include <Geom_BSplineSurface.hxx>
 #include <BRepAlgoAPI_Common.hxx>
 #include <BRepBndLib.hxx>
 #include <BRepExtrema_DistShapeShape.hxx>
@@ -118,12 +122,93 @@ TopTools_IndexedMapOfShape source_faces(const TopoDS_Shape& shape,BRepAlgoAPI_Co
     return faces;
 }
 
+// Clip normal lines through trim vertices against all oriented faces of a convex
+// polyhedral overlap. Use the local depth only when opposing source caps bound
+// that line. Distinct depths are retained when the opposing caps are tilted.
+std::vector<ContactRegion> footprint(const TopoDS_Shape& solid,const TopTools_IndexedMapOfShape& one,
+        const TopTools_IndexedMapOfShape& two,Vec n,ContactWork& work) {
+    const double tol=4*Precision::Confusion(); // OCCT coordinates are millimetres
+    struct Cap { Vec point,normal; bool from_a,from_b; };
+    std::vector<Cap> planes;
+    bool planar=true;
+    for (TopExp_Explorer it(solid,TopAbs_FACE);it.More();it.Next()) {
+        const auto face=TopoDS::Face(it.Current());
+        BRepAdaptor_Surface surface(face);
+        const auto kind=surface.GetType();
+        if (kind==GeomAbs_BSplineSurface) {
+            ++work.cad_impulse_spline_faces;
+            const auto bs=surface.BSpline();
+            if (bs->IsURational() || bs->IsVRational()) ++work.cad_impulse_rational_faces;
+        }
+        if (kind!=GeomAbs_Plane && kind!=GeomAbs_BSplineSurface) { planar=false; continue; }
+        gp_Pnt p;
+        gp_Vec du,dv;
+        surface.D1(std::midpoint(surface.FirstUParameter(),surface.LastUParameter()),
+                   std::midpoint(surface.FirstVParameter(),surface.LastVParameter()),p,du,dv);
+        const auto normal=du.Crossed(dv);
+        if (normal.Magnitude()<=gp::Resolution()) { planar=false; continue; }
+        const auto u=normal.Normalized();
+        const Vec outward=scale({u.X(),u.Y(),u.Z()},face.Orientation()==TopAbs_REVERSED ? -1. : 1.);
+        const Vec anchor=coordinates(p);
+        if (kind==GeomAbs_BSplineSurface) {
+            const auto bs=surface.BSpline(); // includes the face location
+            for (int i=1;i<=bs->NbUPoles() && planar;++i) for (int j=1;j<=bs->NbVPoles();++j)
+                if (std::abs(dot3(outward,sub(coordinates(bs->Pole(i,j)),anchor)))>tol) { planar=false; break; }
+        }
+        planes.push_back({anchor,outward,one.Contains(face),two.Contains(face)});
+    }
+    if (!planar || planes.size()<4) return {};
+    TopTools_IndexedMapOfShape edges,vertices;
+    TopExp::MapShapes(solid,TopAbs_EDGE,edges);
+    for (int i=1;i<=edges.Extent();++i) {
+        BRepAdaptor_Curve curve(TopoDS::Edge(edges(i)));
+        if (curve.GetType()==GeomAbs_Line) continue;
+        if (curve.GetType()!=GeomAbs_BSplineCurve) return {};
+        const auto bs=curve.BSpline();
+        const auto first=coordinates(curve.Value(curve.FirstParameter()));
+        Vec axis=sub(coordinates(curve.Value(curve.LastParameter())),first);
+        if (length(axis)<=tol) return {};
+        axis=scale(axis,1./length(axis));
+        for (int j=1;j<=bs->NbPoles();++j)
+            if (length(cross3(sub(coordinates(bs->Pole(j)),first),axis))>tol) return {};
+    }
+    TopExp::MapShapes(solid,TopAbs_VERTEX,vertices);
+    std::vector<ContactRegion> sites;
+    for (int i=1;i<=vertices.Extent();++i) {
+        const Vec p=coordinates(BRep_Tool::Pnt(TopoDS::Vertex(vertices(i))));
+        const double inf=std::numeric_limits<double>::infinity();
+        double lower=-inf,upper=inf;
+        for (const auto& face:planes) {
+            const double gap=dot3(face.normal,sub(face.point,p));
+            if (gap < -tol) return {}; // fails convexity
+            const double slope=dot3(face.normal,n);
+            // End caps dominate the normal intersection. Almost tangent side
+            // faces are checked by signed distances below; dividing their
+            // roundoff-sized distances by a tiny slope loses boundary sites.
+            if (face.from_a && slope>.5) upper=std::min(upper,gap/slope);
+            if (face.from_b && slope<-.5) lower=std::max(lower,gap/slope);
+        }
+        const double depth=upper-lower;
+        if (!std::isfinite(depth) || depth<=tol) continue;
+        const Vec high=add(p,scale(n,upper)),low=add(p,scale(n,lower));
+        if (std::any_of(planes.begin(),planes.end(),[&](const Cap& face) {
+                return dot3(face.normal,sub(high,face.point))>tol || dot3(face.normal,sub(low,face.point))>tol;
+            })) continue;
+        const Vec mid=scale(add(p,scale(n,std::midpoint(lower,upper))),.001);
+        if (std::none_of(sites.begin(),sites.end(),[&](const auto& s){return length(sub(mid,s.point))<=.001*tol;}))
+            sites.push_back({mid,n,.001*depth});
+    }
+    if (sites.size()<2) return {};
+    ++work.cad_impulse_footprints;
+    return sites;
+}
+
 }
 namespace cad {
 std::vector<dynamics::ContactRegion> solid_regions(const TopoDS_Shape& first,const TopoDS_Shape& second,
                                                   dynamics::ContactWork& work,bool measure_span,
                                                   std::vector<Vec>* pressure_moment_arms,bool parallel_oriented_boxes,
-                                                  double integration_tolerance) try {
+                                                  double integration_tolerance,bool impulse_footprint) try {
     ++work.cad_boolean_queries;
     BRepAlgoAPI_Common op;
     TopTools_ListOfShape args,tools;
@@ -171,6 +256,13 @@ std::vector<dynamics::ContactRegion> solid_regions(const TopoDS_Shape& first,con
         if (!source_a || !source_b || !(magnitude>1e-10*total))
             throw UnresolvedContact("CAD overlap has no resolved separation normal");
         const auto n=scale(direction,1/magnitude);
+        if (impulse_footprint) {
+            auto sites=footprint(solid,one,two,n,work);
+            if (!sites.empty()) {
+                regions.insert(regions.end(),sites.begin(),sites.end());
+                continue;
+            }
+        }
         double span=0.;
         if (measure_span) {
             gp_Trsf frame;
@@ -194,8 +286,8 @@ namespace {
 class CadSolidPair final : public PairRegionQuery {
 public:
     CadSolidPair(const TopoDS_Shape& a,const TopoDS_Shape& b,std::array<Vec,2> centers,CadEventMethod method,
-                 double chord_reach=0.)
-        : a_(a,centers[0]),b_(b,centers[1]),centers_(centers),chord_reach_(chord_reach) {
+                 double chord_reach=0.,bool impulse_footprint=false)
+        : a_(a,centers[0]),b_(b,centers[1]),centers_(centers),chord_reach_(chord_reach),impulse_footprint_(impulse_footprint) {
         if (method==CadEventMethod::chen_2026) candidate_=chen_2026_candidates(a,b);
         if (method==CadEventMethod::chen_2024) {
 #ifdef NC_WITH_CHEN
@@ -228,10 +320,10 @@ public:
         std::vector<ContactRegion> answer;
         if (!pair.separated) {
             try {
-                answer=solid_regions(pair.a.shape.Moved(TopLoc_Location(ta)),pair.b.shape.Moved(TopLoc_Location(tb)),work,!chord_reach_);
+                answer=solid_regions(pair.a.shape.Moved(TopLoc_Location(ta)),pair.b.shape.Moved(TopLoc_Location(tb)),work,!chord_reach_,nullptr,false,1e-8,impulse_footprint_);
             } catch (const UnresolvedContact&) {
                 if (pair.a.shape.IsSame(a_.shape) && pair.b.shape.IsSame(b_.shape)) throw;
-                answer=solid_regions(a_.shape.Moved(TopLoc_Location(ta)),b_.shape.Moved(TopLoc_Location(tb)),work,!chord_reach_);
+                answer=solid_regions(a_.shape.Moved(TopLoc_Location(ta)),b_.shape.Moved(TopLoc_Location(tb)),work,!chord_reach_,nullptr,false,1e-8,impulse_footprint_);
             }
         }
         if (chord_reach_ && !answer.empty()) {
@@ -432,6 +524,7 @@ private:
     std::array<Vec,2> centers_;
     CandidateQuery candidate_;
     double chord_reach_{};
+    bool impulse_footprint_{};
     mutable std::mutex chord_mutex_;
     mutable std::unique_ptr<CadExitQuery> ray_a_,ray_b_;
     struct ChordHint { Vec anchor; std::array<std::size_t,2> faces; };
@@ -440,8 +533,8 @@ private:
 }
 
 std::shared_ptr<const dynamics::PairRegionQuery> cad_solid_region_query(
-    const TopoDS_Shape& a,const TopoDS_Shape& b,std::array<Vec,2> centers,CadEventMethod chen_events) {
-    return std::make_shared<CadSolidPair>(a,b,centers,chen_events);
+    const TopoDS_Shape& a,const TopoDS_Shape& b,std::array<Vec,2> centers,CadEventMethod chen_events,bool impulse_footprint) {
+    return std::make_shared<CadSolidPair>(a,b,centers,chen_events,0.,impulse_footprint);
 }
 
 std::shared_ptr<const dynamics::PairRegionQuery> cad_local_region_query(
