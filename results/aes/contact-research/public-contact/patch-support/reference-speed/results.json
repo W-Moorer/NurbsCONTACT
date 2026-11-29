@@ -1,0 +1,81 @@
+{
+  "revision": "b3f3c5ca646b39a1bc4fbd8c3ebfb6810fee4bd0",
+  "steady_rotation": true,
+  "python": "3.12.7",
+  "numpy": "2.1.2",
+  "warp": "1.12.1",
+  "newton": "1.0.0",
+  "runs": {
+    "table_reference": {
+      "all_points": {
+        "seconds": [
+          20.250542899942957,
+          16.4783571997541,
+          16.724819599767216
+        ],
+        "outputs": {
+          "final_tilt_deg": 113.07923602084522,
+          "max_tilt_deg": 122.11606782329852,
+          "final_radius_m": 13.684888349808958,
+          "ejected": true
+        },
+        "calls": {
+          "ordinary FBF": 360
+        },
+        "iterations": 2345,
+        "unconverged": 2,
+        "contact_steps": 148,
+        "contact_steps_without_iterations": 23,
+        "sparse_initializations_accepted": 0,
+        "max_reported_residual": 0.0008087023950982926,
+        "repeat_max_difference": {
+          "position_m": 0.0,
+          "orientation_deg": 0.0,
+          "angular_velocity_rad_s": 0.0,
+          "linear_velocity_m_s": 0.0
+        }
+      },
+      "adaptive": {
+        "seconds": [
+          16.83828670042567,
+          14.80175880092429,
+          14.464449500082992
+        ],
+        "outputs": {
+          "final_tilt_deg": 115.11326640734937,
+          "max_tilt_deg": 121.60111550646674,
+          "final_radius_m": 13.683083565675934,
+          "ejected": true
+        },
+        "calls": {
+          "ordinary FBF": 212,
+          "driven support has not established steady rotation": 52,
+          "body is not co-rotating": 64,
+          "required moment outside support": 4,
+          "3 supporting sites": 18,
+          "single contact": 10
+        },
+        "iterations": 1950,
+        "unconverged": 2,
+        "contact_steps": 148,
+        "contact_steps_without_iterations": 41,
+        "sparse_initializations_accepted": 18,
+        "max_reported_residual": 0.0007769244652366492,
+        "repeat_max_difference": {
+          "position_m": 0.0,
+          "orientation_deg": 0.0,
+          "angular_velocity_rad_s": 0.0,
+          "linear_velocity_m_s": 0.0
+        }
+      },
+      "max_frame_difference": {
+        "position_m": 0.01623183562814022,
+        "orientation_deg": 5.816153121648738,
+        "angular_velocity_rad_s": 0.06002103572180928,
+        "linear_velocity_m_s": 0.0046022736895154895,
+        "material_point_m": 0.040573993719568546
+      }
+    }
+  },
+  "sticking_only": false
+}

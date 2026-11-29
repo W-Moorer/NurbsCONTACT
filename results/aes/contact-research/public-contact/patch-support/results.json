@@ -1,0 +1,406 @@
+{
+  "revision": "b3f3c5ca646b39a1bc4fbd8c3ebfb6810fee4bd0",
+  "python": "3.12.7",
+  "numpy": "2.1.2",
+  "warp": "1.12.1",
+  "newton": "1.0.0",
+  "runs": {
+    "box50": {
+      "all_points": {
+        "seconds": [
+          8.904565499804448,
+          7.488909699721262,
+          7.712502599868458
+        ],
+        "outputs": {
+          "final_tilt_deg": 0.0002403091018417054,
+          "max_tilt_deg": 0.11439385891652216
+        },
+        "calls": {
+          "ordinary FBF": 120
+        },
+        "iterations": 1130,
+        "unconverged": 3,
+        "max_reported_residual": 1.1643395274806025e-05,
+        "repeat_max_difference": {
+          "position_m": 0.0,
+          "orientation_deg": 0.0,
+          "angular_velocity_rad_s": 0.0,
+          "linear_velocity_m_s": 0.0
+        },
+        "contact_steps": 120,
+        "contact_steps_without_iterations": 44,
+        "sparse_initializations_accepted": 0
+      },
+      "adaptive": {
+        "seconds": [
+          5.751808399392758,
+          5.712951999914367,
+          5.550760400365107
+        ],
+        "outputs": {
+          "final_tilt_deg": 0.0012383933261136734,
+          "max_tilt_deg": 0.05429101502446842
+        },
+        "calls": {
+          "2 supporting sites": 2,
+          "required moment outside support": 11,
+          "different incident velocities or gaps": 57,
+          "3 supporting sites": 50
+        },
+        "iterations": 630,
+        "unconverged": 3,
+        "max_reported_residual": 1.1217086633724855e-05,
+        "repeat_max_difference": {
+          "position_m": 0.0,
+          "orientation_deg": 0.0,
+          "angular_velocity_rad_s": 0.0,
+          "linear_velocity_m_s": 0.0
+        },
+        "contact_steps": 120,
+        "contact_steps_without_iterations": 73,
+        "sparse_initializations_accepted": 52
+      },
+      "max_frame_difference": {
+        "position_m": 0.00039947474513600447,
+        "orientation_deg": 0.06277597588071315,
+        "angular_velocity_rad_s": 0.06668848175001203,
+        "linear_velocity_m_s": 0.022371768819305794,
+        "material_point_m": 0.0005131348676471018
+      }
+    },
+    "box55": {
+      "all_points": {
+        "seconds": [
+          6.6423642000881955,
+          6.492934499809053,
+          6.429612100124359
+        ],
+        "outputs": {
+          "final_tilt_deg": 90.00000965934575,
+          "max_tilt_deg": 90.00005795607163
+        },
+        "calls": {
+          "ordinary FBF": 120
+        },
+        "iterations": 1020,
+        "unconverged": 0,
+        "max_reported_residual": 1.8848648079199308e-05,
+        "repeat_max_difference": {
+          "position_m": 0.0,
+          "orientation_deg": 0.0,
+          "angular_velocity_rad_s": 0.0,
+          "linear_velocity_m_s": 0.0
+        },
+        "contact_steps": 120,
+        "contact_steps_without_iterations": 35,
+        "sparse_initializations_accepted": 0
+      },
+      "adaptive": {
+        "seconds": [
+          5.400084500433877,
+          5.891433400392998,
+          5.327448100026231
+        ],
+        "outputs": {
+          "final_tilt_deg": 90.00000965934612,
+          "max_tilt_deg": 90.00005795607163
+        },
+        "calls": {
+          "required moment outside support": 15,
+          "different incident velocities or gaps": 40,
+          "no compressive resultant": 3,
+          "2 supporting sites": 62
+        },
+        "iterations": 850,
+        "unconverged": 0,
+        "max_reported_residual": 1.8848648079199308e-05,
+        "repeat_max_difference": {
+          "position_m": 0.0,
+          "orientation_deg": 0.0,
+          "angular_velocity_rad_s": 0.0,
+          "linear_velocity_m_s": 0.0
+        },
+        "contact_steps": 120,
+        "contact_steps_without_iterations": 66,
+        "sparse_initializations_accepted": 59
+      },
+      "max_frame_difference": {
+        "position_m": 1.1819793144240975e-08,
+        "orientation_deg": 2.7928970694771216e-06,
+        "angular_velocity_rad_s": 2.7537221252516773e-06,
+        "linear_velocity_m_s": 4.3871257066045043e-07,
+        "material_point_m": 3.884183661575414e-08
+      }
+    },
+    "incline40": {
+      "all_points": {
+        "seconds": [
+          5.7358996998518705,
+          6.107238299911842,
+          6.145073899824638
+        ],
+        "outputs": {
+          "final_tilt_deg": 26.565049592191343,
+          "max_tilt_deg": 26.565049592191375,
+          "downslope_m": 1.7698922978656797
+        },
+        "calls": {
+          "ordinary FBF": 120
+        },
+        "iterations": 750,
+        "unconverged": 0,
+        "max_reported_residual": 9.047412997915233e-06,
+        "repeat_max_difference": {
+          "position_m": 0.0,
+          "orientation_deg": 0.0,
+          "angular_velocity_rad_s": 0.0,
+          "linear_velocity_m_s": 0.0
+        },
+        "contact_steps": 120,
+        "contact_steps_without_iterations": 0,
+        "sparse_initializations_accepted": 0
+      },
+      "adaptive": {
+        "seconds": [
+          5.530705499346368,
+          6.072739099909086,
+          4.889876199886203
+        ],
+        "outputs": {
+          "final_tilt_deg": 26.565049592191347,
+          "max_tilt_deg": 26.56504959219135,
+          "downslope_m": 1.7698931108739084
+        },
+        "calls": {
+          "3 supporting sites": 120
+        },
+        "iterations": 530,
+        "unconverged": 0,
+        "max_reported_residual": 1.0619688327354954e-05,
+        "repeat_max_difference": {
+          "position_m": 0.0,
+          "orientation_deg": 0.0,
+          "angular_velocity_rad_s": 0.0,
+          "linear_velocity_m_s": 0.0
+        },
+        "contact_steps": 120,
+        "contact_steps_without_iterations": 14,
+        "sparse_initializations_accepted": 14
+      },
+      "max_frame_difference": {
+        "position_m": 8.134490571069411e-07,
+        "orientation_deg": 1.5975665004590186e-06,
+        "angular_velocity_rad_s": 7.898926303201353e-07,
+        "linear_velocity_m_s": 1.796849829708589e-06,
+        "material_point_m": 8.156684075592509e-07
+      }
+    },
+    "incline50": {
+      "all_points": {
+        "seconds": [
+          6.542144500010181,
+          6.166957499983255,
+          6.184893900179304
+        ],
+        "outputs": {
+          "final_tilt_deg": 26.56504959219144,
+          "max_tilt_deg": 26.56504959219144,
+          "downslope_m": 0.0005018926371855115
+        },
+        "calls": {
+          "ordinary FBF": 120
+        },
+        "iterations": 840,
+        "unconverged": 0,
+        "max_reported_residual": 6.397444240069963e-06,
+        "repeat_max_difference": {
+          "position_m": 0.0,
+          "orientation_deg": 0.0,
+          "angular_velocity_rad_s": 0.0,
+          "linear_velocity_m_s": 0.0
+        },
+        "contact_steps": 120,
+        "contact_steps_without_iterations": 13,
+        "sparse_initializations_accepted": 0
+      },
+      "adaptive": {
+        "seconds": [
+          4.560087000427302,
+          3.478361800138373,
+          3.701968599925749
+        ],
+        "outputs": {
+          "final_tilt_deg": 26.565049592191354,
+          "max_tilt_deg": 26.565049592191354,
+          "downslope_m": 0.000501652733118025
+        },
+        "calls": {
+          "3 supporting sites": 120
+        },
+        "iterations": 150,
+        "unconverged": 0,
+        "max_reported_residual": 6.0316430500072075e-06,
+        "repeat_max_difference": {
+          "position_m": 0.0,
+          "orientation_deg": 0.0,
+          "angular_velocity_rad_s": 0.0,
+          "linear_velocity_m_s": 0.0
+        },
+        "contact_steps": 120,
+        "contact_steps_without_iterations": 91,
+        "sparse_initializations_accepted": 91
+      },
+      "max_frame_difference": {
+        "position_m": 2.691954936055057e-07,
+        "orientation_deg": 3.3539945161330104e-06,
+        "angular_velocity_rad_s": 3.212486128362116e-07,
+        "linear_velocity_m_s": 2.1821154367760614e-07,
+        "material_point_m": 2.817069984702091e-07
+      }
+    },
+    "table2": {
+      "all_points": {
+        "seconds": [
+          26.606084999453742,
+          24.483119700627867,
+          23.46020219946513
+        ],
+        "outputs": {
+          "final_tilt_deg": 0.00027847312752723075,
+          "max_tilt_deg": 0.00027847312752723075,
+          "final_radius_m": 1.217152619734809,
+          "ejected": false
+        },
+        "calls": {
+          "ordinary FBF": 360
+        },
+        "iterations": 4175,
+        "unconverged": 0,
+        "max_reported_residual": 1.138395991866922e-05,
+        "repeat_max_difference": {
+          "position_m": 0.0,
+          "orientation_deg": 0.0,
+          "angular_velocity_rad_s": 0.0,
+          "linear_velocity_m_s": 0.0
+        },
+        "contact_steps": 351,
+        "contact_steps_without_iterations": 17,
+        "sparse_initializations_accepted": 0
+      },
+      "adaptive": {
+        "seconds": [
+          13.505735200480558,
+          12.981637200224213,
+          13.426328999863472
+        ],
+        "outputs": {
+          "final_tilt_deg": 2.8924402360757166e-05,
+          "max_tilt_deg": 2.905296002749752e-05,
+          "final_radius_m": 1.2216383214857687,
+          "ejected": false
+        },
+        "calls": {
+          "ordinary FBF": 9,
+          "no compressive resultant": 2,
+          "3 supporting sites": 290,
+          "2 supporting sites": 18,
+          "required moment outside support": 40,
+          "original velocity law failed": 1
+        },
+        "iterations": 1075,
+        "unconverged": 1,
+        "max_reported_residual": 4.247079285671797e-06,
+        "repeat_max_difference": {
+          "position_m": 0.0,
+          "orientation_deg": 0.0,
+          "angular_velocity_rad_s": 0.0,
+          "linear_velocity_m_s": 0.0
+        },
+        "contact_steps": 351,
+        "contact_steps_without_iterations": 296,
+        "sparse_initializations_accepted": 294
+      },
+      "max_frame_difference": {
+        "position_m": 0.004616099558276791,
+        "orientation_deg": 1.2767109041586475,
+        "angular_velocity_rad_s": 0.11488091945649691,
+        "linear_velocity_m_s": 0.016670058203940543,
+        "material_point_m": 0.008995249001056659
+      }
+    },
+    "table5": {
+      "all_points": {
+        "seconds": [
+          9.914035800495185,
+          8.819528899854049,
+          9.345335199614055
+        ],
+        "outputs": {
+          "final_tilt_deg": 73.25243971886488,
+          "max_tilt_deg": 74.3595200353215,
+          "final_radius_m": 19.19300319827592,
+          "ejected": true
+        },
+        "calls": {
+          "ordinary FBF": 360
+        },
+        "iterations": 1085,
+        "unconverged": 0,
+        "max_reported_residual": 1.896357187752848e-05,
+        "repeat_max_difference": {
+          "position_m": 0.0,
+          "orientation_deg": 0.0,
+          "angular_velocity_rad_s": 0.0,
+          "linear_velocity_m_s": 0.0
+        },
+        "contact_steps": 91,
+        "contact_steps_without_iterations": 21,
+        "sparse_initializations_accepted": 0
+      },
+      "adaptive": {
+        "seconds": [
+          9.58662949979771,
+          9.308461899927352,
+          9.070964499842376
+        ],
+        "outputs": {
+          "final_tilt_deg": 23.475979308404995,
+          "max_tilt_deg": 65.78904762909534,
+          "final_radius_m": 19.189475363621508,
+          "ejected": true
+        },
+        "calls": {
+          "ordinary FBF": 269,
+          "no compressive resultant": 2,
+          "3 supporting sites": 2,
+          "2 supporting sites": 18,
+          "required moment outside support": 39,
+          "different incident velocities or gaps": 23,
+          "single contact": 7
+        },
+        "iterations": 1090,
+        "unconverged": 0,
+        "max_reported_residual": 1.1804359293538634e-05,
+        "repeat_max_difference": {
+          "position_m": 0.0,
+          "orientation_deg": 0.0,
+          "angular_velocity_rad_s": 0.0,
+          "linear_velocity_m_s": 0.0
+        },
+        "contact_steps": 91,
+        "contact_steps_without_iterations": 27,
+        "sparse_initializations_accepted": 20
+      },
+      "max_frame_difference": {
+        "position_m": 0.41337067800616323,
+        "orientation_deg": 132.11195150109648,
+        "angular_velocity_rad_s": 1.023575719814401,
+        "linear_velocity_m_s": 0.08986574803183718,
+        "material_point_m": 0.7683337962053498
+      }
+    }
+  },
+  "steady_rotation": false,
+  "sticking_only": false
+}
