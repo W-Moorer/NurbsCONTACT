@@ -1,0 +1,58 @@
+[
+  {
+    "call": 84,
+    "parts": [
+      "reducer-2a",
+      "reducer-2b"
+    ],
+    "pose": [
+      0.09,
+      0.0,
+      0.038,
+      0.0,
+      0.0,
+      -1.0,
+      0.20891746917165277,
+      0.19677493952508077,
+      0.0,
+      0.038,
+      0.0,
+      0.0,
+      1.0,
+      -2.9671362027986397
+    ],
+    "reason": "Unresolved positive exit chord from overlap centroid",
+    "whole_components": 4,
+    "whole_failures": [
+      "Unresolved positive exit chord from overlap centroid"
+    ]
+  },
+  {
+    "call": 2823,
+    "parts": [
+      "reducer-1a",
+      "reducer-1b"
+    ],
+    "pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      25.62374441959828,
+      0.09,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      9.734054876569033
+    ],
+    "reason": "Unresolved positive exit chord from overlap centroid",
+    "whole_components": 2,
+    "whole_failures": [
+      "Unresolved positive exit chord from overlap centroid"
+    ]
+  }
+]

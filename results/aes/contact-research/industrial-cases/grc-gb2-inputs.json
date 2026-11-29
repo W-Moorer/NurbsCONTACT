@@ -1,0 +1,355 @@
+{
+  "doi": "10.7799/1254154",
+  "assets": {
+    "gb2-solidworks.zip": {
+      "bytes": 55207675,
+      "sha256": "bab027f8c2b4c28f6052f55114eb7a62c902d389e7e3299af907512304b9a981",
+      "archived_source": "https://web.archive.org/web/20170427024250id_/https://data.nrel.gov/files/45/3D%20Models.zip",
+      "members_by_type": {
+        ".sldprt": 118,
+        ".sldasm": 12
+      }
+    },
+    "gb2-drawings.zip": {
+      "bytes": 8250091,
+      "sha256": "79bd5fb6c1d6c96e2ff4b1bd3745088ba73bebe773453be6fc75eb7897400c63",
+      "archived_source": "https://web.archive.org/web/20170427024238id_/https://data.nrel.gov/files/45/2D%20Drawings.zip",
+      "members_by_type": {
+        ".pdf": 68
+      }
+    },
+    "gb2-static-log.xlsx": {
+      "bytes": 90543,
+      "sha256": "983b8d15bb9b6b16b994c5a2e5608e662df8270d6c64406aef92affa6daa1771",
+      "archived_source": "https://web.archive.org/web/20170602123322id_/https://data.nrel.gov/files/45/Static%20NTL%20Test%20Log2.xlsx"
+    },
+    "gb2-rated-static.zip": {
+      "bytes": 264108472,
+      "sha256": "4db093a76e68162893305c816ef9150df1fc9cdbb8bf9433000dcaff8ece1555",
+      "archived_source": "https://web.archive.org/web/20170602124715id_/https://data.nrel.gov/files/45/5.2.1%20Static%20NTL%20100%20Power.zip",
+      "members_by_type": {
+        ".tdms": 117
+      }
+    }
+  },
+  "log_sheet": "7 SNTL 100%Q",
+  "pitch_sequence": [
+    {
+      "row": 4,
+      "target_pitch_kNm": 1e-06,
+      "target_yaw_kNm": 0,
+      "recorded_pitch_kNm": 1,
+      "recorded_yaw_kNm": -1
+    },
+    {
+      "row": 5,
+      "target_pitch_kNm": 100,
+      "target_yaw_kNm": 0,
+      "recorded_pitch_kNm": 100,
+      "recorded_yaw_kNm": -1
+    },
+    {
+      "row": 6,
+      "target_pitch_kNm": 200,
+      "target_yaw_kNm": 0,
+      "recorded_pitch_kNm": 199,
+      "recorded_yaw_kNm": -2
+    },
+    {
+      "row": 7,
+      "target_pitch_kNm": 300,
+      "target_yaw_kNm": 0,
+      "recorded_pitch_kNm": 300,
+      "recorded_yaw_kNm": 1
+    },
+    {
+      "row": 8,
+      "target_pitch_kNm": 1e-06,
+      "target_yaw_kNm": 0,
+      "recorded_pitch_kNm": 3,
+      "recorded_yaw_kNm": 0
+    },
+    {
+      "row": 9,
+      "target_pitch_kNm": -100,
+      "target_yaw_kNm": 0,
+      "recorded_pitch_kNm": -100,
+      "recorded_yaw_kNm": -2
+    },
+    {
+      "row": 10,
+      "target_pitch_kNm": -200,
+      "target_yaw_kNm": 0,
+      "recorded_pitch_kNm": -201,
+      "recorded_yaw_kNm": 1
+    },
+    {
+      "row": 11,
+      "target_pitch_kNm": -300,
+      "target_yaw_kNm": 0,
+      "recorded_pitch_kNm": -300,
+      "recorded_yaw_kNm": 2
+    },
+    {
+      "row": 12,
+      "target_pitch_kNm": 1e-06,
+      "target_yaw_kNm": 0,
+      "recorded_pitch_kNm": 0,
+      "recorded_yaw_kNm": -1
+    }
+  ],
+  "records": [
+    {
+      "file": "100% Power/SlowData/Static_NTL_7A_-300kNm_2014_11_12_09_54_53_100Hz.tdms",
+      "sha256": "6f03e701a74fa462f1a5147f82fba7805e02ef41105f497d655fd1decb9841ed",
+      "samples": 6000,
+      "sample_interval_s": 0.01,
+      "azimuth_turns": 22.18250000000001,
+      "signals": {
+        "LSS_TQ": {
+          "mean": 366.36753701043205,
+          "tdms_unit": "kNm"
+        },
+        "LSS_Speed": {
+          "mean": 22.19276236272805,
+          "tdms_unit": " "
+        },
+        "MSBM_yy": {
+          "mean": -299.2509434292127,
+          "tdms_unit": " "
+        },
+        "MSBM_zz": {
+          "mean": -0.1621743701339786,
+          "tdms_unit": " "
+        }
+      },
+      "bearing_bridge_channels": [
+        "BU_Kb00_25",
+        "BU_Kb00_75",
+        "BD_Kb00_25",
+        "BD_Kb00_75",
+        "BU_Kb256_25",
+        "BU_Kb256_75",
+        "BD_Kb256_25",
+        "BD_Kb256_75",
+        "BU_Kb308_25",
+        "BU_Kb308_75",
+        "BD_Kb308_25",
+        "BD_Kb308_75",
+        "CU_Kb00_25",
+        "CU_Kb00_75",
+        "CD_Kb00_25",
+        "CD_Kb00_75",
+        "CU_Kb290_25",
+        "CU_Kb290_75",
+        "CD_Kb290_25",
+        "CD_Kb290_75",
+        "CU_Kb334_25",
+        "CU_Kb334_75",
+        "CD_Kb334_25",
+        "CD_Kb334_75",
+        "AU_Kb00_25",
+        "AU_Kb00_75",
+        "AD_Kb00_25",
+        "AD_Kb00_75",
+        "AU_Kb86_25",
+        "AU_Kb86_75",
+        "AD_Kb86_25",
+        "AD_Kb86_75",
+        "AU_Kb274_25",
+        "AU_Kb274_75",
+        "AD_Kb274_25",
+        "AD_Kb274_75"
+      ]
+    },
+    {
+      "file": "100% Power/SlowData/Static_NTL_7A_0kNm_2014_11_12_09_37_04_100Hz.tdms",
+      "sha256": "a95f5039a247dee87429bf1d79291aa9f8f60ccc44d8acb4c91c89eae376b4b3",
+      "samples": 6000,
+      "sample_interval_s": 0.01,
+      "azimuth_turns": 22.19015776824952,
+      "signals": {
+        "LSS_TQ": {
+          "mean": 362.9277565903294,
+          "tdms_unit": "kNm"
+        },
+        "LSS_Speed": {
+          "mean": 22.202000697270996,
+          "tdms_unit": " "
+        },
+        "MSBM_yy": {
+          "mean": 0.4462459540697142,
+          "tdms_unit": " "
+        },
+        "MSBM_zz": {
+          "mean": -0.5223302348856161,
+          "tdms_unit": " "
+        }
+      },
+      "bearing_bridge_channels": [
+        "BU_Kb00_25",
+        "BU_Kb00_75",
+        "BD_Kb00_25",
+        "BD_Kb00_75",
+        "BU_Kb256_25",
+        "BU_Kb256_75",
+        "BD_Kb256_25",
+        "BD_Kb256_75",
+        "BU_Kb308_25",
+        "BU_Kb308_75",
+        "BD_Kb308_25",
+        "BD_Kb308_75",
+        "CU_Kb00_25",
+        "CU_Kb00_75",
+        "CD_Kb00_25",
+        "CD_Kb00_75",
+        "CU_Kb290_25",
+        "CU_Kb290_75",
+        "CD_Kb290_25",
+        "CD_Kb290_75",
+        "CU_Kb334_25",
+        "CU_Kb334_75",
+        "CD_Kb334_25",
+        "CD_Kb334_75",
+        "AU_Kb00_25",
+        "AU_Kb00_75",
+        "AD_Kb00_25",
+        "AD_Kb00_75",
+        "AU_Kb86_25",
+        "AU_Kb86_75",
+        "AD_Kb86_25",
+        "AD_Kb86_75",
+        "AU_Kb274_25",
+        "AU_Kb274_75",
+        "AD_Kb274_25",
+        "AD_Kb274_75"
+      ]
+    },
+    {
+      "file": "100% Power/SlowData/Static_NTL_7A_0kNm_2014_11_12_09_49_07_100Hz.tdms",
+      "sha256": "468616c1ee69eb2d49ef8208048df018e02844b88f93d5ec59060700bfd1f4b6",
+      "samples": 6000,
+      "sample_interval_s": 0.01,
+      "azimuth_turns": 22.187000000000012,
+      "signals": {
+        "LSS_TQ": {
+          "mean": 365.8909002136827,
+          "tdms_unit": "kNm"
+        },
+        "LSS_Speed": {
+          "mean": 22.194384721659443,
+          "tdms_unit": " "
+        },
+        "MSBM_yy": {
+          "mean": 2.0394532401834766,
+          "tdms_unit": " "
+        },
+        "MSBM_zz": {
+          "mean": 1.1527087527244855,
+          "tdms_unit": " "
+        }
+      },
+      "bearing_bridge_channels": [
+        "BU_Kb00_25",
+        "BU_Kb00_75",
+        "BD_Kb00_25",
+        "BD_Kb00_75",
+        "BU_Kb256_25",
+        "BU_Kb256_75",
+        "BD_Kb256_25",
+        "BD_Kb256_75",
+        "BU_Kb308_25",
+        "BU_Kb308_75",
+        "BD_Kb308_25",
+        "BD_Kb308_75",
+        "CU_Kb00_25",
+        "CU_Kb00_75",
+        "CD_Kb00_25",
+        "CD_Kb00_75",
+        "CU_Kb290_25",
+        "CU_Kb290_75",
+        "CD_Kb290_25",
+        "CD_Kb290_75",
+        "CU_Kb334_25",
+        "CU_Kb334_75",
+        "CD_Kb334_25",
+        "CD_Kb334_75",
+        "AU_Kb00_25",
+        "AU_Kb00_75",
+        "AD_Kb00_25",
+        "AD_Kb00_75",
+        "AU_Kb86_25",
+        "AU_Kb86_75",
+        "AD_Kb86_25",
+        "AD_Kb86_75",
+        "AU_Kb274_25",
+        "AU_Kb274_75",
+        "AD_Kb274_25",
+        "AD_Kb274_75"
+      ]
+    },
+    {
+      "file": "100% Power/SlowData/Static_NTL_7A_0kNm_2014_11_12_09_56_58_100Hz.tdms",
+      "sha256": "812acaeb938719f534e8a866fc33e9bbaf2901bb43b079b92e01eec3a6b00903",
+      "samples": 6000,
+      "sample_interval_s": 0.01,
+      "azimuth_turns": 22.177500000000013,
+      "signals": {
+        "LSS_TQ": {
+          "mean": 366.98596741830295,
+          "tdms_unit": "kNm"
+        },
+        "LSS_Speed": {
+          "mean": 22.18449411603295,
+          "tdms_unit": " "
+        },
+        "MSBM_yy": {
+          "mean": 0.8550195547513249,
+          "tdms_unit": " "
+        },
+        "MSBM_zz": {
+          "mean": 1.0423007181854103,
+          "tdms_unit": " "
+        }
+      },
+      "bearing_bridge_channels": [
+        "BU_Kb00_25",
+        "BU_Kb00_75",
+        "BD_Kb00_25",
+        "BD_Kb00_75",
+        "BU_Kb256_25",
+        "BU_Kb256_75",
+        "BD_Kb256_25",
+        "BD_Kb256_75",
+        "BU_Kb308_25",
+        "BU_Kb308_75",
+        "BD_Kb308_25",
+        "BD_Kb308_75",
+        "CU_Kb00_25",
+        "CU_Kb00_75",
+        "CD_Kb00_25",
+        "CD_Kb00_75",
+        "CU_Kb290_25",
+        "CU_Kb290_75",
+        "CD_Kb290_25",
+        "CD_Kb290_75",
+        "CU_Kb334_25",
+        "CU_Kb334_75",
+        "CD_Kb334_25",
+        "CD_Kb334_75",
+        "AU_Kb00_25",
+        "AU_Kb00_75",
+        "AD_Kb00_25",
+        "AD_Kb00_75",
+        "AU_Kb86_25",
+        "AU_Kb86_75",
+        "AD_Kb86_25",
+        "AD_Kb86_75",
+        "AU_Kb274_25",
+        "AU_Kb274_75",
+        "AD_Kb274_25",
+        "AD_Kb274_75"
+      ]
+    }
+  ]
+}

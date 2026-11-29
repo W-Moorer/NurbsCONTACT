@@ -43,6 +43,9 @@
 #include <string>
 #include <string_view>
 #include <variant>
+#ifdef NC_REDUCER_LOCAL
+#include "../benchmarks/aes/reducer_region_stream.hpp"
+#endif
 
 namespace {
 
@@ -157,6 +160,13 @@ struct SurfaceOptions {
     bool pose_local_cubature{};
     bool chen() const { return method=="chen-2024" || method=="chen-2026"; }
     bool compiled() const { return method=="cad-compiled" || method=="cad-boundary"; }
+    bool streamed() const {
+#ifdef NC_REDUCER_LOCAL
+        return method=="mesh-p2-local";
+#else
+        return false;
+#endif
+    }
     bool patch() const { return compiled() || method=="cad-patch" || method=="cad-bezier" || method=="cad-bezier-bounds" || method=="cad-bezier-relocate"; }
     bool cad() const { return method=="cad-occt" || method=="cad-local" || patch() || chen(); }
 };
@@ -465,6 +475,13 @@ Input read_scene(const Path& path,double deflection,std::optional<PairBackend> p
         };
         for (auto& pair:input.pairs) {
             const std::array centers{center(pair.a),center(pair.b)};
+#ifdef NC_REDUCER_LOCAL
+            if (surface_options.streamed()) {
+                pair.regions=std::make_shared<nc::bench::StreamRegions>(files[pair.a].stem().string(),
+                                                                        files[pair.b].stem().string());
+                continue;
+            }
+#endif
             if (surface_options.compiled()) {
                 std::optional<compiled::LoadQuadrature> rule;
                 if (surface_options.force_tolerance || surface_options.fixed_cubature.value_or(false)) {
@@ -1661,7 +1678,7 @@ int main(int argc,char** argv) {
                 throw std::invalid_argument("predictor geometry requires a mesh or cad-patch penalty method");
             if (surface.share_penalty_stiffness && surface.impulse_law)
                 throw std::invalid_argument("shared penalty stiffness requires the penalty solver");
-            if (!surface.cad() && surface.method!="mesh-aabb" && surface.method!="mesh-obb" && surface.method!="mesh-sap")
+            if (!surface.cad() && !surface.streamed() && surface.method!="mesh-aabb" && surface.method!="mesh-obb" && surface.method!="mesh-sap")
                 throw std::invalid_argument("unknown surface contact method");
             if (surface.chen() && !event_specified) event_tolerance=.2*std::stod(argv[3]);
             if (surface.chen() && !(event_tolerance>0))
@@ -1684,7 +1701,7 @@ int main(int argc,char** argv) {
         if (!named && argc>=11) event_tolerance=std::stod(argv[10]);
         if (!std::isfinite(event_tolerance) || event_tolerance<0) throw std::invalid_argument("invalid event tolerance");
 #ifdef NC_COMPILED_ONLY
-        if (!surface.compiled()) throw std::invalid_argument("expected --method cad-compiled or cad-boundary");
+        if (!surface.compiled() && !surface.streamed()) throw std::invalid_argument("expected a compiled contact method");
 #endif
         simulate(argv[1],std::stod(argv[2]),std::stod(argv[3]),std::stod(argv[4]),
                  static_cast<unsigned>(std::stoul(argv[5])),argv[6],pair_backend,settings,event_tolerance,surface);

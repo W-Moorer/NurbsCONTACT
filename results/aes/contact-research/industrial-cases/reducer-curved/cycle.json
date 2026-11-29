@@ -1,0 +1,306 @@
+{
+  "reference_sha256": "a96b30a1c7daac7aab302a44f2d40b4241dcc83e5a6716684dddd7ec656c0500",
+  "samples": 1401,
+  "reference_peak_abs_torque_Nm": 509.32494922780234,
+  "reference_to_reference_torque_rms_Nm": 94.69336956824073,
+  "methods": {
+    "cad-compiled": {
+      "run": {
+        "method": "cad-compiled",
+        "scene_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+        "exe_sha256": "786a2d5cb1c3a1cb6e35e427a6aa2d2a5831eaa15d1d3c1ebe7ce345be8d04a4",
+        "assets": {
+          "reducer-1a": "da49161ea7cd13eb0bb003b4c24a6459a21aff0a1b87bff7c112d69318b460dc",
+          "reducer-1b": "67d74054f362f0b7b0d8d6f1bffb66ef565a4e2cb90fd28625150cda52210b48",
+          "reducer-2a": "c3c292c1a22baa70ceecf542be54486d252b61b0284d56e68253e59c1d6e0e31",
+          "reducer-2b": "ec870e7dccfa05a08176039ec056000c2fb7063b3b295cd41e15469bead56f4f"
+        },
+        "dt_s": 0.0001,
+        "duration_s": 0.14,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "subdivisions": null,
+        "region_calls": 0,
+        "cold_to_exit_s": 26.857459799968638,
+        "python_geometry_setup_s": 9.619997581467032e-05,
+        "exit_code": 0,
+        "unresolved_queries": 0,
+        "first_unresolved": [],
+        "sector_counts": {},
+        "steps": 1400,
+        "final_time_s": 0.14000000000000087,
+        "output_revolutions": 1.0496847202895392,
+        "final_output_speed_rad_s": 47.04839577509752,
+        "peak_normal_N": [
+          2852.1322139633558,
+          6970.545216035871
+        ],
+        "response_sha256": "44fa7ea69fa9393bd9e1c443f6f3cb3cca23104bed2d675f742dbf29e5cb574e",
+        "last_progress_s": 0.14000000000000087
+      },
+      "native_setup_s": 4.3037128,
+      "native_wall_s": 21.6448145,
+      "subdivisions": 1,
+      "torque_rms_difference_Nm": 50.62670268923459,
+      "original_reference_torque_rms_difference_Nm": 93.35575576477751,
+      "peak_abs_torque_Nm": 432.63084367488136,
+      "output_speed_rms_difference_rad_s": 0.5363865296302507
+    },
+    "cad-boundary": {
+      "run": {
+        "method": "cad-boundary",
+        "scene_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+        "exe_sha256": "786a2d5cb1c3a1cb6e35e427a6aa2d2a5831eaa15d1d3c1ebe7ce345be8d04a4",
+        "assets": {
+          "reducer-1a": "da49161ea7cd13eb0bb003b4c24a6459a21aff0a1b87bff7c112d69318b460dc",
+          "reducer-1b": "67d74054f362f0b7b0d8d6f1bffb66ef565a4e2cb90fd28625150cda52210b48",
+          "reducer-2a": "c3c292c1a22baa70ceecf542be54486d252b61b0284d56e68253e59c1d6e0e31",
+          "reducer-2b": "ec870e7dccfa05a08176039ec056000c2fb7063b3b295cd41e15469bead56f4f"
+        },
+        "dt_s": 0.0001,
+        "duration_s": 0.14,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "subdivisions": null,
+        "region_calls": 0,
+        "cold_to_exit_s": 63.60249760001898,
+        "python_geometry_setup_s": 7.750000804662704e-05,
+        "exit_code": 0,
+        "unresolved_queries": 0,
+        "first_unresolved": [],
+        "sector_counts": {},
+        "steps": 1400,
+        "final_time_s": 0.1400000000000009,
+        "output_revolutions": 1.0496821827093725,
+        "final_output_speed_rad_s": 47.144114920060325,
+        "peak_normal_N": [
+          2852.1322139633558,
+          6970.545216035871
+        ],
+        "response_sha256": "33041a96bdfe925534ee0b4025dca8695a6fbbd7631a1b69f864d4da1be2bd8e",
+        "last_progress_s": 0.1400000000000009
+      },
+      "native_setup_s": 23.066007,
+      "native_wall_s": 39.4198529,
+      "subdivisions": 0,
+      "torque_rms_difference_Nm": 40.55754815431932,
+      "original_reference_torque_rms_difference_Nm": 89.23140191717484,
+      "peak_abs_torque_Nm": 432.63084367488136,
+      "output_speed_rms_difference_rad_s": 0.45703878851215796
+    },
+    "cad-boundary-96": {
+      "run": {
+        "method": "cad-boundary-96",
+        "scene_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+        "exe_sha256": "786a2d5cb1c3a1cb6e35e427a6aa2d2a5831eaa15d1d3c1ebe7ce345be8d04a4",
+        "assets": {
+          "reducer-1a": "da49161ea7cd13eb0bb003b4c24a6459a21aff0a1b87bff7c112d69318b460dc",
+          "reducer-1b": "67d74054f362f0b7b0d8d6f1bffb66ef565a4e2cb90fd28625150cda52210b48",
+          "reducer-2a": "c3c292c1a22baa70ceecf542be54486d252b61b0284d56e68253e59c1d6e0e31",
+          "reducer-2b": "ec870e7dccfa05a08176039ec056000c2fb7063b3b295cd41e15469bead56f4f"
+        },
+        "dt_s": 0.0001,
+        "duration_s": 0.14,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "subdivisions": null,
+        "region_calls": 0,
+        "cold_to_exit_s": 279.96330260002287,
+        "python_geometry_setup_s": 6.440002471208572e-05,
+        "exit_code": 0,
+        "unresolved_queries": 0,
+        "first_unresolved": [],
+        "sector_counts": {},
+        "steps": 1400,
+        "final_time_s": 0.14000000000000087,
+        "output_revolutions": 1.0496839119064303,
+        "final_output_speed_rad_s": 47.243493922587184,
+        "peak_normal_N": [
+          2857.1907800139143,
+          7005.555858451495
+        ],
+        "response_sha256": "236fe58b9d80fec64205779cbd090753c57f47e838e58c5c5db3a281c7a46a81",
+        "last_progress_s": 0.14000000000000087
+      },
+      "native_setup_s": 24.0818187,
+      "native_wall_s": 254.557223,
+      "subdivisions": 2,
+      "torque_rms_difference_Nm": 35.965197242071106,
+      "original_reference_torque_rms_difference_Nm": 90.72195023892384,
+      "peak_abs_torque_Nm": 433.83916697020754,
+      "output_speed_rms_difference_rad_s": 0.4260441089370054
+    },
+    "mesh-p2-local-n5": {
+      "run": {
+        "method": "mesh-p2-local",
+        "scene_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+        "exe_sha256": "786a2d5cb1c3a1cb6e35e427a6aa2d2a5831eaa15d1d3c1ebe7ce345be8d04a4",
+        "assets": {
+          "reducer-1a": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+          "reducer-1b": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+          "reducer-2a": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+          "reducer-2b": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2"
+        },
+        "dt_s": 0.0001,
+        "duration_s": 0.14,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "subdivisions": 5,
+        "region_calls": 2901,
+        "cold_to_exit_s": 457.396510999999,
+        "python_geometry_setup_s": 7.926566499983892,
+        "exit_code": 0,
+        "unresolved_queries": 2,
+        "first_unresolved": [
+          {
+            "call": 84,
+            "parts": [
+              "reducer-2a",
+              "reducer-2b"
+            ],
+            "pose": [
+              0.09,
+              0.0,
+              0.038,
+              0.0,
+              0.0,
+              -1.0,
+              0.20891746917165277,
+              0.19677493952508077,
+              0.0,
+              0.038,
+              0.0,
+              0.0,
+              1.0,
+              -2.9671362027986397
+            ],
+            "reason": "Unresolved positive exit chord from overlap centroid"
+          }
+        ],
+        "sector_counts": {
+          "reducer-1a,reducer-1b": [
+            64,
+            64
+          ],
+          "reducer-2a,reducer-2b": [
+            64,
+            64
+          ]
+        },
+        "steps": 1400,
+        "final_time_s": 0.14000000000000087,
+        "output_revolutions": 1.0496836566835885,
+        "final_output_speed_rad_s": 47.234086348706725,
+        "peak_normal_N": [
+          2930.4017268272273,
+          6926.764325985835
+        ],
+        "response_sha256": "52b0b49135606a4e960649e68465717f5ad9d5ee76bf742f08eb08a688a03626",
+        "last_progress_s": 0.14000000000000087
+      },
+      "native_setup_s": 0.1470601,
+      "native_wall_s": 448.5786886,
+      "subdivisions": 4,
+      "torque_rms_difference_Nm": 36.07257663480127,
+      "original_reference_torque_rms_difference_Nm": 91.76537806220206,
+      "peak_abs_torque_Nm": 429.00601482900925,
+      "output_speed_rms_difference_rad_s": 0.4225174166661014
+    },
+    "mesh-p2-local-n6": {
+      "run": {
+        "method": "mesh-p2-local",
+        "scene_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+        "exe_sha256": "786a2d5cb1c3a1cb6e35e427a6aa2d2a5831eaa15d1d3c1ebe7ce345be8d04a4",
+        "assets": {
+          "reducer-1a": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+          "reducer-1b": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+          "reducer-2a": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+          "reducer-2b": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2"
+        },
+        "dt_s": 0.0001,
+        "duration_s": 0.14,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "subdivisions": 6,
+        "region_calls": 2874,
+        "cold_to_exit_s": 650.1774564000079,
+        "python_geometry_setup_s": 8.601392999989912,
+        "exit_code": 0,
+        "unresolved_queries": 5,
+        "first_unresolved": [
+          {
+            "call": 26,
+            "parts": [
+              "reducer-2a",
+              "reducer-2b"
+            ],
+            "pose": [
+              0.09,
+              0.0,
+              0.038,
+              0.0,
+              0.0,
+              -1.0,
+              0.002947988980639679,
+              0.19677493952508077,
+              0.0,
+              0.038,
+              0.0,
+              0.0,
+              1.0,
+              -3.070059437314149
+            ],
+            "reason": "Unresolved positive exit chord from overlap centroid"
+          }
+        ],
+        "sector_counts": {
+          "reducer-1a,reducer-1b": [
+            64,
+            64
+          ],
+          "reducer-2a,reducer-2b": [
+            64,
+            64
+          ]
+        },
+        "steps": 1400,
+        "final_time_s": 0.14000000000000085,
+        "output_revolutions": 1.0496845944857922,
+        "final_output_speed_rad_s": 47.1846256695643,
+        "peak_normal_N": [
+          2924.8419871370525,
+          6914.694804470953
+        ],
+        "response_sha256": "66604a8fa08a7e38b0ff6482a93a561be0021dd3ced789c74fc5dcea02cf8e8c",
+        "last_progress_s": 0.14000000000000085
+      },
+      "native_setup_s": 0.1266333,
+      "native_wall_s": 640.9150535,
+      "subdivisions": 6,
+      "torque_rms_difference_Nm": 36.47023256085399,
+      "original_reference_torque_rms_difference_Nm": 91.49286729171622,
+      "peak_abs_torque_Nm": 428.2534220572402,
+      "output_speed_rms_difference_rad_s": 0.4276384335589499
+    }
+  }
+}
