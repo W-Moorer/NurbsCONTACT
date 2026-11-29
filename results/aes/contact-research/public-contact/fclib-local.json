@@ -1,0 +1,725 @@
+{
+  "siconos_package": "Ubuntu 22.04 4.3.1+dfsg-2build3",
+  "python": "3.10.12",
+  "scipy": "1.8.0",
+  "numpy": "1.21.5",
+  "external_max_residual": 1e-06,
+  "repeats": 3,
+  "strategy": "local",
+  "runs": [
+    {
+      "file": "Local/siconos/BoxesStack/BoxesStack1-i10267-324.hdf5",
+      "baseline": [
+        {
+          "seconds": 0.005043428000021777,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 8.933154728094084e-09,
+          "velocity_error": 2.5083120222442953e-07
+        },
+        {
+          "seconds": 0.0005115929999419677,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 8.933154728094084e-09,
+          "velocity_error": 2.5083120222442953e-07
+        },
+        {
+          "seconds": 0.00044095199996263545,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 8.933154728094084e-09,
+          "velocity_error": 2.5083120222442953e-07
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.0007531329999892478,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 8.933154728094084e-09,
+          "velocity_error": 2.5083120222442953e-07
+        },
+        {
+          "seconds": 0.0008920020000005024,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 8.933154728094084e-09,
+          "velocity_error": 2.5083120222442953e-07
+        },
+        {
+          "seconds": 0.0004229879999684272,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 8.933154728094084e-09,
+          "velocity_error": 2.5083120222442953e-07
+        }
+      ]
+    },
+    {
+      "file": "Local/siconos/BoxesStack/BoxesStack1-i670-1046.hdf5",
+      "baseline": [
+        {
+          "seconds": 0.0011531679999734479,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 4.08611837853939e-09,
+          "velocity_error": 1.1406543420744268e-08
+        },
+        {
+          "seconds": 0.0006037250000190397,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 4.08611837853939e-09,
+          "velocity_error": 1.1406543420744268e-08
+        },
+        {
+          "seconds": 0.0005919429999039494,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 4.08611837853939e-09,
+          "velocity_error": 1.1406543420744268e-08
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.0006878120000237686,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 4.08611837853939e-09,
+          "velocity_error": 1.1406543420744268e-08
+        },
+        {
+          "seconds": 0.0007169059999796445,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 4.08611837853939e-09,
+          "velocity_error": 1.1406543420744268e-08
+        },
+        {
+          "seconds": 0.0008092179999721338,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 4.08611837853939e-09,
+          "velocity_error": 1.1406543420744268e-08
+        }
+      ]
+    },
+    {
+      "file": "Local/siconos/BoxesStack/BoxesStack1-i99949-635.hdf5",
+      "baseline": [
+        {
+          "seconds": 0.0011556730000847892,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 1.146899799874737e-07,
+          "velocity_error": 6.774164420001404e-07
+        },
+        {
+          "seconds": 0.0005679180000015549,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 1.146899799874737e-07,
+          "velocity_error": 6.774164420001404e-07
+        },
+        {
+          "seconds": 0.0005134670000188635,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 1.146899799874737e-07,
+          "velocity_error": 6.774164420001404e-07
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.0005795600000055856,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 1.146899799874737e-07,
+          "velocity_error": 6.774164420001404e-07
+        },
+        {
+          "seconds": 0.000796905000015613,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 1.146899799874737e-07,
+          "velocity_error": 6.774164420001404e-07
+        },
+        {
+          "seconds": 0.0005387740000060148,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 1.146899799874737e-07,
+          "velocity_error": 6.774164420001404e-07
+        }
+      ]
+    },
+    {
+      "file": "Local/siconos/Capsules/Capsules-i10069-520.hdf5",
+      "baseline": [
+        {
+          "seconds": 0.1385436230000323,
+          "branch": "islands",
+          "sweeps": 797,
+          "residual": 5.592805722015592e-07,
+          "islands": 30,
+          "skipped_contacts": 59,
+          "locally_accepted_islands": 0,
+          "velocity_error": 2.254353883018867e-05
+        },
+        {
+          "seconds": 0.28565357500008304,
+          "branch": "islands",
+          "sweeps": 797,
+          "residual": 5.592805722015592e-07,
+          "islands": 30,
+          "skipped_contacts": 59,
+          "locally_accepted_islands": 0,
+          "velocity_error": 2.254353883018867e-05
+        },
+        {
+          "seconds": 0.2056214629999431,
+          "branch": "islands",
+          "sweeps": 797,
+          "residual": 5.592805722015592e-07,
+          "islands": 30,
+          "skipped_contacts": 59,
+          "locally_accepted_islands": 0,
+          "velocity_error": 2.254353883018867e-05
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.1903241770000932,
+          "branch": "local",
+          "sweeps": 889,
+          "residual": 5.592805722015592e-07,
+          "islands": 30,
+          "skipped_contacts": 59,
+          "locally_accepted_islands": 2,
+          "velocity_error": 2.254353883018867e-05
+        },
+        {
+          "seconds": 0.1650187160000769,
+          "branch": "local",
+          "sweeps": 889,
+          "residual": 5.592805722015592e-07,
+          "islands": 30,
+          "skipped_contacts": 59,
+          "locally_accepted_islands": 2,
+          "velocity_error": 2.254353883018867e-05
+        },
+        {
+          "seconds": 0.1650963839999804,
+          "branch": "local",
+          "sweeps": 889,
+          "residual": 5.592805722015592e-07,
+          "islands": 30,
+          "skipped_contacts": 59,
+          "locally_accepted_islands": 2,
+          "velocity_error": 2.254353883018867e-05
+        }
+      ]
+    },
+    {
+      "file": "Local/siconos/Capsules/Capsules-i5734-432.hdf5",
+      "baseline": [
+        {
+          "seconds": 0.5234011740000142,
+          "branch": "islands",
+          "sweeps": 5890,
+          "residual": 9.510639500586934e-07,
+          "islands": 33,
+          "skipped_contacts": 23,
+          "locally_accepted_islands": 0,
+          "velocity_error": 7.33216265283573e-06
+        },
+        {
+          "seconds": 0.49020853400008946,
+          "branch": "islands",
+          "sweeps": 5890,
+          "residual": 9.510639500586934e-07,
+          "islands": 33,
+          "skipped_contacts": 23,
+          "locally_accepted_islands": 0,
+          "velocity_error": 7.33216265283573e-06
+        },
+        {
+          "seconds": 0.4812908169999446,
+          "branch": "islands",
+          "sweeps": 5890,
+          "residual": 9.510639500586934e-07,
+          "islands": 33,
+          "skipped_contacts": 23,
+          "locally_accepted_islands": 0,
+          "velocity_error": 7.33216265283573e-06
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.5669645789998867,
+          "branch": "local",
+          "sweeps": 6012,
+          "residual": 9.510639500586934e-07,
+          "islands": 33,
+          "skipped_contacts": 23,
+          "locally_accepted_islands": 0,
+          "velocity_error": 6.218136072072122e-06
+        },
+        {
+          "seconds": 0.6097761539999738,
+          "branch": "local",
+          "sweeps": 6012,
+          "residual": 9.510639500586934e-07,
+          "islands": 33,
+          "skipped_contacts": 23,
+          "locally_accepted_islands": 0,
+          "velocity_error": 6.218136072072122e-06
+        },
+        {
+          "seconds": 0.48681871200005844,
+          "branch": "local",
+          "sweeps": 6012,
+          "residual": 9.510639500586934e-07,
+          "islands": 33,
+          "skipped_contacts": 23,
+          "locally_accepted_islands": 0,
+          "velocity_error": 6.218136072072122e-06
+        }
+      ]
+    },
+    {
+      "file": "Local/siconos/Capsules/Capsules-i993-633.hdf5",
+      "baseline": [
+        {
+          "seconds": 0.13755282799991164,
+          "branch": "islands",
+          "sweeps": 1655,
+          "residual": 8.882931719460252e-07,
+          "islands": 33,
+          "skipped_contacts": 67,
+          "locally_accepted_islands": 0,
+          "velocity_error": 8.882931719436151e-07
+        },
+        {
+          "seconds": 0.12861521499996798,
+          "branch": "islands",
+          "sweeps": 1655,
+          "residual": 8.882931719460252e-07,
+          "islands": 33,
+          "skipped_contacts": 67,
+          "locally_accepted_islands": 0,
+          "velocity_error": 8.882931719436151e-07
+        },
+        {
+          "seconds": 0.1377382260000104,
+          "branch": "islands",
+          "sweeps": 1655,
+          "residual": 8.882931719460252e-07,
+          "islands": 33,
+          "skipped_contacts": 67,
+          "locally_accepted_islands": 0,
+          "velocity_error": 8.882931719436151e-07
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.16666357200006132,
+          "branch": "local",
+          "sweeps": 1715,
+          "residual": 8.882931719460252e-07,
+          "islands": 33,
+          "skipped_contacts": 67,
+          "locally_accepted_islands": 2,
+          "velocity_error": 1.057315412486548e-06
+        },
+        {
+          "seconds": 0.14318113900003482,
+          "branch": "local",
+          "sweeps": 1715,
+          "residual": 8.882931719460252e-07,
+          "islands": 33,
+          "skipped_contacts": 67,
+          "locally_accepted_islands": 2,
+          "velocity_error": 1.057315412486548e-06
+        },
+        {
+          "seconds": 0.1498704740000676,
+          "branch": "local",
+          "sweeps": 1715,
+          "residual": 8.882931719460252e-07,
+          "islands": 33,
+          "skipped_contacts": 67,
+          "locally_accepted_islands": 2,
+          "velocity_error": 1.057315412486548e-06
+        }
+      ]
+    },
+    {
+      "file": "Local/siconos/Chain/Chain-i10517-366.hdf5",
+      "baseline": [
+        {
+          "seconds": 0.015621347999967838,
+          "branch": "islands",
+          "sweeps": 341,
+          "residual": 4.1583539718476655e-07,
+          "islands": 2,
+          "skipped_contacts": 1,
+          "locally_accepted_islands": 0,
+          "velocity_error": 8.565132212094879e-07
+        },
+        {
+          "seconds": 0.014707574999988537,
+          "branch": "islands",
+          "sweeps": 341,
+          "residual": 4.1583539718476655e-07,
+          "islands": 2,
+          "skipped_contacts": 1,
+          "locally_accepted_islands": 0,
+          "velocity_error": 8.565132212094879e-07
+        },
+        {
+          "seconds": 0.020084695000036845,
+          "branch": "islands",
+          "sweeps": 341,
+          "residual": 4.1583539718476655e-07,
+          "islands": 2,
+          "skipped_contacts": 1,
+          "locally_accepted_islands": 0,
+          "velocity_error": 8.565132212094879e-07
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.015400687999999718,
+          "branch": "local",
+          "sweeps": 341,
+          "residual": 4.1583539718476655e-07,
+          "islands": 2,
+          "skipped_contacts": 1,
+          "locally_accepted_islands": 0,
+          "velocity_error": 8.565132212094879e-07
+        },
+        {
+          "seconds": 0.015819966999970347,
+          "branch": "local",
+          "sweeps": 341,
+          "residual": 4.1583539718476655e-07,
+          "islands": 2,
+          "skipped_contacts": 1,
+          "locally_accepted_islands": 0,
+          "velocity_error": 8.565132212094879e-07
+        },
+        {
+          "seconds": 0.01639430000000175,
+          "branch": "local",
+          "sweeps": 341,
+          "residual": 4.1583539718476655e-07,
+          "islands": 2,
+          "skipped_contacts": 1,
+          "locally_accepted_islands": 0,
+          "velocity_error": 8.565132212094879e-07
+        }
+      ]
+    },
+    {
+      "file": "Local/siconos/Chain/Chain-i670-329.hdf5",
+      "baseline": [
+        {
+          "seconds": 0.031809861999931854,
+          "branch": "islands",
+          "sweeps": 896,
+          "residual": 6.890415511382961e-12,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.8560734504902143e-08
+        },
+        {
+          "seconds": 0.04428603299993483,
+          "branch": "islands",
+          "sweeps": 896,
+          "residual": 6.890415511382961e-12,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.8560734504902143e-08
+        },
+        {
+          "seconds": 0.036216757000033795,
+          "branch": "islands",
+          "sweeps": 896,
+          "residual": 6.890415511382961e-12,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.8560734504902143e-08
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.043278482999994594,
+          "branch": "local",
+          "sweeps": 896,
+          "residual": 6.890415511382961e-12,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.8560734504902143e-08
+        },
+        {
+          "seconds": 0.04156252899997526,
+          "branch": "local",
+          "sweeps": 896,
+          "residual": 6.890415511382961e-12,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.8560734504902143e-08
+        },
+        {
+          "seconds": 0.041216652000002796,
+          "branch": "local",
+          "sweeps": 896,
+          "residual": 6.890415511382961e-12,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.8560734504902143e-08
+        }
+      ]
+    },
+    {
+      "file": "Local/siconos/Chain/Chain-i997-1430.hdf5",
+      "baseline": [
+        {
+          "seconds": 0.05740679699999873,
+          "branch": "islands",
+          "sweeps": 1365,
+          "residual": 8.393831902871011e-10,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.1492959576150708e-08
+        },
+        {
+          "seconds": 0.04612548300008257,
+          "branch": "islands",
+          "sweeps": 1365,
+          "residual": 8.393831902871011e-10,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.1492959576150708e-08
+        },
+        {
+          "seconds": 0.04407000499998048,
+          "branch": "islands",
+          "sweeps": 1365,
+          "residual": 8.393831902871011e-10,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.1492959576150708e-08
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.05426898000007441,
+          "branch": "local",
+          "sweeps": 1365,
+          "residual": 8.393831902871011e-10,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.1492959576150708e-08
+        },
+        {
+          "seconds": 0.055170423000049595,
+          "branch": "local",
+          "sweeps": 1365,
+          "residual": 8.393831902871011e-10,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.1492959576150708e-08
+        },
+        {
+          "seconds": 0.04408805000002758,
+          "branch": "local",
+          "sweeps": 1365,
+          "residual": 8.393831902871011e-10,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.1492959576150708e-08
+        }
+      ]
+    },
+    {
+      "file": "Local/siconos/KaplasTower/KaplasTower-i10-103.hdf5",
+      "baseline": [
+        {
+          "seconds": 0.0026430149999896457,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 1.3044726996763927e-09,
+          "velocity_error": 5.134773291769618e-10
+        },
+        {
+          "seconds": 0.0020539270000199394,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 1.3044726996763927e-09,
+          "velocity_error": 5.134773291769618e-10
+        },
+        {
+          "seconds": 0.0018910539999978937,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 1.3044726996763927e-09,
+          "velocity_error": 5.134773291769618e-10
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.0021419700000251396,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 1.3044726996763927e-09,
+          "velocity_error": 5.134773291769618e-10
+        },
+        {
+          "seconds": 0.0021617580000565795,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 1.3044726996763927e-09,
+          "velocity_error": 5.134773291769618e-10
+        },
+        {
+          "seconds": 0.0020008390000612053,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 1.3044726996763927e-09,
+          "velocity_error": 5.134773291769618e-10
+        }
+      ]
+    },
+    {
+      "file": "Local/siconos/KaplasTower/KaplasTower-i4-190.hdf5",
+      "baseline": [
+        {
+          "seconds": 0.005934637999985171,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 2.7326430184407745e-09,
+          "velocity_error": 6.170640965437619e-10
+        },
+        {
+          "seconds": 0.0037207410000519303,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 2.7326430184407745e-09,
+          "velocity_error": 6.170640965437619e-10
+        },
+        {
+          "seconds": 0.002609261999964474,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 2.7326430184407745e-09,
+          "velocity_error": 6.170640965437619e-10
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.005479020000052515,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 2.7326430184407745e-09,
+          "velocity_error": 6.170640965437619e-10
+        },
+        {
+          "seconds": 0.005445216999987679,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 2.7326430184407745e-09,
+          "velocity_error": 6.170640965437619e-10
+        },
+        {
+          "seconds": 0.002687497000010808,
+          "branch": "warm",
+          "sweeps": 0,
+          "residual": 2.7326430184407745e-09,
+          "velocity_error": 6.170640965437619e-10
+        }
+      ]
+    },
+    {
+      "file": "Local/siconos/KaplasTower/KaplasTower-i993-29.hdf5",
+      "baseline": [
+        {
+          "seconds": 0.3608239689999664,
+          "branch": "islands",
+          "sweeps": 341,
+          "residual": 3.163211394797971e-07,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.0903379472222456e-06
+        },
+        {
+          "seconds": 0.3293984829999772,
+          "branch": "islands",
+          "sweeps": 341,
+          "residual": 3.163211394797971e-07,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.0903379472222456e-06
+        },
+        {
+          "seconds": 0.36810407699999814,
+          "branch": "islands",
+          "sweeps": 341,
+          "residual": 3.163211394797971e-07,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 1.0903379472222456e-06
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.33338288299989927,
+          "branch": "local",
+          "sweeps": 509,
+          "residual": 2.3531512644784508e-07,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 8.726942713124167e-07
+        },
+        {
+          "seconds": 0.3630101660000946,
+          "branch": "local",
+          "sweeps": 509,
+          "residual": 2.3531512644784508e-07,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 8.726942713124167e-07
+        },
+        {
+          "seconds": 0.3584326930000543,
+          "branch": "local",
+          "sweeps": 509,
+          "residual": 2.3531512644784508e-07,
+          "islands": 1,
+          "skipped_contacts": 0,
+          "locally_accepted_islands": 0,
+          "velocity_error": 8.726942713124167e-07
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "siconos_package": "Ubuntu 22.04 4.3.1+dfsg-2build3",
+  "python": "3.10.12",
+  "scipy": "1.8.0",
+  "numpy": "1.21.5",
+  "external_max_residual": 1e-08,
+  "repeats": 3,
+  "strategy": "islands",
+  "runs": [
+    {
+      "file": "Local/siconos/Capsules/Capsules-i10069-520.hdf5",
+      "baseline": [
+        {
+          "seconds": 4.625510766999923,
+          "branch": "NSGS",
+          "sweeps": 10097,
+          "residual": 7.351569548431913e-12,
+          "velocity_error": 7.974460192183841e-08
+        },
+        {
+          "seconds": 4.197114294000016,
+          "branch": "NSGS",
+          "sweeps": 10097,
+          "residual": 7.351569548431913e-12,
+          "velocity_error": 7.974460192183841e-08
+        },
+        {
+          "seconds": 3.8829787700000225,
+          "branch": "NSGS",
+          "sweeps": 10097,
+          "residual": 7.351569548431913e-12,
+          "velocity_error": 7.974460192183841e-08
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.38893217400004687,
+          "branch": "islands",
+          "sweeps": 11981,
+          "residual": 5.2873149553405294e-09,
+          "islands": 30,
+          "skipped_contacts": 45,
+          "velocity_error": 7.974724969272984e-08
+        },
+        {
+          "seconds": 0.34703544299998157,
+          "branch": "islands",
+          "sweeps": 11981,
+          "residual": 5.2873149553405294e-09,
+          "islands": 30,
+          "skipped_contacts": 45,
+          "velocity_error": 7.974724969272984e-08
+        },
+        {
+          "seconds": 0.34887384199998905,
+          "branch": "islands",
+          "sweeps": 11981,
+          "residual": 5.2873149553405294e-09,
+          "islands": 30,
+          "skipped_contacts": 45,
+          "velocity_error": 7.974724969272984e-08
+        }
+      ]
+    },
+    {
+      "file": "Local/siconos/Capsules/Capsules-i5734-432.hdf5",
+      "baseline": [
+        {
+          "seconds": 2.328512379000017,
+          "branch": "NSGS",
+          "sweeps": 5819,
+          "residual": 6.007255258051804e-12,
+          "velocity_error": 2.2807679884800057e-09
+        },
+        {
+          "seconds": 2.2445152149999785,
+          "branch": "NSGS",
+          "sweeps": 5819,
+          "residual": 6.007255258051804e-12,
+          "velocity_error": 2.2807679884800057e-09
+        },
+        {
+          "seconds": 2.1692736119999836,
+          "branch": "NSGS",
+          "sweeps": 5819,
+          "residual": 6.007255258051804e-12,
+          "velocity_error": 2.2807679884800057e-09
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.45564430499996433,
+          "branch": "islands",
+          "sweeps": 6819,
+          "residual": 8.34514886197352e-09,
+          "islands": 33,
+          "skipped_contacts": 13,
+          "velocity_error": 8.0536516629693e-08
+        },
+        {
+          "seconds": 0.4808281089999582,
+          "branch": "islands",
+          "sweeps": 6819,
+          "residual": 8.34514886197352e-09,
+          "islands": 33,
+          "skipped_contacts": 13,
+          "velocity_error": 8.0536516629693e-08
+        },
+        {
+          "seconds": 0.4508372679999866,
+          "branch": "islands",
+          "sweeps": 6819,
+          "residual": 8.34514886197352e-09,
+          "islands": 33,
+          "skipped_contacts": 13,
+          "velocity_error": 8.0536516629693e-08
+        }
+      ]
+    },
+    {
+      "file": "Local/siconos/Capsules/Capsules-i993-633.hdf5",
+      "baseline": [
+        {
+          "seconds": 0.5730129159999251,
+          "branch": "NSGS",
+          "sweeps": 1365,
+          "residual": 7.000094210014851e-09,
+          "velocity_error": 9.877778461583308e-08
+        },
+        {
+          "seconds": 0.5340825929999937,
+          "branch": "NSGS",
+          "sweeps": 1365,
+          "residual": 7.000094210014851e-09,
+          "velocity_error": 9.877778461583308e-08
+        },
+        {
+          "seconds": 0.6288591850000103,
+          "branch": "NSGS",
+          "sweeps": 1365,
+          "residual": 7.000094210014851e-09,
+          "velocity_error": 9.877778461583308e-08
+        }
+      ],
+      "routed": [
+        {
+          "seconds": 0.12153658800002631,
+          "branch": "islands",
+          "sweeps": 1870,
+          "residual": 7.000094210014851e-09,
+          "islands": 33,
+          "skipped_contacts": 67,
+          "velocity_error": 9.877778461583308e-08
+        },
+        {
+          "seconds": 0.12242739500004518,
+          "branch": "islands",
+          "sweeps": 1870,
+          "residual": 7.000094210014851e-09,
+          "islands": 33,
+          "skipped_contacts": 67,
+          "velocity_error": 9.877778461583308e-08
+        },
+        {
+          "seconds": 0.12615905899997415,
+          "branch": "islands",
+          "sweeps": 1870,
+          "residual": 7.000094210014851e-09,
+          "islands": 33,
+          "skipped_contacts": 67,
+          "velocity_error": 9.877778461583308e-08
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,467 @@
+{
+  "version": "3e2066ef9ba501cf8872ef60be845776d400c5f1",
+  "runs": [
+    {
+      "file": "Local/siconos/BoxesStack/BoxesStack1-i10267-324.hdf5",
+      "sha256": "12a7ed61f60c1f7a680508fa1a99e79ec0604d6e005f623da0cdf3b46f129553",
+      "contacts": 107,
+      "safe_removals": 0,
+      "predicted_modes": {
+        "open": 6,
+        "stick": 101,
+        "slip": 0
+      },
+      "archived_velocity_modes": {
+        "1e-08": {
+          "open": 11,
+          "slip": 0,
+          "stick": 96
+        },
+        "1e-06": {
+          "open": 6,
+          "slip": 0,
+          "stick": 101
+        },
+        "0.0001": {
+          "open": 1,
+          "slip": 0,
+          "stick": 106
+        }
+      },
+      "warm_residual": 8.933154728094084e-09,
+      "candidate_residual": 1.661859321169189e-05,
+      "warm_velocity_error": 2.5083120222442953e-07,
+      "candidate_velocity_error": 4.79365818254721e-07,
+      "linear_iterations": 500,
+      "checked_mode_solve": {
+        "route": "supplied warm start",
+        "residual": 8.933154728094084e-09,
+        "velocity_error": 2.5083120222442953e-07
+      }
+    },
+    {
+      "file": "Local/siconos/BoxesStack/BoxesStack1-i670-1046.hdf5",
+      "sha256": "f8f2324b28c83c07c394b074b7fbe19d7d46f1a0562566500e04f78d8fc75e88",
+      "contacts": 200,
+      "safe_removals": 0,
+      "predicted_modes": {
+        "open": 3,
+        "stick": 197,
+        "slip": 0
+      },
+      "archived_velocity_modes": {
+        "1e-08": {
+          "open": 3,
+          "slip": 0,
+          "stick": 197
+        },
+        "1e-06": {
+          "open": 3,
+          "slip": 0,
+          "stick": 197
+        },
+        "0.0001": {
+          "open": 0,
+          "slip": 0,
+          "stick": 200
+        }
+      },
+      "warm_residual": 4.08611837853939e-09,
+      "candidate_residual": 4.049888658154768e-09,
+      "warm_velocity_error": 1.1406543420744268e-08,
+      "candidate_velocity_error": 1.3324076112402998e-08,
+      "linear_iterations": 500,
+      "checked_mode_solve": {
+        "route": "supplied warm start",
+        "residual": 4.08611837853939e-09,
+        "velocity_error": 1.1406543420744268e-08
+      }
+    },
+    {
+      "file": "Local/siconos/BoxesStack/BoxesStack1-i99949-635.hdf5",
+      "sha256": "888b901b02e360a6de65f9bbc2887f988a1359690de17fe19ed54a82744e610b",
+      "contacts": 147,
+      "safe_removals": 0,
+      "predicted_modes": {
+        "open": 7,
+        "stick": 140,
+        "slip": 0
+      },
+      "archived_velocity_modes": {
+        "1e-08": {
+          "open": 8,
+          "slip": 0,
+          "stick": 139
+        },
+        "1e-06": {
+          "open": 8,
+          "slip": 0,
+          "stick": 139
+        },
+        "0.0001": {
+          "open": 3,
+          "slip": 0,
+          "stick": 144
+        }
+      },
+      "warm_residual": 1.146899799874737e-07,
+      "candidate_residual": 8.228663503880971e-06,
+      "warm_velocity_error": 6.774164420001404e-07,
+      "candidate_velocity_error": 7.443592318852511e-07,
+      "linear_iterations": 500,
+      "checked_mode_solve": {
+        "route": "supplied warm start",
+        "residual": 1.146899799874737e-07,
+        "velocity_error": 6.774164420001404e-07
+      }
+    },
+    {
+      "file": "Local/siconos/Capsules/Capsules-i10069-520.hdf5",
+      "sha256": "ced12fbccea79641a0bf79987a38038f6f7deda3ec75e049cccc719758cbc9fb",
+      "contacts": 246,
+      "safe_removals": 3,
+      "predicted_modes": {
+        "open": 34,
+        "stick": 158,
+        "slip": 54
+      },
+      "archived_velocity_modes": {
+        "1e-08": {
+          "open": 35,
+          "slip": 44,
+          "stick": 167
+        },
+        "1e-06": {
+          "open": 31,
+          "slip": 44,
+          "stick": 171
+        },
+        "0.0001": {
+          "open": 29,
+          "slip": 44,
+          "stick": 173
+        }
+      },
+      "warm_residual": 0.020726729697847834,
+      "candidate_residual": 0.010042206775228126,
+      "warm_velocity_error": 0.03586746396495033,
+      "candidate_velocity_error": 0.011172982132125808,
+      "linear_iterations": 500,
+      "checked_mode_solve": {
+        "route": "fallback required",
+        "reason": "HiGHS status 2",
+        "angle_evaluations": 30
+      }
+    },
+    {
+      "file": "Local/siconos/Capsules/Capsules-i5734-432.hdf5",
+      "sha256": "d2b7aaa3edb118273a038bca2e300d6387b3f5ebf3502ff1bee340f9fe0331fd",
+      "contacts": 231,
+      "safe_removals": 4,
+      "predicted_modes": {
+        "open": 33,
+        "stick": 152,
+        "slip": 46
+      },
+      "archived_velocity_modes": {
+        "1e-08": {
+          "open": 33,
+          "slip": 49,
+          "stick": 149
+        },
+        "1e-06": {
+          "open": 30,
+          "slip": 51,
+          "stick": 150
+        },
+        "0.0001": {
+          "open": 26,
+          "slip": 50,
+          "stick": 155
+        }
+      },
+      "warm_residual": 0.08868995947915798,
+      "candidate_residual": 0.03358385119325515,
+      "warm_velocity_error": 0.08868995947915798,
+      "candidate_velocity_error": 0.02499044469705818,
+      "linear_iterations": 500,
+      "checked_mode_solve": {
+        "route": "fallback required",
+        "reason": "HiGHS status 2",
+        "angle_evaluations": 7
+      }
+    },
+    {
+      "file": "Local/siconos/Capsules/Capsules-i993-633.hdf5",
+      "sha256": "0ee92361ef386c5681832d4e7313373e0194094ff12366093dbc85709aafa424",
+      "contacts": 265,
+      "safe_removals": 3,
+      "predicted_modes": {
+        "open": 20,
+        "stick": 218,
+        "slip": 27
+      },
+      "archived_velocity_modes": {
+        "1e-08": {
+          "open": 22,
+          "slip": 26,
+          "stick": 217
+        },
+        "1e-06": {
+          "open": 20,
+          "slip": 25,
+          "stick": 220
+        },
+        "0.0001": {
+          "open": 18,
+          "slip": 25,
+          "stick": 222
+        }
+      },
+      "warm_residual": 0.08588476658002883,
+      "candidate_residual": 0.0024699344421212927,
+      "warm_velocity_error": 0.08588476658002883,
+      "candidate_velocity_error": 0.0017989025693877503,
+      "linear_iterations": 500,
+      "checked_mode_solve": {
+        "route": "fallback required",
+        "reason": "HiGHS status 2",
+        "angle_evaluations": 4
+      }
+    },
+    {
+      "file": "Local/siconos/Chain/Chain-i10517-366.hdf5",
+      "sha256": "96858ed2d45337defe0c591a1a2b44faed3b53578a6ac3c9e152594432dd6abd",
+      "contacts": 16,
+      "safe_removals": 1,
+      "predicted_modes": {
+        "open": 6,
+        "stick": 5,
+        "slip": 5
+      },
+      "archived_velocity_modes": {
+        "1e-08": {
+          "open": 6,
+          "slip": 5,
+          "stick": 5
+        },
+        "1e-06": {
+          "open": 6,
+          "slip": 5,
+          "stick": 5
+        },
+        "0.0001": {
+          "open": 6,
+          "slip": 5,
+          "stick": 5
+        }
+      },
+      "warm_residual": 0.002012930516687273,
+      "candidate_residual": 0.00015169887279433143,
+      "warm_velocity_error": 0.001990237615206899,
+      "candidate_velocity_error": 0.00014631175318156048,
+      "linear_iterations": 41,
+      "checked_mode_solve": {
+        "route": "mode solve accepted",
+        "reason": "HiGHS status 0",
+        "angle_evaluations": 3,
+        "residual": 1.4142135633000053e-08,
+        "velocity_error": 1.5605958416167742e-08
+      }
+    },
+    {
+      "file": "Local/siconos/Chain/Chain-i670-329.hdf5",
+      "sha256": "016616411dd05ef122575762d8e6a9bdff763e9e7b06b96caa651ed6a1fd93f1",
+      "contacts": 19,
+      "safe_removals": 0,
+      "predicted_modes": {
+        "open": 5,
+        "stick": 8,
+        "slip": 6
+      },
+      "archived_velocity_modes": {
+        "1e-08": {
+          "open": 7,
+          "slip": 6,
+          "stick": 6
+        },
+        "1e-06": {
+          "open": 7,
+          "slip": 6,
+          "stick": 6
+        },
+        "0.0001": {
+          "open": 6,
+          "slip": 6,
+          "stick": 7
+        }
+      },
+      "warm_residual": 0.03859814377227123,
+      "candidate_residual": 4.859240796795879,
+      "warm_velocity_error": 0.03859814454948027,
+      "candidate_velocity_error": 0.38617140181111737,
+      "linear_iterations": 66,
+      "checked_mode_solve": {
+        "route": "fallback required",
+        "reason": "HiGHS status 2",
+        "angle_evaluations": 7
+      }
+    },
+    {
+      "file": "Local/siconos/Chain/Chain-i997-1430.hdf5",
+      "sha256": "a8c8e3b280b747997e9b4fc540cc6615e685bc7fbe076e738767bd19a1b89d1b",
+      "contacts": 23,
+      "safe_removals": 0,
+      "predicted_modes": {
+        "open": 6,
+        "stick": 12,
+        "slip": 5
+      },
+      "archived_velocity_modes": {
+        "1e-08": {
+          "open": 6,
+          "slip": 5,
+          "stick": 12
+        },
+        "1e-06": {
+          "open": 6,
+          "slip": 5,
+          "stick": 12
+        },
+        "0.0001": {
+          "open": 6,
+          "slip": 5,
+          "stick": 12
+        }
+      },
+      "warm_residual": 0.0038480413052339284,
+      "candidate_residual": 0.0473539930429562,
+      "warm_velocity_error": 0.0038480413052339266,
+      "candidate_velocity_error": 1.6056586005707037e-05,
+      "linear_iterations": 97,
+      "checked_mode_solve": {
+        "route": "mode solve accepted",
+        "reason": "HiGHS status 0",
+        "angle_evaluations": 3,
+        "residual": 1.4142135634073358e-08,
+        "velocity_error": 4.392741168035563e-08
+      }
+    },
+    {
+      "file": "Local/siconos/KaplasTower/KaplasTower-i10-103.hdf5",
+      "sha256": "baab8f36b245aa0456b252dce139c054805698f8cdef3c65de1188cf25fd5ed8",
+      "contacts": 668,
+      "safe_removals": 0,
+      "predicted_modes": {
+        "open": 0,
+        "stick": 668,
+        "slip": 0
+      },
+      "archived_velocity_modes": {
+        "1e-08": {
+          "open": 0,
+          "slip": 0,
+          "stick": 668
+        },
+        "1e-06": {
+          "open": 0,
+          "slip": 0,
+          "stick": 668
+        },
+        "0.0001": {
+          "open": 0,
+          "slip": 0,
+          "stick": 668
+        }
+      },
+      "warm_residual": 1.3044726996763927e-09,
+      "candidate_residual": 2.2291201401296886e-08,
+      "warm_velocity_error": 5.134773291769618e-10,
+      "candidate_velocity_error": 1.8870752795104465e-09,
+      "linear_iterations": 500,
+      "checked_mode_solve": {
+        "route": "supplied warm start",
+        "residual": 1.3044726996763927e-09,
+        "velocity_error": 5.134773291769618e-10
+      }
+    },
+    {
+      "file": "Local/siconos/KaplasTower/KaplasTower-i4-190.hdf5",
+      "sha256": "9b67c53fae8d5ed6bae7e7453757057d002d20f58e79041b37af492e2ad2599c",
+      "contacts": 933,
+      "safe_removals": 0,
+      "predicted_modes": {
+        "open": 0,
+        "stick": 933,
+        "slip": 0
+      },
+      "archived_velocity_modes": {
+        "1e-08": {
+          "open": 0,
+          "slip": 0,
+          "stick": 933
+        },
+        "1e-06": {
+          "open": 0,
+          "slip": 0,
+          "stick": 933
+        },
+        "0.0001": {
+          "open": 0,
+          "slip": 0,
+          "stick": 933
+        }
+      },
+      "warm_residual": 2.7326430184407745e-09,
+      "candidate_residual": 3.540657852590073e-08,
+      "warm_velocity_error": 6.170640965437619e-10,
+      "candidate_velocity_error": 2.020592540191574e-09,
+      "linear_iterations": 500,
+      "checked_mode_solve": {
+        "route": "supplied warm start",
+        "residual": 2.7326430184407745e-09,
+        "velocity_error": 6.170640965437619e-10
+      }
+    },
+    {
+      "file": "Local/siconos/KaplasTower/KaplasTower-i993-29.hdf5",
+      "sha256": "89bfb6c79b745519f9a63bddfbeb2af914857e563750ef7e27aa3c297fb3e3d1",
+      "contacts": 395,
+      "safe_removals": 0,
+      "predicted_modes": {
+        "open": 0,
+        "stick": 395,
+        "slip": 0
+      },
+      "archived_velocity_modes": {
+        "1e-08": {
+          "open": 0,
+          "slip": 12,
+          "stick": 383
+        },
+        "1e-06": {
+          "open": 0,
+          "slip": 0,
+          "stick": 395
+        },
+        "0.0001": {
+          "open": 0,
+          "slip": 0,
+          "stick": 395
+        }
+      },
+      "warm_residual": 0.000588508522550397,
+      "candidate_residual": 0.0009626145589877977,
+      "warm_velocity_error": 0.0007081995619393329,
+      "candidate_velocity_error": 2.427932596024425e-06,
+      "linear_iterations": 500,
+      "checked_mode_solve": {
+        "route": "mode solve accepted",
+        "reason": "HiGHS status 0",
+        "angle_evaluations": 0,
+        "residual": 1.4142234224209213e-08,
+        "velocity_error": 1.7351478015070206e-08
+      }
+    }
+  ]
+}
