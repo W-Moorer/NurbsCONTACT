@@ -1,0 +1,197 @@
+[
+  {
+    "scene": "incline_040",
+    "hz": 60,
+    "status": "verified_on_reference_manifold",
+    "frames_advanced": 120,
+    "last_time_s": 2.0,
+    "checks": {
+      "four_corner_witnesses": 120,
+      "friction_disk": 120
+    },
+    "final_tangential_speed_m_s": 1.754866148741835,
+    "final_wy_rad_s": 0.0,
+    "reference_travel_with_gap_m": 1.755266148741835
+  },
+  {
+    "scene": "incline_050",
+    "hz": 60,
+    "status": "verified_on_reference_manifold",
+    "frames_advanced": 120,
+    "last_time_s": 2.0,
+    "checks": {
+      "four_corner_witnesses": 120,
+      "algebraic": 120
+    },
+    "final_tangential_speed_m_s": 0.0,
+    "final_wy_rad_s": 0.0,
+    "reference_travel_with_gap_m": 0.0005
+  },
+  {
+    "scene": "incline_055",
+    "hz": 60,
+    "status": "verified_on_reference_manifold",
+    "frames_advanced": 120,
+    "last_time_s": 2.0,
+    "checks": {
+      "four_corner_witnesses": 120,
+      "algebraic": 120
+    },
+    "final_tangential_speed_m_s": 0.0,
+    "final_wy_rad_s": 0.0,
+    "reference_travel_with_gap_m": 0.0005
+  },
+  {
+    "scene": "ball_paper",
+    "hz": 60,
+    "status": "verified_on_reference_manifold",
+    "frames_advanced": 130,
+    "last_time_s": 2.1666666666666665,
+    "checks": {
+      "friction_disk": 299,
+      "algebraic": 91
+    },
+    "final_tangential_speed_m_s": -1.4285714285714286,
+    "final_wy_rad_s": -28.571428571428573,
+    "first_reversed_frame_s": 0.4166666666666667,
+    "first_rolling_frame_s": 0.7,
+    "reference_roll_time_s": 0.6989951944080385
+  },
+  {
+    "scene": "ball_code",
+    "hz": 60,
+    "status": "verified_on_reference_manifold",
+    "frames_advanced": 206,
+    "last_time_s": 3.433333333333333,
+    "checks": {
+      "friction_disk": 598,
+      "algebraic": 20
+    },
+    "final_tangential_speed_m_s": -11.428571428571429,
+    "final_wy_rad_s": -45.714285714285715,
+    "first_reversed_frame_s": 0.8166666666666667,
+    "first_rolling_frame_s": 3.15,
+    "reference_roll_time_s": 3.145478374836173,
+    "reference_edge_time_s": 3.435741653014417
+  },
+  {
+    "scene": "box_050",
+    "hz": 60,
+    "status": "verified_on_reference_manifold",
+    "frames_advanced": 120,
+    "last_time_s": 2.0,
+    "checks": {
+      "four_corner_witnesses": 120,
+      "friction_disk": 48,
+      "algebraic": 72
+    },
+    "final_tangential_speed_m_s": 0.0,
+    "final_wy_rad_s": 0.0
+  },
+  {
+    "scene": "box_055",
+    "hz": 60,
+    "status": "undecided",
+    "overhang_m": 0.015
+  },
+  {
+    "scene": "incline_040",
+    "hz": 120,
+    "status": "verified_on_reference_manifold",
+    "frames_advanced": 240,
+    "last_time_s": 2.0,
+    "checks": {
+      "flight_frames": 1,
+      "four_corner_witnesses": 239,
+      "friction_disk": 239
+    },
+    "final_tangential_speed_m_s": 1.754866148741835,
+    "final_wy_rad_s": 0.0,
+    "reference_travel_with_gap_m": 1.755266148741835
+  },
+  {
+    "scene": "incline_050",
+    "hz": 120,
+    "status": "verified_on_reference_manifold",
+    "frames_advanced": 240,
+    "last_time_s": 2.0,
+    "checks": {
+      "flight_frames": 1,
+      "four_corner_witnesses": 239,
+      "algebraic": 239
+    },
+    "final_tangential_speed_m_s": 0.0,
+    "final_wy_rad_s": 0.0,
+    "reference_travel_with_gap_m": 0.0005
+  },
+  {
+    "scene": "incline_055",
+    "hz": 120,
+    "status": "verified_on_reference_manifold",
+    "frames_advanced": 240,
+    "last_time_s": 2.0,
+    "checks": {
+      "flight_frames": 1,
+      "four_corner_witnesses": 239,
+      "algebraic": 239
+    },
+    "final_tangential_speed_m_s": 0.0,
+    "final_wy_rad_s": 0.0,
+    "reference_travel_with_gap_m": 0.0005
+  },
+  {
+    "scene": "ball_paper",
+    "hz": 120,
+    "status": "verified_on_reference_manifold",
+    "frames_advanced": 260,
+    "last_time_s": 2.1666666666666665,
+    "checks": {
+      "flight_frames": 1,
+      "friction_disk": 598,
+      "algebraic": 179
+    },
+    "final_tangential_speed_m_s": -1.4285714285714286,
+    "final_wy_rad_s": -28.571428571428573,
+    "first_reversed_frame_s": 0.4083333333333333,
+    "first_rolling_frame_s": 0.7,
+    "reference_roll_time_s": 0.6989951944080385
+  },
+  {
+    "scene": "ball_code",
+    "hz": 120,
+    "status": "verified_on_reference_manifold",
+    "frames_advanced": 412,
+    "last_time_s": 3.433333333333333,
+    "checks": {
+      "flight_frames": 1,
+      "friction_disk": 1196,
+      "algebraic": 37
+    },
+    "final_tangential_speed_m_s": -11.428571428571429,
+    "final_wy_rad_s": -45.714285714285715,
+    "first_reversed_frame_s": 0.8166666666666667,
+    "first_rolling_frame_s": 3.15,
+    "reference_roll_time_s": 3.145478374836173,
+    "reference_edge_time_s": 3.435741653014417
+  },
+  {
+    "scene": "box_050",
+    "hz": 120,
+    "status": "verified_on_reference_manifold",
+    "frames_advanced": 240,
+    "last_time_s": 2.0,
+    "checks": {
+      "four_corner_witnesses": 240,
+      "friction_disk": 97,
+      "algebraic": 143
+    },
+    "final_tangential_speed_m_s": 0.0,
+    "final_wy_rad_s": 0.0
+  },
+  {
+    "scene": "box_055",
+    "hz": 120,
+    "status": "undecided",
+    "overhang_m": 0.015
+  }
+]
