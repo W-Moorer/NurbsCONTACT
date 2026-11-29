@@ -1,0 +1,46 @@
+{
+  "python": "3.12.7",
+  "sympy": "1.14.0",
+  "panels": {
+    "random": {
+      "cases": 120,
+      "repeats": [
+        {
+          "root_isolation_ms": 3063.6839,
+          "signed_count_ms": 1933.4943,
+          "disk_and_signed_count_ms": 356.764
+        },
+        {
+          "root_isolation_ms": 2522.8885,
+          "signed_count_ms": 1582.7433,
+          "disk_and_signed_count_ms": 250.2252
+        },
+        {
+          "root_isolation_ms": 2421.2796,
+          "signed_count_ms": 1471.692,
+          "disk_and_signed_count_ms": 260.4023
+        }
+      ]
+    },
+    "boundary": {
+      "cases": 72,
+      "repeats": [
+        {
+          "root_isolation_ms": 1700.3055,
+          "signed_count_ms": 823.8863,
+          "disk_and_signed_count_ms": 776.4454
+        },
+        {
+          "root_isolation_ms": 1697.8036,
+          "signed_count_ms": 658.2203,
+          "disk_and_signed_count_ms": 698.4635
+        },
+        {
+          "root_isolation_ms": 1505.3185,
+          "signed_count_ms": 620.7938,
+          "disk_and_signed_count_ms": 655.8714
+        }
+      ]
+    }
+  }
+}
