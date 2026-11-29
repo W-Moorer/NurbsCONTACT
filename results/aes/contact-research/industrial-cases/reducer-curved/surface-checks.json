@@ -1,0 +1,205 @@
+[
+  {
+    "subdivisions": 1,
+    "assets": {
+      "reducer-1a.step": {
+        "sha256": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+        "triangles": 6394,
+        "self_intersection_found": false,
+        "check_s": 0.14783709996845573
+      },
+      "reducer-1b.step": {
+        "sha256": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+        "triangles": 20378,
+        "self_intersection_found": false,
+        "check_s": 0.3958804000285454
+      },
+      "reducer-2a.step": {
+        "sha256": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+        "triangles": 6612,
+        "self_intersection_found": false,
+        "check_s": 0.1552019999944605
+      },
+      "reducer-2b.step": {
+        "sha256": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2",
+        "triangles": 21932,
+        "self_intersection_found": false,
+        "check_s": 0.4311660000239499
+      }
+    }
+  },
+  {
+    "subdivisions": 2,
+    "assets": {
+      "reducer-1a.step": {
+        "sha256": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+        "triangles": 25576,
+        "self_intersection_found": false,
+        "check_s": 0.44984369998564944
+      },
+      "reducer-1b.step": {
+        "sha256": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+        "triangles": 81512,
+        "self_intersection_found": false,
+        "check_s": 1.670053799985908
+      },
+      "reducer-2a.step": {
+        "sha256": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+        "triangles": 26448,
+        "self_intersection_found": false,
+        "check_s": 0.4249985999776982
+      },
+      "reducer-2b.step": {
+        "sha256": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2",
+        "triangles": 87728,
+        "self_intersection_found": false,
+        "check_s": 2.050656700041145
+      }
+    }
+  },
+  {
+    "subdivisions": 3,
+    "assets": {
+      "reducer-1a.step": {
+        "sha256": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+        "triangles": 57546,
+        "self_intersection_found": false,
+        "check_s": 0.9044178000185639
+      },
+      "reducer-1b.step": {
+        "sha256": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+        "triangles": 183402,
+        "self_intersection_found": false,
+        "check_s": 4.6563236999791116
+      },
+      "reducer-2a.step": {
+        "sha256": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+        "triangles": 59508,
+        "self_intersection_found": false,
+        "check_s": 0.832001400005538
+      },
+      "reducer-2b.step": {
+        "sha256": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2",
+        "triangles": 197388,
+        "self_intersection_found": false,
+        "check_s": 4.97412940004142
+      }
+    }
+  },
+  {
+    "subdivisions": 4,
+    "assets": {
+      "reducer-1a.step": {
+        "sha256": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+        "triangles": 102304,
+        "self_intersection_found": false,
+        "check_s": 2.954958099988289
+      },
+      "reducer-1b.step": {
+        "sha256": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+        "triangles": 326048,
+        "self_intersection_found": false,
+        "check_s": 11.591442600009032
+      },
+      "reducer-2a.step": {
+        "sha256": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+        "triangles": 105792,
+        "self_intersection_found": false,
+        "check_s": 1.7258547999663278
+      },
+      "reducer-2b.step": {
+        "sha256": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2",
+        "triangles": 350912,
+        "self_intersection_found": false,
+        "check_s": 12.339588799979538
+      }
+    }
+  },
+  {
+    "subdivisions": 5,
+    "assets": {
+      "reducer-1a.step": {
+        "sha256": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+        "triangles": 159850,
+        "self_intersection_found": false,
+        "check_s": 2.9289074999978766
+      },
+      "reducer-1b.step": {
+        "sha256": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+        "triangles": 509450,
+        "self_intersection_found": false,
+        "check_s": 20.17944360000547
+      },
+      "reducer-2a.step": {
+        "sha256": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+        "triangles": 165300,
+        "self_intersection_found": false,
+        "check_s": 3.2601212000008672
+      },
+      "reducer-2b.step": {
+        "sha256": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2",
+        "triangles": 548300,
+        "self_intersection_found": false,
+        "check_s": 24.468218000023626
+      }
+    }
+  },
+  {
+    "subdivisions": 6,
+    "assets": {
+      "reducer-1a.step": {
+        "sha256": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+        "triangles": 230184,
+        "self_intersection_found": false,
+        "check_s": 4.284268099989276
+      },
+      "reducer-1b.step": {
+        "sha256": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+        "triangles": 733608,
+        "self_intersection_found": false,
+        "check_s": 28.695249299984425
+      },
+      "reducer-2a.step": {
+        "sha256": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+        "triangles": 238032,
+        "self_intersection_found": false,
+        "check_s": 3.8241166999796405
+      },
+      "reducer-2b.step": {
+        "sha256": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2",
+        "triangles": 789552,
+        "self_intersection_found": false,
+        "check_s": 23.83501310000429
+      }
+    }
+  },
+  {
+    "subdivisions": 8,
+    "assets": {
+      "reducer-1a.step": {
+        "sha256": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+        "triangles": 409216,
+        "self_intersection_found": false,
+        "check_s": 8.472562799986918
+      },
+      "reducer-1b.step": {
+        "sha256": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+        "triangles": 1304192,
+        "self_intersection_found": false,
+        "check_s": 63.20872400002554
+      },
+      "reducer-2a.step": {
+        "sha256": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+        "triangles": 423168,
+        "self_intersection_found": false,
+        "check_s": 7.705776799994055
+      },
+      "reducer-2b.step": {
+        "sha256": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2",
+        "triangles": 1403648,
+        "self_intersection_found": false,
+        "check_s": 66.27165900002001
+      }
+    }
+  }
+]

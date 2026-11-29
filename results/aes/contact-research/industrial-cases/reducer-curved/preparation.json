@@ -1,0 +1,40 @@
+{
+  "size_mm": 6.0,
+  "chord_mm": 0.05,
+  "gmsh": "4.15.0",
+  "assets": {
+    "reducer-1a.step": {
+      "sha256": "90a5180ba1d3cd2b6e603de00a80c94cded07bfdccdf13f26e8a693845920035",
+      "triangles": 6394,
+      "nodes": 12788,
+      "archive_bytes": 460876,
+      "archive_sha256": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+      "prep_s": 13.672688200022094
+    },
+    "reducer-1b.step": {
+      "sha256": "f0b5c19d140b2817f00ba29a3cadcd042141df5e2700e860dff7b9aedd37bf7b",
+      "triangles": 20378,
+      "nodes": 40756,
+      "archive_bytes": 1467724,
+      "archive_sha256": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+      "prep_s": 24.023443300044164
+    },
+    "reducer-2a.step": {
+      "sha256": "9037e0d52ca2550e2251621d46a6781b9b698722842b4178b9758858ee8f14a9",
+      "triangles": 6612,
+      "nodes": 13224,
+      "archive_bytes": 476572,
+      "archive_sha256": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+      "prep_s": 10.647207400004845
+    },
+    "reducer-2b.step": {
+      "sha256": "93b72d60ebd26f3e94faedd22be00aa5d80dda5936605541ae3646ace82aee01",
+      "triangles": 21932,
+      "nodes": 43864,
+      "archive_bytes": 1579612,
+      "archive_sha256": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2",
+      "prep_s": 23.431356400018558
+    }
+  },
+  "midpoint_rule": "slender-strip-uv"
+}

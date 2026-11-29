@@ -1,0 +1,58 @@
+{
+  "discretization_n": 5,
+  "affected_default_part": "reducer-2b.step",
+  "self_intersecting_triangle_pairs_default": 5808,
+  "affected_parent_triangles_default": 1584,
+  "corrected_n5_check": {
+    "reducer-1a.step": {
+      "sha256": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+      "triangles": 159850,
+      "self_intersection_found": false,
+      "check_s": 2.9289074999978766
+    },
+    "reducer-1b.step": {
+      "sha256": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+      "triangles": 509450,
+      "self_intersection_found": false,
+      "check_s": 20.17944360000547
+    },
+    "reducer-2a.step": {
+      "sha256": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+      "triangles": 165300,
+      "self_intersection_found": false,
+      "check_s": 3.2601212000008672
+    },
+    "reducer-2b.step": {
+      "sha256": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2",
+      "triangles": 548300,
+      "self_intersection_found": false,
+      "check_s": 24.468218000023626
+    }
+  },
+  "midpoint_changes": {
+    "reducer-1a.step": {
+      "original_sha256": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+      "corrected_sha256": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+      "nodes_moved_above_1e_8_mm": 0,
+      "max_move_mm": 0.0
+    },
+    "reducer-1b.step": {
+      "original_sha256": "3194c127cb4c44652d119a0499dd5e0a8645ec6e6a486b3df651d105a5b64b3c",
+      "corrected_sha256": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+      "nodes_moved_above_1e_8_mm": 0,
+      "max_move_mm": 5.164508157800839e-12
+    },
+    "reducer-2a.step": {
+      "original_sha256": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+      "corrected_sha256": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+      "nodes_moved_above_1e_8_mm": 0,
+      "max_move_mm": 0.0
+    },
+    "reducer-2b.step": {
+      "original_sha256": "0edeb6b0382e74827c629bd0b98daecf3844c18180fcdb9b58ece25b93f94213",
+      "corrected_sha256": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2",
+      "nodes_moved_above_1e_8_mm": 528,
+      "max_move_mm": 0.006167111614491914
+    }
+  }
+}

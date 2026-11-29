@@ -1,0 +1,99 @@
+{
+  "logical_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "platform": "Windows-11-10.0.22631-SP0",
+  "python": "3.12.7",
+  "manifold3d": "3.5.5",
+  "subdivisions": 5,
+  "native_exe_sha256": "c11848b29071196e06c1a19370c3399852f939e34f42c933c728d5ebaf4582d0",
+  "rows": [
+    {
+      "pair": 0,
+      "warmup": true,
+      "method": "cad-compiled",
+      "batch_s": 5.196492000017315,
+      "query_s": 0.428389
+    },
+    {
+      "pair": 0,
+      "warmup": true,
+      "method": "P2",
+      "batch_s": 21.098484900023323,
+      "query_s": 13.425107100047171
+    },
+    {
+      "pair": 0,
+      "warmup": true,
+      "method": "flat",
+      "batch_s": 19.659955300041474,
+      "query_s": 13.106557999970391
+    },
+    {
+      "pair": 1,
+      "warmup": false,
+      "method": "P2",
+      "batch_s": 20.078269999998156,
+      "query_s": 12.417809999955352
+    },
+    {
+      "pair": 1,
+      "warmup": false,
+      "method": "flat",
+      "batch_s": 17.96450379997259,
+      "query_s": 12.042356899997685
+    },
+    {
+      "pair": 1,
+      "warmup": false,
+      "method": "cad-compiled",
+      "batch_s": 4.239323000016157,
+      "query_s": 0.3301227
+    },
+    {
+      "pair": 2,
+      "warmup": false,
+      "method": "flat",
+      "batch_s": 19.018936700013,
+      "query_s": 12.841106399951968
+    },
+    {
+      "pair": 2,
+      "warmup": false,
+      "method": "cad-compiled",
+      "batch_s": 4.444041000038851,
+      "query_s": 0.38690040000000003
+    },
+    {
+      "pair": 2,
+      "warmup": false,
+      "method": "P2",
+      "batch_s": 18.447322299994994,
+      "query_s": 11.942223299993202
+    },
+    {
+      "pair": 3,
+      "warmup": false,
+      "method": "cad-compiled",
+      "batch_s": 4.218860599969048,
+      "query_s": 0.3792704
+    },
+    {
+      "pair": 3,
+      "warmup": false,
+      "method": "P2",
+      "batch_s": 18.46885000000475,
+      "query_s": 11.685495499987155
+    },
+    {
+      "pair": 3,
+      "warmup": false,
+      "method": "flat",
+      "batch_s": 17.980888399994,
+      "query_s": 12.113285000028554
+    }
+  ]
+}

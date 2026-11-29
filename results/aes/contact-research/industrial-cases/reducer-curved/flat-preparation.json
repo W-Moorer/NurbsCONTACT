@@ -1,0 +1,33 @@
+{
+  "subdivisions": 5,
+  "assets": {
+    "reducer-1a.step": {
+      "archive_bytes": 3836916,
+      "archive_sha256": "f6a464cfea60517bb37d2e718e2d7e1d52e07f55375f783875027d6e8fafb79e",
+      "nodes": 79925,
+      "triangles": 159850,
+      "extra_prep_s": 0.33250700001372024
+    },
+    "reducer-1b.step": {
+      "archive_bytes": 12227316,
+      "archive_sha256": "fb305b4113dbf6ddb64472b34af8c9387fd40533f191ff0d9674f7c12f5940a5",
+      "nodes": 254725,
+      "triangles": 509450,
+      "extra_prep_s": 0.8304659999557771
+    },
+    "reducer-2a.step": {
+      "archive_bytes": 3967716,
+      "archive_sha256": "dcbd07725e27d704a5f00375d72d9344a140dcb64161b22565c409474ebb36fc",
+      "nodes": 82650,
+      "triangles": 165300,
+      "extra_prep_s": 0.3073787000030279
+    },
+    "reducer-2b.step": {
+      "archive_bytes": 13159716,
+      "archive_sha256": "be9e5382c785f88cdcf36237180cf3f6688ee68255dab4f6c3ec5989d9397826",
+      "nodes": 274150,
+      "triangles": 548300,
+      "extra_prep_s": 0.850556300021708
+    }
+  }
+}
