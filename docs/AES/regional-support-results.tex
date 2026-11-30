@@ -8,12 +8,19 @@ For vertical motion of an extruded, piecewise-polynomial profile against a cover
 
 Across a 54\,ms closed-loop trajectory, two rail pairs support a 10\,kg shoe throughout all sampled output times. Its left rail has two wells on the same face. A separately coded DOP853 solution gives four births and three releases, a peak absolute moment of 25.42920\,N\,m and a signed angular impulse of $-0.27546323$\,N\,m\,s. With 9\,ms macro steps, endpoint evaluation gives absolute errors of 0.3655\,N\,m and 0.28415\,N\,m\,s. Isolating crossings to 1\,ns gives respective errors of $9.39\times10^{-8}$\,N\,m and $2.25\times10^{-8}$\,N\,m\,s. The largest discrepancy in event time is 0.618\,ns. Two rejected trial paths enclose changes despite equal endpoint activity. The coarse endpoint estimate gives a positive angular impulse, reversing the sign of the reference. Uniform 10\,$\mu$s steps reduce the impulse error to 0.002123\,N\,m\,s. Averaged over ten complete runs including preparation, this fine uniform control takes 42.02\,ms per trajectory and the event control takes 2.88\,ms. The ruled CAD spans and directly queried six-node triangles represent identical quadratics, share the offline reduction and reproduce these results (Fig.~\ref{fig:secondarysupport}).
 
-\begin{figure}[pos=!htbp]
-\centering
-\includegraphics[width=.96\linewidth]{secondary-support-studies.pdf}
-\caption{Left, closed-loop shoe reaction during repeated changes in support. Shading indicates that the second region is loaded in the reference solution. Right, prescribed transverse-profile approach using the published S1002 wheel and UIC60 rail. The two dots delimit the lifetime of the second region.}
-\label{fig:secondarysupport}
-\end{figure}
+\begin{figure}[pos=!htbp]\centering
+\includegraphics[width=.89\linewidth]{two-rail-shoe-model.pdf}
+\caption{The guided shoe spans a left rail with two profile wells and a right rail with one. Translating the shoe changes which wells carry load. The enlarged section uses the two quadratic spans in the force calculation.}
+\label{fig:secondarysupport}\end{figure}
+
+\paragraph{Independent wheel--rail contact locations.}
+We replayed all 21 right-wheel poses in the CONTACT reference output for Manchester Case A2.2 \cite{shackleton2008manchester,contactmanchester}. The lateral shift ranges from 0 to 10\,mm in 0.5\,mm increments, and yaw increases to 24\,mrad. We used the reported roll and the vertical position that CONTACT obtained under a 10\,kN wheel load. For each lateral rail coordinate we maximized the downward height of the revolved wheel profile over its circumferential coordinate and located the boundaries of positive rigid overlap. We compared the resulting connected transverse intervals with eight-connected loaded cells in the published contact-plane grids. The loaded-cell totals reproduce the CONTACT counts at every pose.
+
+Both tests give one region at 20 poses and two at the 5\,mm shift (Fig.~\ref{fig:railfootprints}). At 5\,mm our two intervals are $[-35.00,-32.53]$ and $[-25.89,-21.85]$\,mm in right-rail coordinates. The CONTACT run reports a single computational patch with two separated loaded islands. Across the sweep, the median distance from its reported patch reference location to our nearest point of deepest overlap is 0.024\,mm, with a maximum of 2.50\,mm at 0.5\,mm shift. The reference location and deepest rigid overlap have different definitions. This comparison tests where support occurs at the published equilibrium poses. CONTACT supplies the elastic load and axle height.
+\begin{figure}[pos=!htbp]\centering
+\includegraphics[width=.98\linewidth]{manchester-wheel-footprints.pdf}
+\caption{Manchester wheel--rail geometry and CONTACT reference footprints. The zero-shift section uses the supplied profile coordinates. Each filled cell in the three plan views denotes loaded material in the published $0.2$\,mm grid. The footprint separates into two islands at 5\,mm. Each plan view is centred independently in its own contact plane.}
+\label{fig:railfootprints}\end{figure}
 
 \paragraph{A public profile pair.}
 The Manchester input contains 400 wheel and 495 rail coordinates \cite{shackleton2008manchester}. At a 5\,mm lateral offset and zero roll, the common-knot cubic interpolation of the two transverse profiles has two maxima of wheel height relative to the rail. They are 10.576\,mm apart. From first touch, an additional 4.125\,$\mu$m of approach loads the second region. A prescribed approach from 2 to 12 and back to 2\,$\mu$m within 10\,ms gives entry at 0.562829\,ms and release at 9.437171\,ms. The two endpoints each have one loaded region. Using 512 quadratic strips per profile, curved triangles locate both transitions within 0.374\,$\mu$s of the cubic reference. With the same regional spring law, their peak moment about the displaced wheelset centre differs by $3.60\times10^{-4}$\,N\,m. These loads are predictions for prescribed transverse motion. The public benchmark supplies the geometry.

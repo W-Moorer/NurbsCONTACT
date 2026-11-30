@@ -16,23 +16,25 @@ From the repository root, run `python benchmarks/hht/paper.py results/hht` with 
 
 The sampled-contact section uses the [cam accuracy and representation experiments](../../results/aes/resident-cam/accuracy-study.md) and the [shared-shaft reducer comparison](../../results/aes/resident-reducer/README.md). Both reports include the Python commands used to reproduce the response figures.
 
-## Reproduce the figures
+## Contact models and figure sources
 
-Run the [numerical protocol](../../benchmarks/aes/protocol.md) first. The published-case figure script uses the traces in `build/aes-literature` and a Blender 5.1 executable on `PATH`.
+| Manuscript figure | Geometry or reference data |
+| --- | --- |
+| [Free rigid body](figures/free-rigid-footprints.pdf) | Two trimmed quadratic pads and an independent six-degree-of-freedom solution |
+| [Rotor and clipped plane](figures/rotor-support-model.pdf) | [Four switches and balanced timing experiment](../../results/aes/contact-research/rotating-events/bisection.md) |
+| [Perforated plate](figures/aperture-rim-model.pdf) | [Original STEP solids, reference intersections and three rim passages](../../results/aes/contact-research/aperture/README.md) |
+| [Equipment mounting](figures/equipment-base-model.pdf) and [foot reactions](figures/equipment-base-reactions.pdf) | [Nine configurations, native and curved-triangle comparisons, independent dynamics and sampled reactions](../../results/aes/contact-research/support-base/README.md) |
+| [Guided shoe](figures/two-rail-shoe-model.pdf) | [Native ruled spans and quadratic triangles](../../benchmarks/aes/secondary_events.cpp) |
+| [Manchester wheel and rail](figures/manchester-wheel-footprints.pdf) | [Published CONTACT right-wheel report](https://github.com/eve70a/CONTACT/blob/5644061ade1b0214e7ce70d780066f630d05f782/examples/mbench_a22_right.ref_out) and [21 pose comparisons](../../results/aes/contact-research/secondary-events/manchester-pose-sweep.json) |
+
+The following commands rebuild the seven vector figures from the repository root. The Manchester replay requires the [Manchester profile archive](https://www.cmcc.nl/downloads/manch-benchmark.zip) at the indicated path. Its script obtains the pinned CONTACT report if needed and checks both hashes. It uses the reported heights and poses. Pressure maps come from the original report; their loaded-cell counts are checked before rendering.
 
 ```powershell
-python benchmarks/aes/literature_figures.py build/aes-literature docs/AES/figures (Get-Command blender).Source
+python benchmarks/aes/manchester_pose_sweep.py build/aes-contact-studies/manchester.zip build/aes-contact-studies/mbench_a22_right.ref_out
+python benchmarks/aes/manchester_footprint_figure.py build/aes-contact-studies/manchester.zip build/aes-contact-studies/mbench_a22_right.ref_out
+python benchmarks/aes/support_model_figures.py rocking aperture equipment reactions shoe
+python benchmarks/aes/rotor_schematic.py
+python benchmarks/hht/paper.py results/hht
 ```
 
-The industrial and appendix figure script uses the cam query comparison in `build/aes-cam-baselines` and the recorded gear and fine-step sphere traces in `build/aes-benchmark`.
-
-Prepare the model renders by tessellating each gear solid named in `results/gears/models/spur.csv` and `reducer.csv` with `python benchmarks/gears/tessellate.py STEP_FILE STEM.npz`. Put the resulting files in `build/aes-benchmark/paper/step-meshes`. Populate `build/aes-benchmark/paper/frames` with three completed traces named `cam.csv`, `spur.csv`, and `reducer.csv`. The published inputs were `cam-native-24-125us.csv`, `spur-native-0nm-10us-31.csv`, and `reducer-native-0nm-10us-31.csv`.
-
-```powershell
-$work = 'build/aes-benchmark'
-blender -b --factory-startup --python-exit-code 1 --python benchmarks/aes/blender_models.py -- results/gears/models "$work/paper/step-meshes" "$work/paper/frames" "$work/paper/renders"
-python benchmarks/aes/paper_diagrams.py docs/AES/figures
-python benchmarks/aes/paper_responses.py $work docs/AES/figures
-```
-
-The render script uses Blender 5.1 through Python. The model panels show the nominal geometry at representative poses. Display backings on planar surfaces give the plates a visible edge. The response plots use recorded solver forces and motion histories.
+The manuscript also retains the existing geometric renderings of the primitive contacts, cam, spur pair and reducer. Numerical errors and timings appear in the text and tables.

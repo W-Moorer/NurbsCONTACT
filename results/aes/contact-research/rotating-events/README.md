@@ -49,3 +49,5 @@ python benchmarks/aes/rotating_step_cover.py "$bin/nc_compile_part.exe" "$bin/nc
 ```
 
 `nc_contact_events A.ncpart B.ncpart duration_s time_tolerance_s node_budget` 从标准输入依次读取 A 和 B 的起点坐标、起点速度、终点坐标、终点速度。每组有 7 个数，前三个是 CAD 原点位置（mm）或速度（mm/s），后四个是标量在前的四元数或其对时间的导数。输出的 `candidates` 每行给出两个面元索引和时间下、上界。可在 `feature_map` 查其原始面号、维度、来源和材料索引。`first_unvisited_pair` 起的未访问组合按 B 索引优先展开，保留 `full_time_s` 全段。输入须有完整且相容的几何图册。该命令输出供复核的几何候选；上述闭环驱动使用凸支脚专用判据。[命令行实现](../../../../apps/contact_events.cpp)
+
+同一转子的六种方法已完成平衡次序复测。在相同力矩误差门槛下，局部曲面 CCD、标量区间搜索和已知单调区间上的普通二分分别耗时 216.28、2.125 和 1.302 ms。二分与标量区间搜索给出相同的四个切换角及机械输出。[复现实验与计时范围](bisection.md)

@@ -1,0 +1,567 @@
+{
+  "source": "https://raw.githubusercontent.com/eve70a/CONTACT/5644061ade1b0214e7ce70d780066f630d05f782/examples/mbench_a22_right.ref_out",
+  "report_sha256": "1d84b7739128146fd143a7c33a4b8c105c3894ae52ca215427466c735dcebb39",
+  "profile_archive_sha256": "a21837507534f2427e2a29e9c94bd5b2277859fc48ad3472a97d87eb5cb3aab8",
+  "rail_origin_mm": 760.5326624673697,
+  "refinement_pitch_mm": [
+    0.08,
+    0.04
+  ],
+  "pressure_connectivity": "8-connected printed S and * elements",
+  "cases": [
+    {
+      "offset_mm": 0.0,
+      "height_mm": 0.1981,
+      "roll_rad": 0.0,
+      "yaw_rad": 0.0,
+      "reference_rail_locations_mm": [
+        -8.66
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -19.628124281151628,
+            -1.8597406960064449
+          ],
+          "deepest_rail_y_mm": -7.2946728854297,
+          "overlap_um": 15.969085233461952
+        }
+      ],
+      "peak_shift_on_refinement_mm": 1.0605626599158313e-06,
+      "reference_to_nearest_deepest_mm": [
+        1.3653271145703005
+      ]
+    },
+    {
+      "offset_mm": 0.5,
+      "height_mm": 0.1938,
+      "roll_rad": -2.304e-05,
+      "yaw_rad": 0.0012,
+      "reference_rail_locations_mm": [
+        -16.03
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -20.798555055451462,
+            -4.483718945535948
+          ],
+          "deepest_rail_y_mm": -18.525608400296967,
+          "overlap_um": 19.53774259740859
+        }
+      ],
+      "peak_shift_on_refinement_mm": 5.651090972946804e-08,
+      "reference_to_nearest_deepest_mm": [
+        2.495608400296966
+      ]
+    },
+    {
+      "offset_mm": 1.0,
+      "height_mm": 0.1839,
+      "roll_rad": -5.049e-05,
+      "yaw_rad": 0.0024,
+      "reference_rail_locations_mm": [
+        -18.5418
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -21.45209438909672,
+            -12.242274613968167
+          ],
+          "deepest_rail_y_mm": -18.864091408842683,
+          "overlap_um": 24.555687395707793
+        }
+      ],
+      "peak_shift_on_refinement_mm": 5.785466555607854e-06,
+      "reference_to_nearest_deepest_mm": [
+        0.32229140884268404
+      ]
+    },
+    {
+      "offset_mm": 1.5,
+      "height_mm": 0.1694,
+      "roll_rad": -8.103e-05,
+      "yaw_rad": 0.0036,
+      "reference_rail_locations_mm": [
+        -19.1554
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -21.885007163061065,
+            -15.396108963731118
+          ],
+          "deepest_rail_y_mm": -19.22753023156829,
+          "overlap_um": 24.972535859982603
+        }
+      ],
+      "peak_shift_on_refinement_mm": 2.084760346576786e-07,
+      "reference_to_nearest_deepest_mm": [
+        0.07213023156829124
+      ]
+    },
+    {
+      "offset_mm": 2.0,
+      "height_mm": 0.1529,
+      "roll_rad": -0.0001128,
+      "yaw_rad": 0.0048,
+      "reference_rail_locations_mm": [
+        -19.6178
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -22.3348704164929,
+            -16.54834289165445
+          ],
+          "deepest_rail_y_mm": -19.618632590917223,
+          "overlap_um": 24.90314920233172
+        }
+      ],
+      "peak_shift_on_refinement_mm": 5.708026691308987e-07,
+      "reference_to_nearest_deepest_mm": [
+        0.0008325909172235413
+      ]
+    },
+    {
+      "offset_mm": 2.5,
+      "height_mm": 0.1344,
+      "roll_rad": -0.0001457,
+      "yaw_rad": 0.006,
+      "reference_rail_locations_mm": [
+        -20.0706
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -22.829468510068356,
+            -17.271457442124102
+          ],
+          "deepest_rail_y_mm": -20.046631031085617,
+          "overlap_um": 24.649308215360488
+        }
+      ],
+      "peak_shift_on_refinement_mm": 1.0612022904865626e-07,
+      "reference_to_nearest_deepest_mm": [
+        0.023968968914381605
+      ]
+    },
+    {
+      "offset_mm": 3.0,
+      "height_mm": 0.1143,
+      "roll_rad": -0.0001803,
+      "yaw_rad": 0.0072,
+      "reference_rail_locations_mm": [
+        -20.5627
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -23.404786038195617,
+            -17.809022984126674
+          ],
+          "deepest_rail_y_mm": -20.52919830104203,
+          "overlap_um": 24.508065018101544
+        }
+      ],
+      "peak_shift_on_refinement_mm": 4.829442303844189e-07,
+      "reference_to_nearest_deepest_mm": [
+        0.03350169895796995
+      ]
+    },
+    {
+      "offset_mm": 3.5,
+      "height_mm": 0.0921,
+      "roll_rad": -0.0002168,
+      "yaw_rad": 0.0084,
+      "reference_rail_locations_mm": [
+        -21.1254
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -24.079117058392487,
+            -18.304067701815452
+          ],
+          "deepest_rail_y_mm": -21.091403259664656,
+          "overlap_um": 24.241476613454438
+        }
+      ],
+      "peak_shift_on_refinement_mm": 9.255134685304256e-07,
+      "reference_to_nearest_deepest_mm": [
+        0.03399674033534339
+      ]
+    },
+    {
+      "offset_mm": 4.0,
+      "height_mm": 0.0676,
+      "roll_rad": -0.0002557,
+      "yaw_rad": 0.0096,
+      "reference_rail_locations_mm": [
+        -21.7944
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -24.915820976566078,
+            -18.862574319384205
+          ],
+          "deepest_rail_y_mm": -21.747267428634473,
+          "overlap_um": 23.84432533702563
+        }
+      ],
+      "peak_shift_on_refinement_mm": 3.5794148551815397e-06,
+      "reference_to_nearest_deepest_mm": [
+        0.04713257136552684
+      ]
+    },
+    {
+      "offset_mm": 4.5,
+      "height_mm": 0.0404,
+      "roll_rad": -0.0002977,
+      "yaw_rad": 0.0108,
+      "reference_rail_locations_mm": [
+        -22.6421
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -26.07344960713603,
+            -19.534680885839357
+          ],
+          "deepest_rail_y_mm": -22.55172739495838,
+          "overlap_um": 23.292861749174776
+        }
+      ],
+      "peak_shift_on_refinement_mm": 1.529856454851597e-07,
+      "reference_to_nearest_deepest_mm": [
+        0.09037260504161893
+      ]
+    },
+    {
+      "offset_mm": 5.0,
+      "height_mm": 0.0015,
+      "roll_rad": -0.0003554,
+      "yaw_rad": 0.012,
+      "reference_rail_locations_mm": [
+        -33.447
+      ],
+      "reference_pressure_islands": [
+        2
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -34.995148997668345,
+            -32.53104253454933
+          ],
+          "deepest_rail_y_mm": -33.9496656221976,
+          "overlap_um": 28.532699020572316
+        },
+        {
+          "span_mm": [
+            -25.892778930388534,
+            -21.845688191009803
+          ],
+          "deepest_rail_y_mm": -23.702227287237474,
+          "overlap_um": 6.645753764774831
+        }
+      ],
+      "peak_shift_on_refinement_mm": 5.9424779408345785e-06,
+      "reference_to_nearest_deepest_mm": [
+        0.5026656221975969
+      ]
+    },
+    {
+      "offset_mm": 5.5,
+      "height_mm": -0.0866,
+      "roll_rad": -0.0004777,
+      "yaw_rad": 0.0132,
+      "reference_rail_locations_mm": [
+        -34.4157
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -35.62479471399835,
+            -33.23098831527588
+          ],
+          "deepest_rail_y_mm": -34.39931993685426,
+          "overlap_um": 30.92075190667165
+        }
+      ],
+      "peak_shift_on_refinement_mm": 2.8736113932836815e-07,
+      "reference_to_nearest_deepest_mm": [
+        0.016380063145739143
+      ]
+    },
+    {
+      "offset_mm": 6.0,
+      "height_mm": -0.1961,
+      "roll_rad": -0.0006272,
+      "yaw_rad": 0.0144,
+      "reference_rail_locations_mm": [
+        -35.3954
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -36.99285207884893,
+            -33.956245885158815
+          ],
+          "deepest_rail_y_mm": -35.35429448849627,
+          "overlap_um": 29.70995827462586
+        }
+      ],
+      "peak_shift_on_refinement_mm": 5.517696877177514e-08,
+      "reference_to_nearest_deepest_mm": [
+        0.041105511503729986
+      ]
+    },
+    {
+      "offset_mm": 6.5,
+      "height_mm": -3.0468,
+      "roll_rad": -0.004376,
+      "yaw_rad": 0.0156,
+      "reference_rail_locations_mm": [
+        -42.0394
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -42.340718054881705,
+            -41.72715361808118
+          ],
+          "deepest_rail_y_mm": -42.04273668404534,
+          "overlap_um": 91.63087910255108
+        }
+      ],
+      "peak_shift_on_refinement_mm": 2.457776176356674e-06,
+      "reference_to_nearest_deepest_mm": [
+        0.003336684045336824
+      ]
+    },
+    {
+      "offset_mm": 7.0,
+      "height_mm": -4.5809,
+      "roll_rad": -0.006393,
+      "yaw_rad": 0.0168,
+      "reference_rail_locations_mm": [
+        -41.4881
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -41.850826225589834,
+            -41.11545903478853
+          ],
+          "deepest_rail_y_mm": -41.490995019310866,
+          "overlap_um": 73.91210859048591
+        }
+      ],
+      "peak_shift_on_refinement_mm": 7.034796922766873e-07,
+      "reference_to_nearest_deepest_mm": [
+        0.0028950193108627786
+      ]
+    },
+    {
+      "offset_mm": 7.5,
+      "height_mm": -5.5298,
+      "roll_rad": -0.007642,
+      "yaw_rad": 0.018,
+      "reference_rail_locations_mm": [
+        -41.0693
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -41.4704623678382,
+            -40.65886277176697
+          ],
+          "deepest_rail_y_mm": -41.07173686830656,
+          "overlap_um": 65.73608266790032
+        }
+      ],
+      "peak_shift_on_refinement_mm": 3.7678157127629675e-07,
+      "reference_to_nearest_deepest_mm": [
+        0.0024368683065603136
+      ]
+    },
+    {
+      "offset_mm": 8.0,
+      "height_mm": -6.2615,
+      "roll_rad": -0.008606,
+      "yaw_rad": 0.0192,
+      "reference_rail_locations_mm": [
+        -40.701
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -41.13070981834415,
+            -40.26172090209963
+          ],
+          "deepest_rail_y_mm": -40.70315071639774,
+          "overlap_um": 60.32496769830509
+        }
+      ],
+      "peak_shift_on_refinement_mm": 1.5900161187687445e-06,
+      "reference_to_nearest_deepest_mm": [
+        0.0021507163977361188
+      ]
+    },
+    {
+      "offset_mm": 8.5,
+      "height_mm": -6.8687,
+      "roll_rad": -0.009408,
+      "yaw_rad": 0.0204,
+      "reference_rail_locations_mm": [
+        -40.3617
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -40.81566628750248,
+            -39.89846644444486
+          ],
+          "deepest_rail_y_mm": -40.36401607189854,
+          "overlap_um": 56.29802333846445
+        }
+      ],
+      "peak_shift_on_refinement_mm": 1.4466282607372705e-06,
+      "reference_to_nearest_deepest_mm": [
+        0.0023160718985408835
+      ]
+    },
+    {
+      "offset_mm": 9.0,
+      "height_mm": -7.3919,
+      "roll_rad": -0.0101,
+      "yaw_rad": 0.0216,
+      "reference_rail_locations_mm": [
+        -40.0422
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -40.51734991648189,
+            -39.55890742318079
+          ],
+          "deepest_rail_y_mm": -40.044229773907816,
+          "overlap_um": 53.316093802754594
+        }
+      ],
+      "peak_shift_on_refinement_mm": 2.678902077946077e-07,
+      "reference_to_nearest_deepest_mm": [
+        0.0020297739078145582
+      ]
+    },
+    {
+      "offset_mm": 9.5,
+      "height_mm": -7.8534,
+      "roll_rad": -0.01071,
+      "yaw_rad": 0.0228,
+      "reference_rail_locations_mm": [
+        -39.7376
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -40.23329000502147,
+            -39.23474711800422
+          ],
+          "deepest_rail_y_mm": -39.73992264352174,
+          "overlap_um": 51.25424539824408
+        }
+      ],
+      "peak_shift_on_refinement_mm": 1.5462732605442397e-06,
+      "reference_to_nearest_deepest_mm": [
+        0.0023226435217367225
+      ]
+    },
+    {
+      "offset_mm": 10.0,
+      "height_mm": -8.2668,
+      "roll_rad": -0.01126,
+      "yaw_rad": 0.024,
+      "reference_rail_locations_mm": [
+        -39.4446
+      ],
+      "reference_pressure_islands": [
+        1
+      ],
+      "rigid_intervals": [
+        {
+          "span_mm": [
+            -39.9571574429449,
+            -38.92518368756212
+          ],
+          "deepest_rail_y_mm": -39.44717564138003,
+          "overlap_um": 49.27593283126441
+        }
+      ],
+      "peak_shift_on_refinement_mm": 2.600151773890502e-07,
+      "reference_to_nearest_deepest_mm": [
+        0.0025756413800266387
+      ]
+    }
+  ]
+}

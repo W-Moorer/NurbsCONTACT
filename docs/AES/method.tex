@@ -76,13 +76,8 @@ A lower bound $L_0$ for the gap at configuration $Q_0$ remains useful at a nearb
  d(A(Q),B(Q)) \geq L_0-d_A-d_B.
  \label{eq:transport}
 \end{equation}
-If this lower bound exceeds $s_i$, the pair is inactive at $Q$. The cache stores its configuration and original lower bound. A trial outside the validity region in Fig.~\ref{fig:reuse} calls the ordinary gap query. A rejected trial cannot create a false exclusion because any stored state is rechecked according to Eq.~\eqref{eq:transport}. For linearly interpolated reduced coordinates on supported primitive pairs, each intermediate point is within half of the total step travel of one endpoint. The smaller endpoint lower bound minus half the total relative travel is therefore a conservative lower bound for the segment.
+If this lower bound exceeds $s_i$, the pair is inactive at $Q$. The cache stores its configuration and original lower bound. A trial whose transported bound reaches the activation distance calls the ordinary gap query. A rejected trial cannot create a false exclusion because any stored state is rechecked according to Eq.~\eqref{eq:transport}. For linearly interpolated reduced coordinates on supported primitive pairs, each intermediate point is within half of the total step travel of one endpoint. The smaller endpoint lower bound minus half the total relative travel is therefore a conservative lower bound for the segment.
 
-\begin{figure}[pos=!htbp]
-\centering\includegraphics[width=.89\linewidth]{principle-reuse.pdf}
-\caption{Validity of a stored separation bound at later Newton trials. The displacement bound can invalidate an exclusion as relative point travel grows.}
-\label{fig:reuse}
-\end{figure}
 
 \section{Contact onset on a prescribed motion}
 Consider a stationary boundary $A$ and a moving boundary $B(t)$ under a fixed-axis rotation with an affine translation. For a pair that starts outside the contact layer, the onset time is $t^*=\inf\{t:d(A,B(t))\leq s\}$, with $s$ the contact activation distance. The search combines enclosures of trimmed CAD cells with directional bounds on their relative motion. It excludes cells whose distance lower bound exceeds $s$ and processes the remaining cell-time windows in increasing order of start time. When the bounds are inconclusive the search splits cells or the time interval. A globally verified inactive interval ends at $t_-$. At any time $t_+$, a feasible CAD point pair whose outward distance upper bound is at most $s$ establishes $t^*\leq t_+$. The verification uses the point positions on the CAD, regardless of how they were proposed.

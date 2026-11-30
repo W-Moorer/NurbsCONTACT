@@ -67,24 +67,32 @@ Asset local_asset(Pad p, double a, double b, bool stratified) {
 struct Work {
     unsigned posed{}, brackets{}, proposals{}, confirmed{}, fallback{}, fallback_hits{}, negative_rechecks{};
     unsigned strata_calls{}, chen_calls{}, chen_hits{}, caps{}, whole_trial_culls{}, chart_queries{};
+    unsigned support_prechecks{}, endpoint_values{}, midpoint_values{}, reflected_releases{}, trig_bounds{};
     std::size_t nodes{}, candidates{}, plane_separated{}, plane_transverse{};
-    double max_padding{};
+    double max_padding{}, crop_seconds{}, chord_seconds{}, obb_seconds{};
 };
 struct Hint {
     double t{};
     bool possible{}, unresolved{};
 };
-Hint chen(const Asset &asset, double a, double b, Work &w) {
+Hint chen(const Asset &asset, double a, double b, Work &w, bool cache_rotation) {
+    const auto before_chord = Clock::now();
     Patch start, velocity, still;
     double radius = 0, rounding = 0;
-    const auto transform = [](Vector3d v, double angle) {
-        const auto sc = nc::sin_cos(Interval(angle));
+    std::array<nc::SinCos, 2> rotations{};
+    if (cache_rotation) {
+        rotations = {nc::sin_cos(Interval(a)), nc::sin_cos(Interval(b))};
+        w.trig_bounds += 2;
+    }
+    const auto transform = [](Vector3d v, const nc::SinCos &sc) {
         return nc::IVec{Interval(v.x()) * sc.cos + Interval(v.z()) * sc.sin, v.y(),
                         Interval(height) - Interval(v.x()) * sc.sin + Interval(v.z()) * sc.cos};
     };
     for (std::size_t i = 0; i < start.ctrlp.size(); ++i) {
         const auto v = asset.moving.ctrlp[i];
-        const auto fa = transform(v, a), fb = transform(v, b);
+        if (!cache_rotation) w.trig_bounds += 2;
+        const auto fa = transform(v, cache_rotation ? rotations[0] : nc::sin_cos(Interval(a)));
+        const auto fb = transform(v, cache_rotation ? rotations[1] : nc::sin_cos(Interval(b)));
         const auto l = nc::midpoint(fa), r = nc::midpoint(fb);
         start.ctrlp[i] = {l[0], l[1], l[2]};
         velocity.ctrlp[i] = Vector3d{r[0], r[1], r[2]} - start.ctrlp[i];
@@ -100,8 +108,11 @@ Hint chen(const Asset &asset, double a, double b, Work &w) {
     Array2d uv1, uv2;
     std::size_t local = 0;
     ++w.chen_calls;
+    w.chord_seconds += seconds(before_chord);
+    const auto before_obb = Clock::now();
     const double h = Solver::solveCCD(asset.fixed, still, start, velocity, uv1, uv2, BoundingBoxType::OBB,
                                       .017, 1., padding, &local, query_nodes);
+    w.obb_seconds += seconds(before_obb);
     w.nodes += local;
     if (h == -2) {
         ++w.caps;
@@ -143,9 +154,32 @@ struct Switch {
 // Each half of this rotational control is monotone in penetration, as
 // dD/dtheta = sin(theta)*[-(r-k*v_edge²)+(1+sec²(theta))/(4*k)].
 // This bracket refinement is common to the two general CCD proposal engines.
-double locate(const std::string &method, const Asset &asset, Pad p, double from, double to, double tol,
+double locate(const std::string &method, const Asset *asset, Pad p, double from, double to, double tol,
               Work &w) {
-    if (method == "feature") {
+    if (method.starts_with("bisection")) {
+        // switches() has verified the endpoint signs and strict monotonicity.
+        // On both directed half-arcs "from" is open and "to" is loaded.
+        const double reciprocal_curvature = 1 / (4 * curve);
+        const double cosine_coefficient = p.r - curve * edge(p) * edge(p) - reciprocal_curvature;
+        ++w.brackets;
+        while (std::abs(to - from) > tol) {
+            const double mid = std::midpoint(from, to);
+            ++w.midpoint_values;
+            bool loaded;
+            if (method == "bisection_bound") {
+                const Interval sign = penetration(p, Interval(mid));
+                if (sign.contains(0.)) throw std::runtime_error("undecidable bisection midpoint sign");
+                loaded = sign.lo > 0.;
+            } else {
+                const double c = std::cos(mid);
+                loaded = cosine_coefficient * c + reciprocal_curvature / c > height;
+            }
+            if (loaded) to = mid;
+            else from = mid;
+        }
+        return std::midpoint(from, to);
+    }
+    if (method == "feature" || method == "feature_scalar") {
         const auto out = nc::dynamics::isolate_secondary_contact(
             1, {0, 1}, tol / std::abs(to - from), 12000, [&](std::size_t, Interval t) {
                 return penetration(p, Interval(from) + (Interval(to) - Interval(from)) * t);
@@ -165,11 +199,13 @@ double locate(const std::string &method, const Asset &asset, Pad p, double from,
         const bool official = method.starts_with("chen"), local = method.ends_with("_local");
         std::optional<Asset> cropped;
         if (local) {
+            const auto crop_start = Clock::now();
             cropped.emplace(local_asset(p, a, b, !official));
             ++w.chart_queries;
+            w.crop_seconds += seconds(crop_start);
         }
-        const Asset &common = cropped ? *cropped : asset;
-        const auto h = official ? chen(common, a, b, w) : strata(common, a, b, w);
+        const Asset &common = cropped ? *cropped : *asset;
+        const auto h = official ? chen(common, a, b, w, method == "chen_cached_local") : strata(common, a, b, w);
         if (h.possible)
             ++w.proposals;
         if (!h.possible || h.unresolved) {
@@ -198,6 +234,7 @@ double locate(const std::string &method, const Asset &asset, Pad p, double from,
         ++w.brackets;
         while (std::abs(b - a) > tol) {
             const double mid = std::midpoint(a, b);
+            ++w.midpoint_values;
             if (at(mid) > 0)
                 b = mid;
             else
@@ -219,16 +256,31 @@ std::vector<Switch> switches(const std::string &method, const std::vector<Asset>
     }
     for (unsigned i = 0; i < pads.size(); ++i) {
         const auto p = pads[i];
+        ++w.support_prechecks;
         if (penetration(p, Interval{start_angle, start_angle + turn}).lo > 0) {
             ++w.whole_trial_culls;
             continue;
         }
         const double v = edge(p);
-        if ((p.r - curve * v * v) <= (1 + 1 / std::pow(std::cos(start_angle), 2)) / (4 * curve) ||
-            penetration(p, start_angle) >= 0 || penetration(p, 0) <= 0)
+        w.endpoint_values += 2;
+        const bool signs = method == "bisection_bound"
+            ? (penetration(p, Interval(start_angle)).hi < 0 && penetration(p, Interval(0)).lo > 0)
+            : (penetration(p, start_angle) < 0 && penetration(p, 0) > 0);
+        if ((p.r - curve * v * v) <= (1 + 1 / std::pow(std::cos(start_angle), 2)) / (4 * curve) || !signs)
             throw std::runtime_error("control needs transverse crossing on each half");
-        result.push_back({locate(method, assets[i], p, start_angle, 0, tolerance, w), i, true});
-        result.push_back({locate(method, assets[i], p, start_angle + turn, 0, tolerance, w), i, false});
+        const Asset *asset = assets.empty() ? nullptr : &assets[i];
+        const double birth = locate(method, asset, p, start_angle, 0, tolerance, w);
+        result.push_back({birth, i, true});
+        if (method == "bisection_even") {
+            // This fixture has a symmetric arc and an even signed depth,
+            // including when the fixed y-edge clips the pad. The ODE still
+            // integrates physical time independently at the mirrored release.
+            if (start_angle + turn != -start_angle) throw std::runtime_error("asymmetric rotor arc");
+            result.push_back({-birth, i, false});
+            ++w.reflected_releases;
+        } else {
+            result.push_back({locate(method, asset, p, start_angle + turn, 0, tolerance, w), i, false});
+        }
     }
     std::sort(result.begin(), result.end(), [](auto x, auto y) { return x.a < y.a; });
     return result;
@@ -341,16 +393,18 @@ int main(int argc, char **argv) {
         const double tolerance = std::stod(argv[2]);
         const int steps = std::stoi(argv[3]), repeats = std::stoi(argv[4]);
         if ((method != "chen" && method != "strata" && method != "chen_local" && method != "strata_local" &&
-             method != "feature" && method != "endpoint") ||
+             method != "feature" && method != "endpoint" && method != "feature_scalar" &&
+             method != "bisection" && method != "bisection_bound" &&
+             method != "bisection_even" && method != "chen_cached_local") ||
             !(tolerance >= 1e-11 && tolerance < .0001) || steps < 4 || repeats < 1)
             throw std::invalid_argument("invalid run");
         auto start = Clock::now();
         std::vector<Asset> assets;
-        for (auto p : pads)
-            assets.emplace_back(p, method == "strata");
+        if (!method.starts_with("bisection") && method != "feature_scalar" && method != "chen_cached_local")
+            for (auto p : pads) assets.emplace_back(p, method == "strata");
         const auto rule = gauss(12);
         const auto prep = seconds(start);
-        std::vector<double> detection, loading, free_times, driven_times, total;
+        std::vector<double> detection, loading, free_times, driven_times, total, crop_times, chord_times, obb_times;
         std::vector<Switch> events;
         Response driven, free;
         Work w;
@@ -359,6 +413,9 @@ int main(int argc, char **argv) {
             start = Clock::now();
             events = switches(method, assets, tolerance, w);
             const double det = seconds(start);
+            crop_times.push_back(w.crop_seconds);
+            chord_times.push_back(w.chord_seconds);
+            obb_times.push_back(w.obb_seconds);
             const auto force_start = Clock::now();
             driven = advance(events, false, steps, rule);
             driven_times.push_back(seconds(force_start));
@@ -381,6 +438,14 @@ int main(int argc, char **argv) {
         array(driven_times);
         std::cout << ",\"closed_loop_s\":";
         array(free_times);
+        std::cout << ",\"local_chart_s\":"; array(crop_times);
+        std::cout << ",\"rotating_chord_s\":"; array(chord_times);
+        std::cout << ",\"official_obb_s\":"; array(obb_times);
+        std::cout << ",\"whole_arc_depth_bounds\":" << w.support_prechecks
+                  << ",\"monotone_endpoint_depths\":" << w.endpoint_values
+                  << ",\"bisection_midpoint_depths\":" << w.midpoint_values
+                  << ",\"reflected_releases\":" << w.reflected_releases
+                  << ",\"endpoint_rotation_bounds\":" << w.trig_bounds;
         std::cout << ",\"proposal_node_cap\":" << query_nodes << ",\"official_calls\":" << w.chen_calls
                   << ",\"official_hits\":" << w.chen_hits << ",\"strata_calls\":" << w.strata_calls
                   << ",\"visited_nodes\":" << w.nodes << ",\"strata_candidates\":" << w.candidates

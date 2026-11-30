@@ -17,14 +17,14 @@ We compile material face spans, trim curves, chart boundaries and endpoints. On 
 Consider a paraboloidal pad of the form $z=z_0+k(u^2+v^2)$, $k>0$, cut by a straight-edged convex polygon. A fixed plane covers the projected pad throughout the motion. For cubic Hermite translation and quaternion coordinates, let $D$ be the squared quaternion norm. Multiplying the signed height by $D>0$ gives $H(u,v)=B+N_x u+N_y v+A(u^2+v^2)$, with time-polynomial coefficients. For $A>0$ on a convex polygon with $m$ edges, a zero of the minimum is attained at an interior stationary point, an edge stationary point or a vertex. The interior equation is $4AB-N_x^2-N_y^2=0$. On each edge write $H(t_e)=C+G t_e+E t_e^2$ with $0\le t_e\le1$. Its equations are $4EC-G^2=0$ and $C=0$ at the starting vertex. This gives $2m+1$ scalar polynomials in time. Their degrees are at most 15 because $D,N_x,N_y,A$ have degree at most six and $B$ at most nine. Isolating their roots and checking the feasible minimum on each side removes both surface parameter searches for this support decision. The five-edged pad has eleven such polynomials. A representation preserving the quadratic graph and its physical boundary admits the same reduction.
 
 \subsection{Six-degree-of-freedom dynamics}
-A freely translating and rotating 20\,kg body carries two asymmetrically placed convex paraboloidal pads above a horizontal base. Its principal inertias are $(0.051,0.068,0.089)$\,kg\,m$^2$ and its initial body angular velocity is $(20,0.35,2.2)$\,rad/s. The secondary pad has a pentagonal trim. Each loaded pad applies a vertical force of 140\,kN/m times its maximum penetration at the corresponding support point. The force acts back on all six equations of motion. A separate reference integrates the Newton--Euler equations with DOP853. It predicts secondary support from 2.98423 to 13.02425\,ms, reaching 42.7272\,N during a 20\,ms traverse. The primary remains loaded. Figure~\ref{fig:freebodysecondary} shows how this short-lived load reverses the moment.
+A freely translating and rotating 20\,kg body carries two asymmetrically placed convex paraboloidal pads above a horizontal base. Its principal inertias are $(0.051,0.068,0.089)$\,kg\,m$^2$ and its initial body angular velocity is $(20,0.35,2.2)$\,rad/s. The secondary pad has a pentagonal trim. Each loaded pad applies a vertical force of 140\,kN/m times its maximum penetration at the corresponding support point. The force acts back on all six equations of motion. A separate reference integrates the Newton--Euler equations with DOP853. It predicts secondary support from 2.98423 to 13.02425\,ms, reaching 42.7272\,N during a 20\,ms traverse. The primary remains loaded. Figure~\ref{fig:freebodysecondary} locates the additional reaction relative to the centre of mass.
 
 The event driver encloses the normalized quaternion Hermite trial, bounds the minimum height over the trimmed convex pad and rechecks corrected steps. Its crossing tolerance is 1\,$\mu$s and its active-phase step cap is 0.25\,ms. Under the same Hilber--Hughes--Taylor (HHT) integrator \cite{hht1977} and endpoint impulse rule, the single-step control gives $J_y=+0.0016752$\,N\,m\,s. The event driver gives $-0.0085685$ against the reference $-0.0085617$\,N\,m\,s. The terminal centre-of-mass errors are 785 and 4.43\,$\mu$m respectively. A uniform 0.25\,ms control also recovers the correct impulse, with absolute error $2.92\times10^{-6}$\,N\,m\,s and 80 accepted steps, compared with $6.82\times10^{-6}$\,N\,m\,s and 115 accepted steps with the event driver. On this geometry the temporal guard improves coarse-step reliability, while uniform fine stepping is cheaper.
 
 \begin{figure}[pos=!htbp]
 \centering
-\includegraphics[width=.92\linewidth]{free-rigid-support.pdf}
-\caption{Secondary support on the free rigid body. Shading marks the lifetime of the secondary support in the independent solution. The dashed lines join the values used by the single-step impulse rule. Circles show every fourth accepted event-driver endpoint.}
+\includegraphics[width=.92\linewidth]{free-rigid-footprints.pdf}
+\caption{Horizontal projections of the two trimmed pads at three reference poses. Dots locate the vertical reactions, labels give their magnitudes and the cross locates the centre of mass. The dashed pentagon is unloaded. The right-hand reaction acts through a substantial offset at peak load.}
 \label{fig:freebodysecondary}
 \end{figure}
 
@@ -35,22 +35,26 @@ Replacing the 20\,ms rotating trial by one straight control-point chord yields a
 
 We then replay the exported six-degree-of-freedom trial through Chen et al.'s unmodified 2024 OBB solver on exact quadratic triangle restrictions of both pads \cite{chen2024}. The control points move linearly on each of 16 chords. Independent root isolation shows that this change of path alone shifts the two physical crossings by $+32.27$ and $-28.77$\,$\mu$s. We therefore verify the proposals and negative chord queries against the original Hermite path. With two pads there are 32 pad--time intervals. Chen's 160 triangle-pair calls flag 18 intervals, including both true transitions. The stratified search on the Hermite path flags 20, also including both transitions. Its 12 exclusions can go directly to the load integrator. After original-path verification, both methods and standalone feature-polynomial isolation give a normal impulse of 6.088852\,N\,s, a body $J_y$ of $-0.01831439$\,N\,m\,s and a base $J_y$ of $+0.11026932$\,N\,m\,s. This replay holds the path fixed to isolate geometry and motion interpolation. The free-body trajectory above includes force feedback and consequently has a different impulse.
 
-On a separate single-axis rotor, a persistent pad and two transient pads share a pair stiffness. One transient support begins on a face interior and the other at a trim edge. We use Chen et al.'s public OBB solver \cite{chen2024} with a rotational chord margin and verification on the original arc. Both engines receive the same trimmed extent, local search windows and force law. The physical-time reference gives four switches during 10.42185\,ms and peak moment magnitudes of 3.57418 and 2.73836\,N\,m on the rotor and base. Table~\ref{tab:rotorcost} compares three methods that recover all four switches. All use the same contact law and angular integration step limit. Holding the endpoint contact set gives a rotor peak-moment error of 0.551\,N\,m and misses all four switches.
+On a separate single-axis rotor, a persistent pad and two transient pads share a pair stiffness. One transient support begins on a face interior and the other at a trim edge. We use Chen et al.'s public OBB solver \cite{chen2024} with a rotational chord margin and verification on the original arc. Both engines receive the same trimmed extent, local search windows and force law. The physical-time reference gives four switches during 10.42185\,ms and peak moment magnitudes of 3.57418 and 2.73836\,N\,m on the rotor and base. Figure~\ref{fig:rotortrim} shows the material footprints on the clipped plane. Holding the endpoint contact set gives a rotor peak-moment error of 0.551\,N\,m and misses all four switches.
 
-\begin{table}[pos=!htbp]
-\centering
-\caption{Single-axis rotor under contact feedback. The peak-moment error is the absolute difference from the reference peak on the rotor. Online time is the median of three runs and includes event detection, local window construction where used, and closed-loop integration. The three methods recover all four switches and have peak-moment errors below $10^{-6}$\,N\,m.}
+\begin{figure}[pos=!htbp]\centering
+\includegraphics[width=.98\linewidth]{rotor-support-model.pdf}
+\caption{Rotor and clipped support plane. The five poses use the reference closed-loop motion. Footprints locate the persistent support, the support entering through the face interior, and the support entering at the edge.}
+\label{fig:rotortrim}\end{figure}
+
+\begin{table}[pos=!htbp]\small\centering
+\caption{Complete rotor trajectory under the same load law. All methods recover four switches. Each time is the median of six block medians, with three warm repetitions per block after one initial run. The six balanced orders cover all methods. Preparation is recorded separately.}
 \label{tab:rotorcost}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Method & \shortstack[r]{Max. event-time\\error (ns)} & \shortstack[r]{Peak-moment\\error (N\,m)} & \shortstack[r]{Online time\\(ms)} \\
-\midrule
-Chen et al., local patches with rotation adapter & 0.164 & $4.38\times 10^{-8}$ & 315.4 \\
-General CAD event cover, local patches & 2.146 & $6.88\times 10^{-7}$ & 434.9 \\
-Scalar minimum-height bound & 1.900 & $6.88\times 10^{-7}$ & 1.183 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Method & \shortstack[r]{Max. event-time\\error (ns)} & \shortstack[r]{Peak rotor moment\\error (N\,m)} & \shortstack[r]{Online time\\(ms)}\\\midrule
+Adapted Chen et al., local patches & 0.164 & $4.38\times10^{-8}$ & 216.28\\
+Same, cached endpoint rotations & 0.164 & $4.38\times10^{-8}$ & 245.22\\
+Scalar interval subdivision & 1.900 & $6.88\times10^{-7}$ & 2.125\\
+Scalar bisection on monotone half-arcs & 1.900 & $6.88\times10^{-7}$ & 1.302\\
+Bisection with outward-rounded signs & 1.900 & $6.88\times10^{-7}$ & 1.367\\
+Bisection with reflected release angles & 1.900 & $6.88\times10^{-7}$ & 1.163\\\bottomrule
+\end{tabular}\end{table}
 
-The general CAD cover takes longer than localized patch CCD on this rotor. Evaluating the known height extremum directly removes the spatial search for this surface and motion. The measured 1.183\,ms applies to the rotor's scalar height bound. The eleven-polynomial construction above was verified separately on the pentagonal pad's six-degree-of-freedom trial.
+The geometric reduction removes a search over the two patch domains. Once the minimum height and its monotone half-arcs are available, ordinary bisection needs 80 midpoint evaluations for four crossings. The 204 interval tests give the same switch angles and mechanical outputs; they take longer on this rotor. Reflection symmetry reduces the midpoint count to 40 while physical release times still follow from the feedback trajectory. Caching endpoint rotations in the local CCD adapter reduces rotation enclosures from 288 to 32. The full-trajectory timing ranges of the two CCD variants overlap. An earlier three-run batch obtained 434.9\,ms for the general CAD cover and 315.4\,ms for localized CCD. The paired comparisons in Table~\ref{tab:rotorcost} use the balanced rerun. The eleven-polynomial construction for a pentagonal pad under general six-degree-of-freedom motion was verified separately.
+\input{aperture-base-results}
 \FloatBarrier

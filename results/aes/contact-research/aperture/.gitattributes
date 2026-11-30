@@ -1,0 +1,2 @@
+# Keep the exact STEP byte streams used in the reference audit.
+*.step binary
