@@ -234,6 +234,9 @@ std::vector<RegionEvaluation> batch_mesh_regions(std::span<const ContactBodyStat
         work.cad_full_blocks+=entry.work.cad_full_blocks;
         work.cad_quadrature_rules+=entry.work.cad_quadrature_rules;
         work.cad_quadrature_converged+=entry.work.cad_quadrature_converged;
+        work.cad_moment_cells+=entry.work.cad_moment_cells;
+        work.cad_moment_columns_saved+=entry.work.cad_moment_columns_saved;
+        work.cad_quadrature_columns+=entry.work.cad_quadrature_columns;
         work.cad_partial_blocks+=entry.work.cad_partial_blocks;
         work.cad_shared_columns+=entry.work.cad_shared_columns;
         for (std::size_t i=0;i<work.cad_depth_counts.size();++i)

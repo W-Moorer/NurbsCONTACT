@@ -159,6 +159,7 @@ struct SurfaceOptions {
     std::optional<double> force_tolerance, moment_tolerance;
     std::optional<bool> fixed_cubature;
     bool pose_local_cubature{};
+    bool affine_moments{};
     bool chen() const { return method=="chen-2024" || method=="chen-2026"; }
     bool compiled() const { return method=="cad-compiled" || method=="cad-boundary"; }
     unsigned ray_order{1};
@@ -500,7 +501,7 @@ Input read_scene(const Path& path,double deflection,std::optional<PairBackend> p
                         throw std::invalid_argument("load quadrature requires frictionless elastic penalty contact");
                     rule=compiled::LoadQuadrature{m.stiffness,m.exponent,surface_options.force_tolerance.value_or(0),
                                                   surface_options.moment_tolerance.value_or(0),surface_options.fixed_cubature.value_or(false) ? 96 : 0,
-                                                  surface_options.share_penalty_stiffness,surface_options.pose_local_cubature};
+                                                  surface_options.share_penalty_stiffness,surface_options.pose_local_cubature,surface_options.affine_moments};
                 }
                 pair.regions=compiled::region_query(parts.at(files[pair.a]),parts.at(files[pair.b]),pair.material.maximum_depth,rule);
             }
@@ -1508,7 +1509,7 @@ void simulate(const Path& scene,double deflection,double dt,double duration,unsi
             "mesh_pair_bvh_builds,mesh_pair_bvh_reuses,mesh_patch_builds,mesh_patch_reuses,mesh_parallel_batches,mesh_max_workers,"
             "cad_region_index_s,cad_region_select_s,cad_region_common_s,cad_region_extract_s,"
             "cad_patch_queries,cad_patch_batches,cad_patch_batch_s,cad_patch_broad_s,cad_patch_search_s,cad_patch_group_s,cad_patch_area_s,cad_window_builds,cad_window_reuses,cad_path_reuses,cad_skipped_area_nodes,cad_pressure_clipped,cad_pressure_full,cad_full_blocks,cad_partial_blocks,cad_shared_columns,"
-            "cad_depth_tests,cad_depth_excluded,cad_depth_refinements,cad_depth_accepted,cad_depth_empty_blocks,cad_depth_interior_blocks,cad_quadrature_rules,cad_quadrature_converged,"
+            "cad_depth_tests,cad_depth_excluded,cad_depth_refinements,cad_depth_accepted,cad_depth_empty_blocks,cad_depth_interior_blocks,cad_quadrature_rules,cad_quadrature_converged,cad_moment_cells,cad_moment_columns_saved,cad_quadrature_columns,"
             "cad_impulse_footprints,cad_impulse_spline_faces,cad_impulse_rational_faces,impulse_patch_accepts,impulse_patch_sites,impulse_patch_fallbacks,"
             "impulse_patch_spin_rejects,impulse_patch_slip_rejects,impulse_patch_moment_rejects,impulse_patch_residual_rejects\n"
         <<(n || surface.impulse_law ? wall : replay_s)<<','<<setup_s<<','<<steps<<','<<stats.accepted_steps<<','<<stats.subdivisions<<','<<stats.evaluations
@@ -1529,7 +1530,7 @@ void simulate(const Path& scene,double deflection,double dt,double duration,unsi
         <<','<<work.cad_patch_queries<<','<<work.cad_patch_batches<<','<<work.cad_patch_batch_s<<','<<work.cad_patch_broad_s
         <<','<<work.cad_patch_search_s<<','<<work.cad_patch_group_s<<','<<work.cad_patch_area_s<<','<<work.cad_window_builds<<','<<work.cad_window_reuses<<','<<work.cad_path_reuses<<','<<work.cad_skipped_area_nodes<<','<<work.cad_pressure_clipped<<','<<work.cad_pressure_full<<','<<work.cad_full_blocks<<','<<work.cad_partial_blocks<<','<<work.cad_shared_columns;
     for (auto value:work.cad_depth_counts) report<<','<<value;
-    report<<','<<work.cad_quadrature_rules<<','<<work.cad_quadrature_converged;
+    report<<','<<work.cad_quadrature_rules<<','<<work.cad_quadrature_converged<<','<<work.cad_moment_cells<<','<<work.cad_moment_columns_saved<<','<<work.cad_quadrature_columns;
     report<<','<<work.cad_impulse_footprints<<','<<work.cad_impulse_spline_faces<<','<<work.cad_impulse_rational_faces
           <<','<<work.impulse_patch_accepts<<','<<work.impulse_patch_sites<<','<<work.impulse_patch_fallbacks
           <<','<<work.impulse_patch_spin_rejects<<','<<work.impulse_patch_slip_rejects<<','<<work.impulse_patch_moment_rejects
@@ -1613,7 +1614,7 @@ int main(int argc,char** argv) {
                         "[pair-occt|pair-mesh|pair-brep [DISTANCE_TOL_M [MAX_NODES [EVENT_TOL_S]]]]\n"
                         "  or append --method bvh-aabb|bvh-obb|mesh-aabb|mesh-obb|mesh-sap [--mesh-dir DIR] [--solver LAW] "
                         "[--event-tol-s SECONDS --ccd-tol-m METRES] [--mesh-region-scope local|full|fcl|finite|contour-ray] [--penalty-stiffness per-region|shared] [--geometry-update newton|predictor] [--spectral-radius RHO]\n"
-                        "  or append --method cad-compiled|cad-boundary [--compiled-dir DIR] [--force-tol-n N --moment-tol-nm NM --cubature adaptive|pose-adaptive|fixed96]\n"
+                        "  or append --method cad-compiled|cad-boundary [--compiled-dir DIR] [--force-tol-n N --moment-tol-nm NM --cubature adaptive|pose-adaptive|fixed96|fixed96-moments]\n"
                         "  or append --method cad-occt|cad-local|cad-patch|cad-bezier|cad-bezier-bounds|cad-bezier-relocate|chen-2024|chen-2026 [--solver LAW] [--event-tol-s SECONDS --ccd-tol-m METRES]\n"
                         "  cad-occt with soccp or ncp: --patch-support full|adaptive\n"
                         "  LAW: penalty|sap|lagrange|augmented-lagrange|lcp|ncp|soccp [--progress FILE]\n";
@@ -1635,8 +1636,9 @@ int main(int argc,char** argv) {
                 else if (key=="--force-tol-n") surface.force_tolerance=std::stod(argv[i+1]);
                 else if (key=="--moment-tol-nm") surface.moment_tolerance=std::stod(argv[i+1]);
                 else if (key=="--cubature") {
-                    if (value!="adaptive" && value!="pose-adaptive" && value!="fixed96") throw std::invalid_argument("invalid cubature policy");
-                    surface.fixed_cubature=value=="fixed96";
+                    if (value!="adaptive" && value!="pose-adaptive" && value!="fixed96" && value!="fixed96-moments") throw std::invalid_argument("invalid cubature policy");
+                    surface.fixed_cubature=value=="fixed96" || value=="fixed96-moments";
+                    surface.affine_moments=value=="fixed96-moments";
                     surface.pose_local_cubature=value=="pose-adaptive";
                 }
                 else if (key=="--mesh-dir") surface.mesh_directory=argv[i+1];

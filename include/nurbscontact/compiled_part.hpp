@@ -33,6 +33,7 @@ struct LoadQuadrature {
     bool shared_stiffness{};
     // Recompute witnesses and connectivity at the current pose; reuse covered broad-phase leaves.
     bool pose_local{};
+    bool affine_moments{};
 };
 class RegionQuery : public dynamics::PairRegionQuery {
   public:

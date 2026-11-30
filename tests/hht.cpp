@@ -1,4 +1,5 @@
 #include "nurbscontact/hht.hpp"
+#include "nurbscontact/contact_scheduler.hpp"
 #include "nurbscontact/predictor_regions.hpp"
 #include "nurbscontact/contact_dynamics.hpp"
 #include "nurbscontact/free_rigid.hpp"
@@ -15,6 +16,21 @@ using namespace nc::dynamics;
 
 void require(bool condition, const char* message) {
     if (!condition) throw std::runtime_error(message);
+}
+
+void check_pair_load_scheduler() {
+    // Opposing rails may cancel at the axle, but the reaction on each rail is requested.
+    const std::vector<std::vector<double>> radii{{0.,8.,0.},{0.,0.,2.}};
+    const std::array<double,3> limits{1.,4.,4.};
+    const auto plan=select_pair_refinements(radii,limits);
+    require(plan.exact[0] && !plan.exact[1] && plan.remainder[1]==0. &&
+            plan.remainder[2]>=2. && plan.remainder[2]<=4., "body budgets lost in assembly");
+    const std::array<double,1> tight{0.};
+    auto both=select_pair_refinements({{1.},{1.}},tight);
+    require(both.exact[0] && both.exact[1] && both.remainder[0]==0., "exact request left uncertainty");
+    const double largest=std::numeric_limits<double>::max();
+    auto overflow=select_pair_refinements({{largest},{largest}},tight);
+    require(overflow.exact[0] && overflow.exact[1], "overflow suppressed refinement");
 }
 
 void check_predictor_contact_switch() {
@@ -347,6 +363,7 @@ void check_triangle_bvh() {
 
 int main() {
     try {
+        check_pair_load_scheduler();
         check_oscillator();
         check_oscillator(0.);
         check_oscillator(1.);

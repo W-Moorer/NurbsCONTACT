@@ -1,0 +1,178 @@
+{
+  "scene": "1593500c4808835892b5d6253124d776fa9c0b4635ab6560b1593ced08d12fcd",
+  "dt_s": 1.5625e-05,
+  "columns_per_span": 12,
+  "output_times": 2001,
+  "force_budget_N": 2.0,
+  "moment_budget_Nm": 0.4,
+  "runs": {
+    "strip-dense": {
+      "times_s": [
+        4.1908948,
+        4.2725312
+      ],
+      "columns": 783114240.0,
+      "force_calls": 127460.0,
+      "newton": 63459.0,
+      "force_refinements": 0.0,
+      "reference_errors": {
+        "heave_m": 2.908951332581105e-10,
+        "roll_rad": 5.912379326086011e-10,
+        "heave_velocity": 1.7458618313016138e-07,
+        "roll_velocity": 4.096042401732661e-07,
+        "left_N": 0.1756295794948528,
+        "right_N": 0.16305437076152884,
+        "left_local_Nm": 0.0007139519680450235,
+        "right_local_Nm": 0.0034260005705846197,
+        "axle_Nm": 0.16444592183688655,
+        "wheel_Fz_N": 0.1762948401956237,
+        "wheel_Mx_Nm": 0.16444592183688655,
+        "left_rail_Fz_N": 0.1756295794948528,
+        "left_rail_Mx_Nm": 0.0007139519680450235,
+        "right_rail_Fz_N": 0.16305437076152884,
+        "right_rail_Mx_Nm": 0.0034260005705846197
+      },
+      "passes": true
+    },
+    "strip-local": {
+      "times_s": [
+        13.1919572,
+        13.1844746
+      ],
+      "columns": 312636.0,
+      "force_calls": 127461.0,
+      "newton": 63459.0,
+      "force_refinements": 1.0,
+      "reference_errors": {
+        "heave_m": 2.9089513293284984e-10,
+        "roll_rad": 5.912379315786091e-10,
+        "heave_velocity": 1.7458618305991186e-07,
+        "roll_velocity": 4.0960424000304634e-07,
+        "left_N": 0.17562957942209323,
+        "right_N": 0.16305437029950554,
+        "left_local_Nm": 0.0007139519680023909,
+        "right_local_Nm": 0.003426000570357246,
+        "axle_Nm": 0.16444592132029356,
+        "wheel_Fz_N": 0.17629484013741603,
+        "wheel_Mx_Nm": 0.16444592132029356,
+        "left_rail_Fz_N": 0.17562957942209323,
+        "left_rail_Mx_Nm": 0.0007139519680023909,
+        "right_rail_Fz_N": 0.16305437029950554,
+        "right_rail_Mx_Nm": 0.003426000570357246
+      },
+      "passes": true
+    },
+    "strip-scheduled": {
+      "times_s": [
+        21.119082,
+        20.051429
+      ],
+      "columns": 41496516.0,
+      "force_calls": 134195.0,
+      "newton": 63458.0,
+      "force_refinements": 6736.0,
+      "reference_errors": {
+        "heave_m": 2.919630761927163e-10,
+        "roll_rad": 5.911371984631836e-10,
+        "heave_velocity": 1.7549344989150017e-07,
+        "roll_velocity": 4.096795179403859e-07,
+        "left_N": 0.17607206075263093,
+        "right_N": 0.16300783716360456,
+        "left_local_Nm": 0.000713481856699616,
+        "right_local_Nm": 0.0034268362718421486,
+        "axle_Nm": 0.16441088405372284,
+        "wheel_Fz_N": 0.17704366167163244,
+        "wheel_Mx_Nm": 0.16441088405372284,
+        "left_rail_Fz_N": 0.17607206075263093,
+        "left_rail_Mx_Nm": 0.000713481856699616,
+        "right_rail_Fz_N": 0.16300783716360456,
+        "right_rail_Mx_Nm": 0.0034268362718421486
+      },
+      "passes": true
+    },
+    "p2-dense": {
+      "times_s": [
+        4.0086584,
+        3.9259737
+      ],
+      "columns": 783114240.0,
+      "force_calls": 127460.0,
+      "newton": 63459.0,
+      "force_refinements": 0.0,
+      "reference_errors": {
+        "heave_m": 2.908951332039004e-10,
+        "roll_rad": 5.91237932527286e-10,
+        "heave_velocity": 1.7458618318670253e-07,
+        "roll_velocity": 4.0960424022950907e-07,
+        "left_N": 0.1756295795130427,
+        "right_N": 0.1630543706814933,
+        "left_local_Nm": 0.0007139519681089723,
+        "right_local_Nm": 0.0034260005698456553,
+        "axle_Nm": 0.16444592159496096,
+        "wheel_Fz_N": 0.1762948402101756,
+        "wheel_Mx_Nm": 0.16444592159496096,
+        "left_rail_Fz_N": 0.1756295795130427,
+        "left_rail_Mx_Nm": 0.0007139519681089723,
+        "right_rail_Fz_N": 0.1630543706814933,
+        "right_rail_Mx_Nm": 0.0034260005698456553
+      },
+      "passes": true
+    },
+    "p2-local": {
+      "times_s": [
+        12.8619908,
+        12.8073671
+      ],
+      "columns": 312636.0,
+      "force_calls": 127461.0,
+      "newton": 63459.0,
+      "force_refinements": 1.0,
+      "reference_errors": {
+        "heave_m": 2.908951332039004e-10,
+        "roll_rad": 5.912379323104455e-10,
+        "heave_velocity": 1.7458618315639908e-07,
+        "roll_velocity": 4.0960424000730184e-07,
+        "left_N": 0.17562957943664514,
+        "right_N": 0.16305437063419959,
+        "left_local_Nm": 0.0007139519679597583,
+        "right_local_Nm": 0.003426000569106691,
+        "axle_Nm": 0.16444592155858118,
+        "wheel_Fz_N": 0.17629484021745156,
+        "wheel_Mx_Nm": 0.16444592155858118,
+        "left_rail_Fz_N": 0.17562957943664514,
+        "left_rail_Mx_Nm": 0.0007139519679597583,
+        "right_rail_Fz_N": 0.16305437063419959,
+        "right_rail_Mx_Nm": 0.003426000569106691
+      },
+      "passes": true
+    },
+    "p2-scheduled": {
+      "times_s": [
+        21.2015427,
+        20.2686434
+      ],
+      "columns": 41496516.0,
+      "force_calls": 134195.0,
+      "newton": 63458.0,
+      "force_refinements": 6736.0,
+      "reference_errors": {
+        "heave_m": 2.9196307616561126e-10,
+        "roll_rad": 5.911371974060865e-10,
+        "heave_velocity": 1.7549344980083377e-07,
+        "roll_velocity": 4.0967951747556135e-07,
+        "left_N": 0.17607206064712955,
+        "right_N": 0.1630078368834802,
+        "left_local_Nm": 0.000713481856450926,
+        "right_local_Nm": 0.0034268362699663157,
+        "axle_Nm": 0.16441088378996938,
+        "wheel_Fz_N": 0.17704366156249307,
+        "wheel_Mx_Nm": 0.16441088378996938,
+        "left_rail_Fz_N": 0.17607206064712955,
+        "left_rail_Mx_Nm": 0.000713481856450926,
+        "right_rail_Fz_N": 0.1630078368834802,
+        "right_rail_Mx_Nm": 0.0034268362699663157
+      },
+      "passes": true
+    }
+  }
+}

@@ -1,0 +1,821 @@
+{
+  "platform": "Windows-11-10.0.22631-SP0",
+  "python": "3.12.7",
+  "scipy": "1.16.0",
+  "prescribed_pulse": {
+    "entry_s": 0.004000000022351741,
+    "release_s": 0.005999999977648259,
+    "peak_change_Nm": 29.999999998509885,
+    "impulse_change_Nms": -0.05995555421445109,
+    "feature_bounds": 107,
+    "exact_peak_change_Nm": 30,
+    "exact_impulse_change_Nms": -0.05995555555555556
+  },
+  "reference": {
+    "events_s": [
+      0.002112495284973626,
+      0.007795646129987721,
+      0.01904545143097549,
+      0.0247286022759898,
+      0.03597840757697757,
+      0.04166155842199188,
+      0.05291136372297965
+    ],
+    "min_moment_Nm": -25.4291998836393,
+    "max_moment_Nm": 5.066394805908203,
+    "peak_abs_moment_Nm": 25.4291998836393,
+    "angular_impulse_Nms": -0.2754632326667127
+  },
+  "reference_halved_step_differences": {
+    "max_event_time_s": 2.3592239273284576e-16,
+    "max_closure_m": 3.1712913545201005e-18,
+    "peak_Nm": 8.526512829121202e-14,
+    "impulse_Nms": 2.503552920529728e-14
+  },
+  "cases": {
+    "endpoint": {
+      "mode": "endpoint",
+      "macro_s": 0.009,
+      "time_tolerance_s": 1e-09,
+      "prepare_s": 6.6e-05,
+      "online_s": 0.0002553,
+      "sweep_calls": 0,
+      "feature_bounds": 0,
+      "spatial_span_queries": 18,
+      "rejected_trial_continuations": 0,
+      "corrected_continuations": 0,
+      "hidden_in_trial_interior": 0,
+      "accepted_substeps": 6,
+      "peak_abs_moment_Nm": 25.063667865706464,
+      "min_moment_Nm": -25.063667865706464,
+      "max_moment_Nm": 5.066394805908203,
+      "angular_impulse_Nms": 0.00868338468405297,
+      "warm_online_s": [
+        5.55e-05,
+        5.17e-05,
+        4.99e-05,
+        4.96e-05,
+        5.11e-05,
+        5.01e-05,
+        4.96e-05,
+        5.03e-05,
+        5.02e-05
+      ],
+      "events": [],
+      "max_sample_errors": {
+        "closure_m": 7.00618340197268e-05,
+        "velocity_m_s": 0.03055026745847653,
+        "moment_Nm": 30.49556046063788,
+        "left_force_N": 80.04498037750017,
+        "right_force_N": 70.0618340197268
+      },
+      "min_left_force_N": 30.180814120249966,
+      "min_right_force_N": 22.04203853029106,
+      "peak_abs_error_Nm": 0.36553201793283563,
+      "angular_impulse_error_Nms": 0.28414661735076563,
+      "max_event_time_error_s": null,
+      "warm_median_s": 5.02e-05,
+      "amortized_10_s": 7.793000000000001e-05
+    },
+    "endpoint_fine": {
+      "mode": "endpoint",
+      "macro_s": 1e-05,
+      "time_tolerance_s": 1e-09,
+      "prepare_s": 5.35e-05,
+      "online_s": 0.043034,
+      "sweep_calls": 0,
+      "feature_bounds": 0,
+      "spatial_span_queries": 16200,
+      "rejected_trial_continuations": 0,
+      "corrected_continuations": 0,
+      "hidden_in_trial_interior": 0,
+      "accepted_substeps": 5400,
+      "peak_abs_moment_Nm": 25.426382919400012,
+      "min_moment_Nm": -25.426382919400012,
+      "max_moment_Nm": 5.066394805908224,
+      "angular_impulse_Nms": -0.2733398975503647,
+      "warm_online_s": [
+        0.0413306,
+        0.0400412,
+        0.0391083,
+        0.0403814,
+        0.0458642,
+        0.0416117,
+        0.0426699,
+        0.0437447,
+        0.0423821
+      ],
+      "events": [],
+      "max_sample_errors": {
+        "closure_m": 4.2770235248166296e-07,
+        "velocity_m_s": 0.0001805061746386373,
+        "moment_Nm": 29.888468944143693,
+        "left_force_N": 56.32002559238332,
+        "right_force_N": 0.4277023524816741
+      },
+      "min_left_force_N": 31.696229637802823,
+      "min_right_force_N": 22.159486473740323,
+      "peak_abs_error_Nm": 0.00281696423928679,
+      "angular_impulse_error_Nms": 0.0021233351163479908,
+      "max_event_time_error_s": null,
+      "warm_median_s": 0.0416117,
+      "amortized_10_s": 0.042022159999999996
+    },
+    "cad_loose": {
+      "mode": "cad",
+      "macro_s": 0.009,
+      "time_tolerance_s": 1e-05,
+      "prepare_s": 5.66e-05,
+      "online_s": 0.0011903,
+      "sweep_calls": 13,
+      "feature_bounds": 374,
+      "spatial_span_queries": 39,
+      "rejected_trial_continuations": 7,
+      "corrected_continuations": 7,
+      "hidden_in_trial_interior": 2,
+      "accepted_substeps": 13,
+      "peak_abs_moment_Nm": 25.429431306003384,
+      "min_moment_Nm": -25.429431306003384,
+      "max_moment_Nm": 5.066394805908219,
+      "angular_impulse_Nms": -0.27544093788999463,
+      "warm_online_s": [
+        0.000964,
+        0.0009429,
+        0.0009676,
+        0.0009449,
+        0.0009429,
+        0.0009994,
+        0.0011,
+        0.0009599,
+        0.0009594
+      ],
+      "events": [
+        {
+          "time_s": 0.0021137695312500003,
+          "bracket_radius_s": 4.39453124999995e-06,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.007792892217636109,
+          "bracket_radius_s": 3.3624172210691347e-06,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.0190458984375,
+          "bracket_radius_s": 8.789062500000008e-06,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.024727954387664793,
+          "bracket_radius_s": 3.883838653564661e-06,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.035978027343749996,
+          "bracket_radius_s": 4.3945312500001665e-06,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.04166455078125,
+          "bracket_radius_s": 4.3945312500001665e-06,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.05291015625,
+          "bracket_radius_s": 8.789062499998598e-06,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        }
+      ],
+      "max_sample_errors": {
+        "closure_m": 4.6085796993444294e-08,
+        "velocity_m_s": 2.559693232121081e-05,
+        "moment_Nm": 0.0012703569884884303,
+        "left_force_N": 0.046085796993438066,
+        "right_force_N": 0.046085796993438066
+      },
+      "min_left_force_N": 31.562255138289927,
+      "min_right_force_N": 22.025511974227427,
+      "peak_abs_error_Nm": 0.00023142236408446593,
+      "angular_impulse_error_Nms": 2.229477671805702e-05,
+      "max_event_time_error_s": 2.9923592581165837e-06,
+      "warm_median_s": 0.0009599,
+      "amortized_10_s": 0.0010027900000000001
+    },
+    "cad_mid": {
+      "mode": "cad",
+      "macro_s": 0.009,
+      "time_tolerance_s": 1e-07,
+      "prepare_s": 8.43e-05,
+      "online_s": 0.0027949,
+      "sweep_calls": 13,
+      "feature_bounds": 616,
+      "spatial_span_queries": 39,
+      "rejected_trial_continuations": 7,
+      "corrected_continuations": 7,
+      "hidden_in_trial_interior": 2,
+      "accepted_substeps": 13,
+      "peak_abs_moment_Nm": 25.429197971449064,
+      "min_moment_Nm": -25.429197971449064,
+      "max_moment_Nm": 5.066394805908203,
+      "angular_impulse_Nms": -0.27546169452241015,
+      "warm_online_s": [
+        0.0022621,
+        0.0017492,
+        0.001717,
+        0.0017983,
+        0.0017583,
+        0.0019049,
+        0.0021921,
+        0.002379,
+        0.0023984
+      ],
+      "events": [
+        {
+          "time_s": 0.002112499237060547,
+          "bracket_radius_s": 3.433227539068051e-08,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.007795638475523446,
+          "bracket_radius_s": 2.6273730327226047e-08,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.01904545211791992,
+          "bracket_radius_s": 3.433227539057209e-08,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.02472858550371893,
+          "bracket_radius_s": 3.0344192054887476e-08,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.035978404998779294,
+          "bracket_radius_s": 3.433227539068051e-08,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.041661563873291015,
+          "bracket_radius_s": 3.433227539068051e-08,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.05291139221191406,
+          "bracket_radius_s": 6.866455078136102e-08,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        }
+      ],
+      "max_sample_errors": {
+        "closure_m": 4.0356609612261785e-10,
+        "velocity_m_s": 1.0333782270253306e-07,
+        "moment_Nm": 1.2611440496357318e-05,
+        "left_force_N": 0.0004035660961250187,
+        "right_force_N": 0.0004035660961250187
+      },
+      "min_left_force_N": 31.573475672107925,
+      "min_right_force_N": 22.036732508045425,
+      "peak_abs_error_Nm": 1.9121902354868325e-06,
+      "angular_impulse_error_Nms": 1.5381443025375141e-06,
+      "max_event_time_error_s": 2.8488934405990207e-08,
+      "warm_median_s": 0.0019049,
+      "amortized_10_s": 0.00210385
+    },
+    "cad_tight": {
+      "mode": "cad",
+      "macro_s": 0.009,
+      "time_tolerance_s": 1e-09,
+      "prepare_s": 6.71e-05,
+      "online_s": 0.0028397,
+      "sweep_calls": 13,
+      "feature_bounds": 848,
+      "spatial_span_queries": 39,
+      "rejected_trial_continuations": 7,
+      "corrected_continuations": 7,
+      "hidden_in_trial_interior": 2,
+      "accepted_substeps": 13,
+      "peak_abs_moment_Nm": 25.42919997752906,
+      "min_moment_Nm": -25.42919997752906,
+      "max_moment_Nm": 5.06639480590821,
+      "angular_impulse_Nms": -0.27546325508838315,
+      "warm_online_s": [
+        0.0026867,
+        0.0025827,
+        0.0027175,
+        0.0026531,
+        0.0026153,
+        0.0025293,
+        0.0028141,
+        0.0036881,
+        0.0036174
+      ],
+      "events": [
+        {
+          "time_s": 0.0021124952137470242,
+          "bracket_radius_s": 2.682209014354814e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.007795646393071966,
+          "bracket_radius_s": 4.105272762358614e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.019045451581478117,
+          "bracket_radius_s": 5.36441802979383e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.024728602893275636,
+          "bracket_radius_s": 4.741280328415809e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.03597840794920921,
+          "bracket_radius_s": 2.682209020860027e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.041661558777093884,
+          "bracket_radius_s": 2.6822090121864095e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.0529113637804985,
+          "bracket_radius_s": 5.364418033046436e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        }
+      ],
+      "max_sample_errors": {
+        "closure_m": 1.0324141137469148e-11,
+        "velocity_m_s": 4.61696787789137e-09,
+        "moment_Nm": 1.9572299692072193e-07,
+        "left_force_N": 1.0324141129558484e-05,
+        "right_force_N": 1.0324141129558484e-05
+      },
+      "min_left_force_N": 31.573403998890498,
+      "min_right_force_N": 22.036660834827998,
+      "peak_abs_error_Nm": 9.388975996671434e-08,
+      "angular_impulse_error_Nms": 2.2421670464733978e-08,
+      "max_event_time_error_s": 6.172858370290246e-10,
+      "warm_median_s": 0.0026867,
+      "amortized_10_s": 0.0028811
+    },
+    "cad_half_step": {
+      "mode": "cad",
+      "macro_s": 0.0045,
+      "time_tolerance_s": 1e-09,
+      "prepare_s": 5.73e-05,
+      "online_s": 0.0026757,
+      "sweep_calls": 19,
+      "feature_bounds": 802,
+      "spatial_span_queries": 57,
+      "rejected_trial_continuations": 7,
+      "corrected_continuations": 7,
+      "hidden_in_trial_interior": 1,
+      "accepted_substeps": 19,
+      "peak_abs_moment_Nm": 25.429199918101755,
+      "min_moment_Nm": -25.429199918101755,
+      "max_moment_Nm": 5.066394805908219,
+      "angular_impulse_Nms": -0.275463237735501,
+      "warm_online_s": [
+        0.0022541,
+        0.0022292,
+        0.002253,
+        0.0022677,
+        0.0025577,
+        0.0026653,
+        0.0024047,
+        0.0023199,
+        0.0023254
+      ],
+      "events": [
+        {
+          "time_s": 0.0021124952137470242,
+          "bracket_radius_s": 2.682209014354814e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.007795646041631698,
+          "bracket_radius_s": 2.682209014354814e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.019045451313257217,
+          "bracket_radius_s": 2.682209015439016e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.02472860214114189,
+          "bracket_radius_s": 2.682209014354814e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.03597840741276741,
+          "bracket_radius_s": 2.682209016523218e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.04166155824065208,
+          "bracket_radius_s": 2.682209015439016e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.0529113635122776,
+          "bracket_radius_s": 2.682209016523218e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        }
+      ],
+      "max_sample_errors": {
+        "closure_m": 3.877820204007553e-12,
+        "velocity_m_s": 1.734195152281251e-09,
+        "moment_Nm": 7.662842094191546e-08,
+        "left_force_N": 3.877820205389071e-06,
+        "right_force_N": 3.877820205389071e-06
+      },
+      "min_left_force_N": 31.573405358878368,
+      "min_right_force_N": 22.036662194815868,
+      "peak_abs_error_Nm": 3.4462456000028396e-08,
+      "angular_impulse_error_Nms": 5.0687883335065465e-09,
+      "max_event_time_error_s": 2.1070205302731182e-10,
+      "warm_median_s": 0.0023199,
+      "amortized_10_s": 0.002401
+    },
+    "p2_loose": {
+      "mode": "p2",
+      "macro_s": 0.009,
+      "time_tolerance_s": 1e-05,
+      "prepare_s": 8.67e-05,
+      "online_s": 0.0015188,
+      "sweep_calls": 13,
+      "feature_bounds": 374,
+      "spatial_span_queries": 39,
+      "rejected_trial_continuations": 7,
+      "corrected_continuations": 7,
+      "hidden_in_trial_interior": 2,
+      "accepted_substeps": 13,
+      "peak_abs_moment_Nm": 25.429431306003384,
+      "min_moment_Nm": -25.429431306003384,
+      "max_moment_Nm": 5.066394805908219,
+      "angular_impulse_Nms": -0.27544093788999463,
+      "warm_online_s": [
+        0.001456,
+        0.0011482,
+        0.0011295,
+        0.0011235,
+        0.0012101,
+        0.0011148,
+        0.0011196,
+        0.001117,
+        0.0011621
+      ],
+      "events": [
+        {
+          "time_s": 0.0021137695312500003,
+          "bracket_radius_s": 4.39453124999995e-06,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.007792892217636109,
+          "bracket_radius_s": 3.3624172210691347e-06,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.0190458984375,
+          "bracket_radius_s": 8.789062500000008e-06,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.024727954387664793,
+          "bracket_radius_s": 3.883838653564661e-06,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.035978027343749996,
+          "bracket_radius_s": 4.3945312500001665e-06,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.04166455078125,
+          "bracket_radius_s": 4.3945312500001665e-06,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.05291015625,
+          "bracket_radius_s": 8.789062499998598e-06,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        }
+      ],
+      "max_sample_errors": {
+        "closure_m": 4.6085796993444294e-08,
+        "velocity_m_s": 2.559693232121081e-05,
+        "moment_Nm": 0.0012703569884884303,
+        "left_force_N": 0.046085796993438066,
+        "right_force_N": 0.046085796993438066
+      },
+      "min_left_force_N": 31.562255138289927,
+      "min_right_force_N": 22.025511974227427,
+      "peak_abs_error_Nm": 0.00023142236408446593,
+      "angular_impulse_error_Nms": 2.229477671805702e-05,
+      "max_event_time_error_s": 2.9923592581165837e-06,
+      "warm_median_s": 0.0011295,
+      "amortized_10_s": 0.00121863
+    },
+    "p2_mid": {
+      "mode": "p2",
+      "macro_s": 0.009,
+      "time_tolerance_s": 1e-07,
+      "prepare_s": 8.24e-05,
+      "online_s": 0.0022118,
+      "sweep_calls": 13,
+      "feature_bounds": 616,
+      "spatial_span_queries": 39,
+      "rejected_trial_continuations": 7,
+      "corrected_continuations": 7,
+      "hidden_in_trial_interior": 2,
+      "accepted_substeps": 13,
+      "peak_abs_moment_Nm": 25.429197971449064,
+      "min_moment_Nm": -25.429197971449064,
+      "max_moment_Nm": 5.066394805908203,
+      "angular_impulse_Nms": -0.27546169452241015,
+      "warm_online_s": [
+        0.0017456,
+        0.001706,
+        0.0017122,
+        0.0017141,
+        0.0020449,
+        0.0016798,
+        0.0016859,
+        0.001657,
+        0.0018349
+      ],
+      "events": [
+        {
+          "time_s": 0.002112499237060547,
+          "bracket_radius_s": 3.433227539068051e-08,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.007795638475523446,
+          "bracket_radius_s": 2.6273730327226047e-08,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.01904545211791992,
+          "bracket_radius_s": 3.433227539057209e-08,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.02472858550371893,
+          "bracket_radius_s": 3.0344192054887476e-08,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.035978404998779294,
+          "bracket_radius_s": 3.433227539068051e-08,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.041661563873291015,
+          "bracket_radius_s": 3.433227539068051e-08,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.05291139221191406,
+          "bracket_radius_s": 6.866455078136102e-08,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        }
+      ],
+      "max_sample_errors": {
+        "closure_m": 4.0356609612261785e-10,
+        "velocity_m_s": 1.0333782270253306e-07,
+        "moment_Nm": 1.2611440496357318e-05,
+        "left_force_N": 0.0004035660961250187,
+        "right_force_N": 0.0004035660961250187
+      },
+      "min_left_force_N": 31.573475672107925,
+      "min_right_force_N": 22.036732508045425,
+      "peak_abs_error_Nm": 1.9121902354868325e-06,
+      "angular_impulse_error_Nms": 1.5381443025375141e-06,
+      "max_event_time_error_s": 2.8488934405990207e-08,
+      "warm_median_s": 0.0017122,
+      "amortized_10_s": 0.0018074599999999999
+    },
+    "p2_tight": {
+      "mode": "p2",
+      "macro_s": 0.009,
+      "time_tolerance_s": 1e-09,
+      "prepare_s": 6.74e-05,
+      "online_s": 0.0021256,
+      "sweep_calls": 13,
+      "feature_bounds": 848,
+      "spatial_span_queries": 39,
+      "rejected_trial_continuations": 7,
+      "corrected_continuations": 7,
+      "hidden_in_trial_interior": 2,
+      "accepted_substeps": 13,
+      "peak_abs_moment_Nm": 25.42919997752906,
+      "min_moment_Nm": -25.42919997752906,
+      "max_moment_Nm": 5.06639480590821,
+      "angular_impulse_Nms": -0.27546325508838315,
+      "warm_online_s": [
+        0.0019801,
+        0.0019268,
+        0.002032,
+        0.0020406,
+        0.0019483,
+        0.0020285,
+        0.002008,
+        0.0019075,
+        0.001903
+      ],
+      "events": [
+        {
+          "time_s": 0.0021124952137470242,
+          "bracket_radius_s": 2.682209014354814e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.007795646393071966,
+          "bracket_radius_s": 4.105272762358614e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.019045451581478117,
+          "bracket_radius_s": 5.36441802979383e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.024728602893275636,
+          "bracket_radius_s": 4.741280328415809e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.03597840794920921,
+          "bracket_radius_s": 2.682209020860027e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.041661558777093884,
+          "bracket_radius_s": 2.6822090121864095e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.0529113637804985,
+          "bracket_radius_s": 5.364418033046436e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        }
+      ],
+      "max_sample_errors": {
+        "closure_m": 1.0324141137469148e-11,
+        "velocity_m_s": 4.61696787789137e-09,
+        "moment_Nm": 1.9572299692072193e-07,
+        "left_force_N": 1.0324141129558484e-05,
+        "right_force_N": 1.0324141129558484e-05
+      },
+      "min_left_force_N": 31.573403998890498,
+      "min_right_force_N": 22.036660834827998,
+      "peak_abs_error_Nm": 9.388975996671434e-08,
+      "angular_impulse_error_Nms": 2.2421670464733978e-08,
+      "max_event_time_error_s": 6.172858370290246e-10,
+      "warm_median_s": 0.0019801,
+      "amortized_10_s": 0.00199678
+    },
+    "p2_half_step": {
+      "mode": "p2",
+      "macro_s": 0.0045,
+      "time_tolerance_s": 1e-09,
+      "prepare_s": 9.4e-05,
+      "online_s": 0.0028798,
+      "sweep_calls": 19,
+      "feature_bounds": 802,
+      "spatial_span_queries": 57,
+      "rejected_trial_continuations": 7,
+      "corrected_continuations": 7,
+      "hidden_in_trial_interior": 1,
+      "accepted_substeps": 19,
+      "peak_abs_moment_Nm": 25.429199918101755,
+      "min_moment_Nm": -25.429199918101755,
+      "max_moment_Nm": 5.066394805908219,
+      "angular_impulse_Nms": -0.275463237735501,
+      "warm_online_s": [
+        0.002561,
+        0.0024896,
+        0.0025122,
+        0.0028198,
+        0.0029348,
+        0.0025711,
+        0.0025559,
+        0.0024716,
+        0.0024821
+      ],
+      "events": [
+        {
+          "time_s": 0.0021124952137470242,
+          "bracket_radius_s": 2.682209014354814e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.007795646041631698,
+          "bracket_radius_s": 2.682209014354814e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.019045451313257217,
+          "bracket_radius_s": 2.682209015439016e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.02472860214114189,
+          "bracket_radius_s": 2.682209014354814e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.03597840741276741,
+          "bracket_radius_s": 2.682209016523218e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        },
+        {
+          "time_s": 0.04166155824065208,
+          "bracket_radius_s": 2.682209015439016e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": -1
+        },
+        {
+          "time_s": 0.0529113635122776,
+          "bracket_radius_s": 2.682209016523218e-10,
+          "level_m": 3.62396240234375e-05,
+          "direction": 1
+        }
+      ],
+      "max_sample_errors": {
+        "closure_m": 3.877820204007553e-12,
+        "velocity_m_s": 1.734195152281251e-09,
+        "moment_Nm": 7.662842094191546e-08,
+        "left_force_N": 3.877820205389071e-06,
+        "right_force_N": 3.877820205389071e-06
+      },
+      "min_left_force_N": 31.573405358878368,
+      "min_right_force_N": 22.036662194815868,
+      "peak_abs_error_Nm": 3.4462456000028396e-08,
+      "angular_impulse_error_Nms": 5.0687883335065465e-09,
+      "max_event_time_error_s": 2.1070205302731182e-10,
+      "warm_median_s": 0.0025559,
+      "amortized_10_s": 0.0026371899999999998
+    }
+  }
+}

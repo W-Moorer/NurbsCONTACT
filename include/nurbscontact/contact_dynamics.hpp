@@ -60,6 +60,7 @@ struct ContactWork {
     std::array<std::size_t,6> cad_depth_counts{};
     std::size_t cad_pressure_clipped{},cad_pressure_full{};
     std::size_t cad_quadrature_rules{},cad_quadrature_converged{};
+    std::size_t cad_moment_cells{}, cad_moment_columns_saved{}, cad_quadrature_columns{};
     double cad_patch_batch_s{},cad_patch_broad_s{},cad_patch_search_s{},cad_patch_group_s{},cad_patch_area_s{};
 };
 

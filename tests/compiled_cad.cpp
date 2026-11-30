@@ -1,4 +1,5 @@
 #include "../src/compiled_geometry.hpp"
+#include "../src/contact_moments.hpp"
 #include <chrono>
 #include <fstream>
 #include <iostream>
@@ -119,6 +120,10 @@ void trims() {
     file.faces.push_back({domain, {-2, -2, 0}, {2, 2, 0}, 1e-7, 1, false});
     file.geometry.patches.push_back({Plane{point({}), point({1, 0, 0}), point({0, 1, 0})}, domain, 1, 0});
     Solid part(std::move(file));
+    require(moments::compile(part.faces[0], {{-.8,.8},{-.8,.8}}).area == 0,
+            "corner membership concealed a trim hole");
+    require(moments::compile(part.faces[0], {{.7,1.1},{-.2,.2}}).area > 0,
+            "an interior cell of a trimmed planar face was discarded");
     require(!part.first({.2, .1, -.1}, {0, 0, 1}, 1), "a hole generated a material exit");
     auto hit = part.first({.8, .1, -.1}, {0, 0, 1}, 1);
     require(hit && std::abs(hit->t - .1) < 1e-12, "lost the face surrounding the hole");
@@ -143,7 +148,7 @@ void two_regions_on_one_face_pair() {
     }
     auto a = std::make_shared<Solid>(std::move(frame), DiscoverySites::trim_boundary);
     auto b = std::make_shared<Solid>(box({.8, .24, 1}), DiscoverySites::trim_boundary);
-    auto pair = region_query(a, b, .00012, LoadQuadrature{1e7, 1, .05, .001, 96, true});
+    auto pair = region_query(a, b, .00012, LoadQuadrature{1e7, 1, .05, .001, 96, true, false, true});
     dynamics::ContactWork work;
     dynamics::ContactPose pose;
     for (double shift : {0., .05, -.05, 0.}) {
@@ -164,6 +169,84 @@ void two_regions_on_one_face_pair() {
         }
         require(std::abs(moment[1] + shift / 2.) < .01, "eccentric bar moment disagrees with analytic result");
     }
+    require(work.cad_moment_cells == 0, "a multiply owned face pair bypassed region assignment");
+}
+void affine_box_load() {
+    auto a = std::make_shared<Solid>(box(), DiscoverySites::trim_boundary);
+    auto b = std::make_shared<Solid>(box({1.4, 1.4, 1}), DiscoverySites::trim_boundary);
+    LoadQuadrature rule{1e7, 1, .01, .0001, 96, true};
+    auto baseline = region_query(a, b, .00018, rule);
+    rule.affine_moments = true;
+    auto cached = region_query(a, b, .00018, rule);
+    dynamics::ContactWork full, hybrid;
+    for (double tilt : {0., .015, -.03, .035, -.025, 0.}) {
+        dynamics::ContactPose pose{{.00008, -.00007, .0019}, {0, 1, 0}, tilt};
+        for (int run = 0; run < 2; ++run) {
+            std::vector<dynamics::ContactRegion> exact, direct;
+            if (run % 2 == 0) {
+                direct = baseline->regions({}, pose, full);
+                exact = cached->regions({}, pose, hybrid);
+            } else {
+                exact = cached->regions({}, pose, hybrid);
+                direct = baseline->regions({}, pose, full);
+            }
+            require(direct.size() == 1 && exact.size() == 1, "lost tilted box support");
+            auto force = [&](const auto &r) { return scale(r.normal, rule.stiffness * r.depth_m); };
+            auto moment = [&](const auto &r) {
+                return add(cross3(r.point, force(r)), scale(r.pressure_arm, length(force(r))));
+            };
+            require(length(sub(force(direct[0]), force(exact[0]))) < .005, "incorrect affine box force");
+            require(length(sub(moment(direct[0]), moment(exact[0]))) < 1e-5, "incorrect affine box moment");
+            require(length(sub(direct[0].point, exact[0].point)) < 1.2e-8, "incorrect affine box centroid");
+        }
+    }
+    require(hybrid.cad_moment_cells > 0 && hybrid.cad_quadrature_columns > 0 &&
+                hybrid.cad_quadrature_columns + hybrid.cad_moment_columns_saved == full.cad_quadrature_columns,
+            "whole-cell replacement did not account for quadrature columns");
+}
+void cylindrical_moments() {
+    const double h = std::acos(-1.) / 6;
+    const Rect sector{{-h, h}, {0, 10}}, sleeve{{-.7, .7}, {-1, 11}};
+    const IVec o = point({}), x = point({1, 0, 0}), y = point({0, 1, 0}), z = point({0, 0, 1});
+    auto sheet = [](Surface s, Rect domain, int orientation) {
+        PartFile part;
+        part.geometry.trims.emplace_back();
+        part.faces.push_back({domain, {0, -35, -2}, {51, 35, 12}, 1e-7, orientation, true});
+        part.geometry.patches.push_back({std::move(s), domain, 1, 0});
+        return part;
+    };
+    Solid source(sheet(Cylinder{o, x, y, z, 50}, sector, 1));
+    auto cone = sheet(Revolved{o, x, y, z, 49.995, -.0005, 1., 0.}, sleeve, -1);
+    Solid target(cone);
+    const auto rel = Placement::between({}, {});
+    const auto cell = moments::compile(source.faces[0], sector);
+    const auto depth = moments::certified_depth(source, 0, cell, target, 0, rel, .1);
+    require(depth.has_value(), "coaxial radial exit was not certified");
+    const auto q = moments::contract(cell, *depth);
+    require(length(sub(q.area, {500, 0, 0})) < 1e-10 && length(sub(q.moment, {0, 2500, 0})) < 1e-9 &&
+                std::abs(q.volume - 1.25 * std::acos(-1.)) < 1e-10 &&
+                length(sub(q.centroid, {187.485416666667, 0, 21.816615649929})) < 1e-8,
+            "wrong radial sector area, first moment, volume or depth-weighted first moment");
+    // Query curved native surfaces throughout the actual material chart.
+    for (double u : {-.5, 0., .5})
+        for (double v : {.25, 5., 9.75}) {
+            const auto j = source.faces[0].at({u, v});
+            const Vec ray{-std::cos(u), -std::sin(u), 0};
+            const auto hit = target.first(j.p, ray, .1);
+            require(hit && std::abs(hit->t - (depth->mean + depth->half_v * (v - 5.) / 5.)) < 2e-12,
+                    "native radial ray disagrees with affine branch");
+        }
+    auto offset = rel;
+    offset.offset[0] = 1e-8;
+    require(!moments::certified_depth(source, 0, cell, target, 0, offset, .1),
+            "an eccentric sleeve reused coaxial moments");
+    require(!moments::certified_depth(source, 0, cell, target, 0, rel, .009),
+            "partial reach reused a whole sector");
+    auto blocker = sheet(Cylinder{o, x, y, z, 49.998}, sleeve, 1);
+    cone.faces.push_back(blocker.faces.front());
+    cone.geometry.patches.push_back({blocker.geometry.patches.front().surface, sleeve, 2, 0});
+    Solid blocked(std::move(cone));
+    require(!moments::certified_depth(source, 0, cell, blocked, 0, rel, .1), "interposed face was ignored");
 }
 void curved_roots() {
     const Rect domain{{0, 1}, {0, 1}};
@@ -204,6 +287,8 @@ int main() {
         two_regions_on_one_face_pair();
         trims();
         curved_roots();
+        affine_box_load();
+        cylindrical_moments();
     } catch (const std::exception &e) {
         std::cerr << e.what() << '\n';
         return 1;

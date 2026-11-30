@@ -1,0 +1,315 @@
+{
+  "source_url": "https://www.cmcc.nl/downloads/manch-benchmark.zip",
+  "archive_sha256": "a21837507534f2427e2a29e9c94bd5b2277859fc48ad3472a97d87eb5cb3aab8",
+  "gauge_y_mm": -43.03266246736976,
+  "lateral_mm": 5.0,
+  "roll_rad": 0.0,
+  "rail_y_domain_mm": [
+    -42.75,
+    29.0
+  ],
+  "source_datum_wheel_minus_rail_mm": 0.2503079332942025,
+  "primary_rail_y_mm": -23.292244542643292,
+  "secondary_rail_y_mm": -33.86868729361978,
+  "second_peak_approach_um": 4.124606608167353,
+  "reference_event_times_s": [
+    0.0005628293384656009,
+    0.0094371706615344
+  ],
+  "reference_endpoint_intervals_mm": [
+    [
+      -24.360119986784497,
+      -22.300128079184255
+    ]
+  ],
+  "reference_peak_intervals_mm": [
+    [
+      -34.398968695144845,
+      -33.31792658579188
+    ],
+    [
+      -26.095658723240355,
+      -20.93786810983271
+    ]
+  ],
+  "continuous_point_sweeps": {
+    "32": {
+      "stations": 32,
+      "pitch_mm": 2.2421875,
+      "secondary_width_mm": 1.081042109352964,
+      "phase_cases": 4096,
+      "misses": 2122,
+      "exact_missed_fraction": 0.5178627526230684,
+      "max_entry_delay_s": 0.004263644773450998
+    },
+    "64": {
+      "stations": 64,
+      "pitch_mm": 1.12109375,
+      "secondary_width_mm": 1.081042109352964,
+      "phase_cases": 4096,
+      "misses": 146,
+      "exact_missed_fraction": 0.0357255052461366,
+      "max_entry_delay_s": 0.004367647303552969
+    },
+    "128": {
+      "stations": 128,
+      "pitch_mm": 0.560546875,
+      "secondary_width_mm": 1.081042109352964,
+      "phase_cases": 4096,
+      "misses": 0,
+      "exact_missed_fraction": 0.0,
+      "max_entry_delay_s": 0.0006731800979309354
+    },
+    "256": {
+      "stations": 256,
+      "pitch_mm": 0.2802734375,
+      "secondary_width_mm": 1.081042109352964,
+      "phase_cases": 4096,
+      "misses": 0,
+      "exact_missed_fraction": 0.0,
+      "max_entry_delay_s": 0.0001547961313531132
+    }
+  },
+  "runs": {
+    "source": {
+      "spans": 498,
+      "turning_sites": 5,
+      "bounds": 111,
+      "endpoint_components": 1,
+      "midpoint_components": 2,
+      "nearby_critical_sites": [
+        {
+          "rail_y_mm": -33.86868729361978,
+          "approach_um": 4.124606608167353
+        },
+        {
+          "rail_y_mm": -30.584494638150385,
+          "approach_um": 39.93742450158419
+        },
+        {
+          "rail_y_mm": -23.292244542643292,
+          "approach_um": 0
+        }
+      ],
+      "windows_s": [
+        [
+          0.0005628293007612229,
+          0.0005628293752670289
+        ],
+        [
+          0.009437170624732972,
+          0.009437170699238778
+        ]
+      ],
+      "max_event_time_error_s": 4.514749034692511e-13,
+      "wrench_order_48": {
+        "peak_abs_moment_Nm": 7.222152660953375,
+        "angular_impulse_Nms": -0.049736402615555834
+      },
+      "wrench_order_24": {
+        "peak_abs_moment_Nm": 7.222152660953375,
+        "angular_impulse_Nms": -0.04973640262019847
+      }
+    },
+    "p2_64": {
+      "spans": 64,
+      "turning_sites": 5,
+      "bounds": 111,
+      "endpoint_components": 1,
+      "midpoint_components": 2,
+      "nearby_critical_sites": [
+        {
+          "rail_y_mm": -33.86000055836197,
+          "approach_um": 4.1468449587963025
+        },
+        {
+          "rail_y_mm": -30.591814024462685,
+          "approach_um": 39.95887566392084
+        },
+        {
+          "rail_y_mm": -23.30383835060648,
+          "approach_um": -0.0037097954653786402
+        }
+      ],
+      "windows_s": [
+        [
+          0.0005690985172986985,
+          0.0005690985918045045
+        ],
+        [
+          0.009430901408195497,
+          0.009430901482701303
+        ]
+      ],
+      "max_event_time_error_s": 6.269216086001242e-06,
+      "wrench_order_48": {
+        "peak_abs_moment_Nm": 7.206072884218425,
+        "angular_impulse_Nms": -0.049601421840954264
+      },
+      "wrench_order_24": {
+        "peak_abs_moment_Nm": 7.206072884218425,
+        "angular_impulse_Nms": -0.049601420923016594
+      }
+    },
+    "p2_128": {
+      "spans": 128,
+      "turning_sites": 5,
+      "bounds": 111,
+      "endpoint_components": 1,
+      "midpoint_components": 2,
+      "nearby_critical_sites": [
+        {
+          "rail_y_mm": -33.86309221940822,
+          "approach_um": 4.130630672656899
+        },
+        {
+          "rail_y_mm": -30.581174052879387,
+          "approach_um": 39.94025148243446
+        },
+        {
+          "rail_y_mm": -23.298002974931435,
+          "approach_um": 0.002972719246652211
+        }
+      ],
+      "windows_s": [
+        [
+          0.0005645266920328141,
+          0.00056452676653862
+        ],
+        [
+          0.009435473233461382,
+          0.009435473307967188
+        ]
+      ],
+      "max_event_time_error_s": 1.6973908201161183e-06,
+      "wrench_order_48": {
+        "peak_abs_moment_Nm": 7.220195638224634,
+        "angular_impulse_Nms": -0.04971681365402605
+      },
+      "wrench_order_24": {
+        "peak_abs_moment_Nm": 7.220195638224634,
+        "angular_impulse_Nms": -0.0497168133410141
+      }
+    },
+    "p2_256": {
+      "spans": 256,
+      "turning_sites": 5,
+      "bounds": 111,
+      "endpoint_components": 1,
+      "midpoint_components": 2,
+      "nearby_critical_sites": [
+        {
+          "rail_y_mm": -33.865074582114,
+          "approach_um": 4.114851381311152
+        },
+        {
+          "rail_y_mm": -30.582582357839804,
+          "approach_um": 39.93715829254113
+        },
+        {
+          "rail_y_mm": -23.29567766534435,
+          "approach_um": -0.0003339984582240163
+        }
+      ],
+      "windows_s": [
+        [
+          0.0005600819736719131,
+          0.000560082048177719
+        ],
+        [
+          0.009439917951822283,
+          0.00943991802632809
+        ]
+      ],
+      "max_event_time_error_s": 2.7473275407852854e-06,
+      "wrench_order_48": {
+        "peak_abs_moment_Nm": 7.225981899789936,
+        "angular_impulse_Nms": -0.049762154113904875
+      },
+      "wrench_order_24": {
+        "peak_abs_moment_Nm": 7.225981899789936,
+        "angular_impulse_Nms": -0.049762156017150304
+      }
+    },
+    "p2_512": {
+      "spans": 512,
+      "turning_sites": 5,
+      "bounds": 111,
+      "endpoint_components": 1,
+      "midpoint_components": 2,
+      "nearby_critical_sites": [
+        {
+          "rail_y_mm": -33.86632049245701,
+          "approach_um": 4.12593272914788
+        },
+        {
+          "rail_y_mm": -30.58459852958257,
+          "approach_um": 39.93751754520006
+        },
+        {
+          "rail_y_mm": -23.291789696141098,
+          "approach_um": 9.297991421242102e-05
+        }
+      ],
+      "windows_s": [
+        [
+          0.0005632028728723528,
+          0.0005632029473781587
+        ],
+        [
+          0.009436797052621841,
+          0.009436797127127647
+        ]
+      ],
+      "max_event_time_error_s": 3.735716596568045e-07,
+      "wrench_order_48": {
+        "peak_abs_moment_Nm": 7.221793108357619,
+        "angular_impulse_Nms": -0.049734074985929064
+      },
+      "wrench_order_24": {
+        "peak_abs_moment_Nm": 7.221793108357619,
+        "angular_impulse_Nms": -0.04973407531298683
+      }
+    },
+    "p2_1024": {
+      "spans": 1024,
+      "turning_sites": 5,
+      "bounds": 111,
+      "endpoint_components": 1,
+      "midpoint_components": 2,
+      "nearby_critical_sites": [
+        {
+          "rail_y_mm": -33.868529436952805,
+          "approach_um": 4.1231265717043
+        },
+        {
+          "rail_y_mm": -30.584363077745483,
+          "approach_um": 39.937431617594555
+        },
+        {
+          "rail_y_mm": -23.292372507556657,
+          "approach_um": 1.0794413585202278e-05
+        }
+      ],
+      "windows_s": [
+        [
+          0.000562412366271019,
+          0.000562412440776825
+        ],
+        [
+          0.009437587559223175,
+          0.009437587633728982
+        ]
+      ],
+      "max_event_time_error_s": 4.16934941678917e-07,
+      "wrench_order_48": {
+        "peak_abs_moment_Nm": 7.222661167036069,
+        "angular_impulse_Nms": -0.04973978045453797
+      },
+      "wrench_order_24": {
+        "peak_abs_moment_Nm": 7.222661167036069,
+        "angular_impulse_Nms": -0.0497397805367155
+      }
+    }
+  }
+}

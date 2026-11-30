@@ -14,22 +14,25 @@ int main(int argc, char **argv) {
         if (argc != 4 && !edges && !boundary)
             throw std::invalid_argument(
                 "nc_compiled_poses A.ncpart B.ncpart maximum_depth_m [--audit-chart-edges|--trim-boundary "
-                "[adaptive|pose-adaptive|fixed96 K exponent force_N moment_Nm]] [--reset-each]");
+                "[adaptive|pose-adaptive|fixed96|fixed96-moments K exponent force_N moment_Nm]] [--reset-each]");
         auto sites = edges ? compiled::DiscoverySites::audit_chart_edges : compiled::DiscoverySites::face_grid;
         if (boundary)
             sites = compiled::DiscoverySites::trim_boundary;
         std::optional<compiled::LoadQuadrature> rule;
         if (argc == 10) {
             const std::string_view mode = argv[5];
-            if (mode != "fixed96" && mode != "adaptive" && mode != "pose-adaptive")
+            if (mode != "fixed96" && mode != "fixed96-moments" && mode != "adaptive" && mode != "pose-adaptive")
                 throw std::invalid_argument("unknown quadrature mode");
             rule =
                 compiled::LoadQuadrature{std::stod(argv[6]), std::stod(argv[7]),         std::stod(argv[8]),
-                                         std::stod(argv[9]), mode == "fixed96" ? 96 : 0, true, mode == "pose-adaptive"};
+                                         std::stod(argv[9]), (mode == "fixed96" || mode == "fixed96-moments") ? 96 : 0,
+                                         true, mode == "pose-adaptive", mode == "fixed96-moments"};
         }
+        const auto prepare_start = std::chrono::steady_clock::now();
         const auto a = compiled::load_solid(argv[1], sites), b = compiled::load_solid(argv[2], sites);
         const double reach = std::stod(argv[3]);
         auto pair = compiled::region_query(a, b, reach, rule);
+        const double prepare_s = std::chrono::duration<double>(std::chrono::steady_clock::now() - prepare_start).count();
         std::cout << std::setprecision(17);
         while ((std::cin >> std::ws).peek() != std::char_traits<char>::eof()) {
             ContactPose pose[2];
@@ -77,10 +80,13 @@ int main(int argc, char **argv) {
                 std::cout << "{\"regions\":[],\"resolved\":false";
                 std::cerr << e.what() << '\n';
             }
-            std::cout << ",\"query_s\":"
+            std::cout << ",\"prepare_s\":" << prepare_s << ",\"query_s\":"
                       << std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count()
                       << ",\"rules\":" << work.cad_quadrature_rules
                       << ",\"converged\":" << work.cad_quadrature_converged
+                      << ",\"moment_cells\":" << work.cad_moment_cells
+                      << ",\"moment_columns_saved\":" << work.cad_moment_columns_saved
+                      << ",\"quadrature_columns\":" << work.cad_quadrature_columns
                       << ",\"broad_s\":" << work.cad_patch_broad_s << ",\"window_builds\":" << work.cad_window_builds
                       << ",\"window_reuses\":" << work.cad_window_reuses
                       << ",\"search_s\":" << work.cad_patch_search_s

@@ -1,4 +1,5 @@
 #include "compiled_geometry.hpp"
+#include "contact_moments.hpp"
 #include <algorithm>
 #include <numbers>
 
@@ -352,7 +353,7 @@ void Face::roots(Vec p, Vec d, double end, double tol, int id, std::vector<RayRo
             emit(t, {a, b});
         }
 }
-Rule Face::quadrature(int order) const {
+Rule Face::quadrature(int order, bool moment_cells) const {
     Rule rule;
     const auto &r = info.domain;
     const double du = r.u.width() / order, dv = r.v.width() / order;
@@ -366,8 +367,12 @@ Rule Face::quadrature(int order) const {
             double a = length(n);
             if (a == 0)
                 continue;
-            if (!(j % 8) || rule.blocks.empty() || rule.blocks.back().end - rule.blocks.back().first >= 8)
-                rule.blocks.push_back({{}, {1, 1, 1}, {-1, -1, -1}, rule.sites.size(), rule.sites.size()});
+            const int cell = moment_cells && analytic && order % moment_divisions == 0
+                                 ? (i * moment_divisions / order) * moment_divisions + j * moment_divisions / order
+                                 : -1;
+            if (!(j % 8) || rule.blocks.empty() || rule.blocks.back().end - rule.blocks.back().first >= 8 ||
+                rule.blocks.back().moment_cell != cell)
+                rule.blocks.push_back({{}, {1, 1, 1}, {-1, -1, -1}, rule.sites.size(), rule.sites.size(), cell});
             auto &b = rule.blocks.back();
             n = scale(n, info.orientation / a);
             b.box.include(q.p);
@@ -385,6 +390,7 @@ Solid::Solid(PartFile f, DiscoverySites discovery) : file_(std::move(f)), faces(
     for (std::size_t i = 0; i < faces.size(); ++i) {
         auto &face = faces[i];
         face.info = file_.faces[i];
+        boundary_padding = std::max(boundary_padding, 2 * face.info.tolerance);
         face.box = {face.info.lo, face.info.hi};
         boxes.push_back(face.box);
     }
@@ -552,6 +558,11 @@ Solid::Solid(PartFile f, DiscoverySites discovery) : file_(std::move(f)), faces(
         }
     }
     site_tree.build(point_boxes);
+}
+void Solid::prepare_moments() const {
+    std::call_once(moment_preparation_, [&] {
+        for (const auto &f : faces) f.moments = moments::compile_face(f);
+    });
 }
 namespace {
 template <class Visit> std::optional<RayRoot> select_exit(Vec d, double end, Visit visit) {

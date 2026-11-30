@@ -1,0 +1,84 @@
+{
+  "mass_kg": 1,
+  "stiffness_N_m": 1000000.0,
+  "initial_depth_m": 0.0001,
+  "step_s": 0.0001,
+  "duration_s": 0.0024,
+  "analytic_release_s": 0.0015707963267948967,
+  "runs": [
+    {
+      "fixed96": {
+        "process_s": 0.974894699997094,
+        "max_q_error_m": 1.2652737889865407e-07,
+        "max_v_error_m_s": 0.0001005027960366417,
+        "max_force_error_N": 0.12449463421923124,
+        "first_zero_load_time_s": 0.0016000000000000005,
+        "wall_s": 0.7215615,
+        "setup_s": 0.0466403,
+        "accepted": 24,
+        "subdivisions": 0,
+        "force_evaluations": 40,
+        "cad_patch_queries": 41,
+        "cad_moment_cells": 0,
+        "cad_moment_columns_saved": 0,
+        "cad_quadrature_columns": 429040
+      },
+      "fixed96-moments": {
+        "process_s": 0.584654699996463,
+        "max_q_error_m": 1.2652737889865407e-07,
+        "max_v_error_m_s": 0.0001005027960366417,
+        "max_force_error_N": 0.12449463421923124,
+        "first_zero_load_time_s": 0.0016000000000000005,
+        "wall_s": 0.5271488,
+        "setup_s": 0.0070936,
+        "accepted": 24,
+        "subdivisions": 0,
+        "force_evaluations": 40,
+        "cad_patch_queries": 41,
+        "cad_moment_cells": 992,
+        "cad_moment_columns_saved": 253952,
+        "cad_quadrature_columns": 175088
+      },
+      "max_mode_delta_q_m": 0.0,
+      "max_mode_delta_v_m_s": 0.0,
+      "max_mode_delta_force_N": 0.0
+    },
+    {
+      "fixed96-moments": {
+        "process_s": 0.6266488000001118,
+        "max_q_error_m": 1.2652737889865407e-07,
+        "max_v_error_m_s": 0.0001005027960366417,
+        "max_force_error_N": 0.12449463421923124,
+        "first_zero_load_time_s": 0.0016000000000000005,
+        "wall_s": 0.572745,
+        "setup_s": 0.0088478,
+        "accepted": 24,
+        "subdivisions": 0,
+        "force_evaluations": 40,
+        "cad_patch_queries": 41,
+        "cad_moment_cells": 992,
+        "cad_moment_columns_saved": 253952,
+        "cad_quadrature_columns": 175088
+      },
+      "fixed96": {
+        "process_s": 0.8432062000028964,
+        "max_q_error_m": 1.2652737889865407e-07,
+        "max_v_error_m_s": 0.0001005027960366417,
+        "max_force_error_N": 0.12449463421923124,
+        "first_zero_load_time_s": 0.0016000000000000005,
+        "wall_s": 0.7952741,
+        "setup_s": 0.0065808,
+        "accepted": 24,
+        "subdivisions": 0,
+        "force_evaluations": 40,
+        "cad_patch_queries": 41,
+        "cad_moment_cells": 0,
+        "cad_moment_columns_saved": 0,
+        "cad_quadrature_columns": 429040
+      },
+      "max_mode_delta_q_m": 0.0,
+      "max_mode_delta_v_m_s": 0.0,
+      "max_mode_delta_force_N": 0.0
+    }
+  ]
+}

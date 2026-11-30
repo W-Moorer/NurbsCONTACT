@@ -1,4 +1,5 @@
 #include "compiled_geometry.hpp"
+#include "contact_moments.hpp"
 #include "contact_tasks.hpp"
 #include <chrono>
 #include <deque>
@@ -19,7 +20,7 @@ struct RuleCache {
     Rule rule;
     std::vector<BlockEntry> blocks;
 };
-using Rules = std::map<std::pair<int, int>, RuleCache>;
+using Rules = std::map<std::tuple<int, int, bool>, RuleCache>;
 struct Seed {
     int side;
     Param uv;
@@ -192,14 +193,15 @@ struct Detection {
     std::array<Placement, 2> rel;
     std::array<Rules *, 2> rules;
     const double reach;
+    ContactWork &work;
     std::vector<Blocker> *blockers{};
     const Face &face(int side, int id) const {
         return bodies[side]->faces[id];
     }
-    RuleCache &rule(int side, int id, int order) const {
-        auto [it, added] = rules[side]->try_emplace({id, order});
+    RuleCache &rule(int side, int id, int order, bool moment_cells) const {
+        auto [it, added] = rules[side]->try_emplace({id, order, moment_cells});
         if (added) {
-            it->second.rule = face(side, id).quadrature(order);
+            it->second.rule = face(side, id).quadrature(order, moment_cells);
             it->second.blocks.resize(it->second.rule.blocks.size());
         }
         return it->second;
@@ -410,10 +412,7 @@ struct Detection {
         }
         return false;
     }
-    struct Integral {
-        Vec area{}, moment{}, centroid{};
-        double volume{};
-    };
+    using Integral = moments::Integral;
     void sum(Integral &q, int side, const NodeSample &s, double depth) const {
         Vec normal = side ? rel[1].direction(s.normal) : s.normal;
         Vec point = side ? rel[1].point(s.point) : s.point;
@@ -422,6 +421,7 @@ struct Detection {
         q.moment = add(q.moment, cross3(point, area));
         const double vol = depth * s.area;
         q.volume += vol;
+        q.surface_area += s.area;
         q.centroid = add(q.centroid, scale(sub(point, scale(normal, .5 * depth)), vol));
     }
     using Groups = std::array<std::map<int, std::set<int>>, 2>;
@@ -465,20 +465,76 @@ struct Detection {
         }
         return w;
     }
-    std::optional<Witness> integrate(const Groups &groups, int order, Vec &arm) const {
+    // The discovery seed lies on an interior source column of the certified
+    // prism. Its confirmed chord therefore connects the entire cell to this
+    // component. A face ID alone is insufficient when disjoint islands exist.
+    std::array<bool, moment_divisions * moment_divisions>
+    contract_cells(Integral &q, int side, int id, std::span<const Witness> witnesses) const {
+        std::array<bool, moment_divisions * moment_divisions> used{};
+        const auto &source = *bodies[side], &target = *bodies[1 - side];
+        const auto &f = source.faces[id];
+        if (witnesses.empty() || f.moments.empty())
+            return used;
+        std::set<std::pair<int, int>> tried;
+        for (const auto &w : witnesses) {
+            if (w.seed.side != side || w.faces[side] != id || shared.contains(w.faces) ||
+                !target.faces[w.faces[1 - side]].analytic)
+                continue;
+            const auto &uv = w.seed.uv;
+            const auto index = [](double x, Interval range) {
+                return std::clamp(int(moment_divisions * ((x - range.lo) / range.width())), 0,
+                                  moment_divisions - 1);
+            };
+            const int k = moment_divisions * index(uv[0], f.info.domain.u) + index(uv[1], f.info.domain.v);
+            const auto &cell = f.moments[k];
+            const int exit = w.faces[1 - side];
+            if (used[k] ||
+                !(uv[0] > cell.domain.u.lo && uv[0] < cell.domain.u.hi && uv[1] > cell.domain.v.lo &&
+                  uv[1] < cell.domain.v.hi) ||
+                !tried.emplace(k, exit).second)
+                continue;
+            const auto depth = moments::certified_depth(source, id, cell, target, exit, rel[side], reach);
+            if (!depth)
+                continue;
+            const auto local = moments::contract(cell, *depth);
+            if (side == 0) {
+                q.area = add(q.area, local.area);
+                q.moment = add(q.moment, local.moment);
+                q.centroid = add(q.centroid, local.centroid);
+            } else {
+                const auto &pose = rel[1];
+                const Vec area = pose.direction(local.area);
+                q.area = sub(q.area, area);
+                q.moment = sub(q.moment, add(pose.direction(local.moment), cross3(pose.offset, area)));
+                q.centroid =
+                    add(q.centroid, add(pose.direction(local.centroid), scale(pose.offset, local.volume)));
+            }
+            q.volume += local.volume;
+            q.surface_area += local.surface_area;
+            used[k] = true;
+            ++work.cad_moment_cells;
+        }
+        return used;
+    }
+    std::optional<Witness> integrate(const Groups &groups, int order, Vec &arm,
+                                     std::span<const Witness> moment_witnesses = {}) const {
         struct Job {
             const Rule *rule;
             const std::set<int> *targets;
             BlockEntry *table;
             std::size_t block_id, offset;
             int side, face;
+            std::size_t tested{};
         };
         std::vector<Job> jobs;
         std::size_t sites = 0;
+        Integral q;
+        const auto previous_cells = work.cad_moment_cells, previous_saved = work.cad_moment_columns_saved;
         for (int side = 0; side < 2; ++side)
             for (auto &[id, targets] : groups[side]) {
-                auto &cached = rule(side, id, order);
+                auto &cached = rule(side, id, order, !moment_witnesses.empty());
                 const auto &r = cached.rule;
+                const auto contracted = contract_cells(q, side, id, moment_witnesses);
                 Box around;
                 for (int t : targets)
                     around.include(face(1 - side, t).box.placed(rel[1 - side]));
@@ -486,6 +542,10 @@ struct Detection {
                     const auto &block = r.blocks[block_id];
                     if (!around.overlaps(block.box, reach))
                         continue;
+                    if (block.moment_cell >= 0 && contracted[block.moment_cell]) {
+                        work.cad_moment_columns_saved += block.end - block.first;
+                        continue;
+                    }
                     jobs.push_back({&r, &targets, &cached.blocks[block_id], block_id, sites, side, id});
                     sites += block.end - block.first;
                 }
@@ -496,7 +556,7 @@ struct Detection {
         contact_tasks::ranges(jobs.size(), 2, [&](std::size_t first, std::size_t end) {
             std::vector<RayRoot> scratch;
             for (auto j = first; j < end; ++j) {
-                const auto &[rule, target_set, entry, block_id, offset, side, id] = jobs[j];
+                auto &[rule, target_set, entry, block_id, offset, side, id, tested] = jobs[j];
                 const auto &targets = *target_set;
                 const auto &r = *rule;
                 const auto &block = r.blocks[block_id];
@@ -527,19 +587,34 @@ struct Detection {
                     if (std::none_of(targets.begin(), targets.end(),
                                      [&](int t) { return face(1 - side, t).box.ray(p, d, reach, 1e-7); }))
                         continue;
+                    ++tested;
                     auto root = solid.first(p, d, reach, candidates, scratch);
                     if (root && targets.contains(root->face) && owns(side, id, s, *root))
                         depths[offset + (i - block.first)] = root->t;
                 }
             }
         });
-        Integral q;
         for (const auto &job : jobs) {
+            work.cad_quadrature_columns += job.tested;
             const auto &block = job.rule->blocks[job.block_id];
             for (auto i = block.first; i < block.end; ++i) {
                 const double depth = depths[job.offset + (i - block.first)];
                 if (!std::isnan(depth)) sum(q, job.side, job.rule->sites[i], depth);
             }
+        }
+        if (work.cad_moment_cells != previous_cells) {
+            // Guard the divisions in the final transfer. If the resultant
+            // normal is ill-conditioned or the centroid chord fails, retry
+            // the original rule before proceeding to its footprint fallback.
+            if (length(q.area) > std::sqrt(std::numeric_limits<double>::epsilon()) * q.surface_area &&
+                std::isfinite(q.volume) && q.volume > 0 &&
+                std::all_of(q.centroid.begin(), q.centroid.end(), [](double x) { return std::isfinite(x); })) {
+                if (auto result = resultant(q, arm))
+                    return result;
+            }
+            work.cad_moment_cells = previous_cells;
+            work.cad_moment_columns_saved = previous_saved;
+            return integrate(groups, order, arm);
         }
         return resultant(q, arm);
     }
@@ -561,6 +636,7 @@ struct Detection {
                             if (!f.inside(trial))
                                 break;
                             auto s = node(side, id, trial);
+                            ++work.cad_quadrature_columns;
                             auto t = bodies[1 - side]->first(rel[side].point(s.point),
                                                              rel[side].direction(scale(s.normal, -1)), reach);
                             if (!t || !targets.contains(t->face) || trial[k] == range.lo ||
@@ -589,6 +665,7 @@ struct Detection {
             if (!f.inside(uv))
                 return false;
             auto s = node(side, id, uv);
+            ++work.cad_quadrature_columns;
             auto hit = solid.first(rel[side].point(s.point), rel[side].direction(scale(s.normal, -1)), reach);
             if (!hit || !targets.contains(hit->face) || !owns(side, id, s, *hit))
                 return false;
@@ -658,6 +735,7 @@ struct Detection {
                             continue;
                         auto s = node(side, id, uv);
                         s.area *= r.u.width() * r.v.width() / (order * order);
+                        ++work.cad_quadrature_columns;
                         auto h = bodies[1 - side]->first(rel[side].point(s.point),
                                                          rel[side].direction(scale(s.normal, -1)), reach);
                         if (h && targets.contains(h->face) && owns(side, id, s, *h))
@@ -680,7 +758,10 @@ class CompiledPair final : public RegionQuery {
   public:
     CompiledPair(std::shared_ptr<const Solid> a, std::shared_ptr<const Solid> b, double reach,
                  std::optional<LoadQuadrature> integration)
-        : bodies_{std::move(a), std::move(b)}, reach_(reach), integration_(integration) {}
+        : bodies_{std::move(a), std::move(b)}, reach_(reach), integration_(integration) {
+        if (integration_ && integration_->affine_moments)
+            for (const auto &part : bodies_) part->prepare_moments();
+    }
     bool independent_cad_patch() const override {
         return true;
     }
@@ -698,7 +779,7 @@ class CompiledPair final : public RegionQuery {
         Detection query{{bodies_[0].get(), bodies_[1].get()},
                         {Placement::between(a, b), Placement::between(b, a)},
                         {&rules_[0], &rules_[1]},
-                        reach_};
+                        reach_, work};
         const auto tic = Clock::now();
         Candidates pairs;
         Candidates reverse;
@@ -828,7 +909,9 @@ class CompiledPair final : public RegionQuery {
                 for (int order : {3, 6, 12, 24, 48, 96}) {
                     if (law.reference_order && order != law.reference_order)
                         continue;
-                    w = law.reference_order ? query.integrate(faces, order, arm)
+                    const auto cells =
+                        law.affine_moments ? std::span<const Witness>{witnesses} : std::span<const Witness>{};
+                    w = law.reference_order ? query.integrate(faces, order, arm, cells)
                                             : query.local_integral(witnesses, faces, arm, order, &windows);
                     ++work.cad_quadrature_rules;
                     if (!w) {
@@ -897,6 +980,7 @@ std::shared_ptr<const RegionQuery> region_query(std::shared_ptr<const Solid> a,
         const auto &p = *integration;
         const auto positive=[](double x) { return std::isfinite(x) && x>0; };
         if (!positive(p.stiffness) || !positive(p.exponent) ||
+            (p.affine_moments && p.reference_order != 96) ||
             (p.reference_order != 0 && p.reference_order != 96) ||
             (!p.reference_order && (!positive(p.force_tolerance) || !positive(p.moment_tolerance))))
             throw std::invalid_argument("invalid compiled CAD quadrature settings");

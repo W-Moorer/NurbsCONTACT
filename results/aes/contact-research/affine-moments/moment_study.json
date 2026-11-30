@@ -1,0 +1,375 @@
+{
+  "platform": "Windows-11-10.0.22631-SP0",
+  "triangle_sector": {
+    "native_units": "mm",
+    "gauss_order": 12,
+    "curved_triangles": 2,
+    "direct_roots": 288,
+    "affine_contraction_roots": 0,
+    "max_root_residual_mm": 1.84910872437934e-14,
+    "analytic": [
+      500.0,
+      0,
+      0,
+      0,
+      2500.0,
+      0,
+      3.9269908169872414,
+      187.48541666666668,
+      0,
+      21.81661564992912
+    ],
+    "direct": [
+      500.0000000000001,
+      0.0,
+      0.0,
+      -2.842170943040401e-14,
+      2499.999999999999,
+      -5.383706149634967e-13,
+      3.9269908169882957,
+      187.4854166667178,
+      -5.186961971048731e-12,
+      21.81661564993426
+    ],
+    "contraction": [
+      500.0000000000001,
+      0.0,
+      0.0,
+      -2.842170943040401e-14,
+      2499.999999999999,
+      -5.383706149634967e-13,
+      3.9269908169872405,
+      187.4854166666666,
+      0.0,
+      21.816615649929112
+    ],
+    "fields": [
+      "A_xyz",
+      "Q_xyz",
+      "V",
+      "C_xyz"
+    ]
+  },
+  "boxes": {
+    "parts_sha256": [
+      "2d8aade3984ed643ce8693e0d452ad92a9442d7f053412f3032a1de12e5b6633",
+      "5312f30e03be6549ba726291f383ed99324098a2753d9f6b2840b72c3a36dc6e"
+    ],
+    "poses": 12,
+    "stiffness_N_m": 10000000.0,
+    "maximum_depth_m": 0.00018,
+    "runs": [
+      {
+        "fixed96": {
+          "process_wall_s": 0.6722450999986904,
+          "prepare_s": 0.0078852,
+          "query_s": 0.4655435,
+          "area_s": 0.3105943,
+          "quadrature_columns": 167724,
+          "moment_cells": 0,
+          "moment_columns_saved": 0,
+          "max_force_error_vs_polygon_N": 0.9445879326929185,
+          "max_moment_error_vs_polygon_Nm": 0.003866622778556527
+        },
+        "fixed96-moments": {
+          "process_wall_s": 0.47003849999964586,
+          "prepare_s": 0.0075748,
+          "query_s": 0.3773052,
+          "area_s": 0.2144699,
+          "quadrature_columns": 87852,
+          "moment_cells": 312,
+          "moment_columns_saved": 79872,
+          "max_force_error_vs_polygon_N": 0.9484361862719021,
+          "max_moment_error_vs_polygon_Nm": 0.003866630212055202
+        },
+        "max_region_force_difference_N": 0.0038830665420146377,
+        "max_region_moment_difference_Nm": 3.668072817613522e-07,
+        "max_centroid_difference_m": 1.1093343187688107e-08,
+        "region_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "fixed96-moments": {
+          "process_wall_s": 0.4381558999994013,
+          "prepare_s": 0.009897,
+          "query_s": 0.3783891,
+          "area_s": 0.2184457,
+          "quadrature_columns": 87852,
+          "moment_cells": 312,
+          "moment_columns_saved": 79872,
+          "max_force_error_vs_polygon_N": 0.9484361862719021,
+          "max_moment_error_vs_polygon_Nm": 0.003866630212055202
+        },
+        "fixed96": {
+          "process_wall_s": 0.6448060999973677,
+          "prepare_s": 0.0098583,
+          "query_s": 0.5824078,
+          "area_s": 0.3817187,
+          "quadrature_columns": 167724,
+          "moment_cells": 0,
+          "moment_columns_saved": 0,
+          "max_force_error_vs_polygon_N": 0.9445879326929185,
+          "max_moment_error_vs_polygon_Nm": 0.003866622778556527
+        },
+        "max_region_force_difference_N": 0.0038830665420146377,
+        "max_region_moment_difference_Nm": 3.668072817613522e-07,
+        "max_centroid_difference_m": 1.1093343187688107e-08,
+        "region_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "fixed96": {
+          "process_wall_s": 0.7061699000005319,
+          "prepare_s": 0.0110893,
+          "query_s": 0.6342677999999999,
+          "area_s": 0.4184599,
+          "quadrature_columns": 167724,
+          "moment_cells": 0,
+          "moment_columns_saved": 0,
+          "max_force_error_vs_polygon_N": 0.9445879326929185,
+          "max_moment_error_vs_polygon_Nm": 0.003866622778556527
+        },
+        "fixed96-moments": {
+          "process_wall_s": 0.6353404000001319,
+          "prepare_s": 0.0112646,
+          "query_s": 0.5463967,
+          "area_s": 0.2955356,
+          "quadrature_columns": 87852,
+          "moment_cells": 312,
+          "moment_columns_saved": 79872,
+          "max_force_error_vs_polygon_N": 0.9484361862719021,
+          "max_moment_error_vs_polygon_Nm": 0.003866630212055202
+        },
+        "max_region_force_difference_N": 0.0038830665420146377,
+        "max_region_moment_difference_Nm": 3.668072817613522e-07,
+        "max_centroid_difference_m": 1.1093343187688107e-08,
+        "region_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "fixed96-moments": {
+          "process_wall_s": 0.6962223999980779,
+          "prepare_s": 0.014999,
+          "query_s": 0.6043415,
+          "area_s": 0.339508,
+          "quadrature_columns": 87852,
+          "moment_cells": 312,
+          "moment_columns_saved": 79872,
+          "max_force_error_vs_polygon_N": 0.9484361862719021,
+          "max_moment_error_vs_polygon_Nm": 0.003866630212055202
+        },
+        "fixed96": {
+          "process_wall_s": 0.8672131000021182,
+          "prepare_s": 0.0100368,
+          "query_s": 0.6539064,
+          "area_s": 0.4235165,
+          "quadrature_columns": 167724,
+          "moment_cells": 0,
+          "moment_columns_saved": 0,
+          "max_force_error_vs_polygon_N": 0.9445879326929185,
+          "max_moment_error_vs_polygon_Nm": 0.003866622778556527
+        },
+        "max_region_force_difference_N": 0.0038830665420146377,
+        "max_region_moment_difference_Nm": 3.668072817613522e-07,
+        "max_centroid_difference_m": 1.1093343187688107e-08,
+        "region_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "reducer_pose_file": "results/aes/contact-research/industrial-cases/reducer-curved/direct-rays/independent/poses.json",
+  "stage_1": {
+    "parts_sha256": [
+      "da49161ea7cd13eb0bb003b4c24a6459a21aff0a1b87bff7c112d69318b460dc",
+      "67d74054f362f0b7b0d8d6f1bffb66ef565a4e2cb90fd28625150cda52210b48"
+    ],
+    "poses": 6,
+    "stiffness_N_m": 160000000.0,
+    "maximum_depth_m": 0.0002,
+    "runs": [
+      {
+        "fixed96": {
+          "process_wall_s": 20.63354039999831,
+          "prepare_s": 19.7807819,
+          "query_s": 0.4825486,
+          "area_s": 0.3901176,
+          "quadrature_columns": 142848,
+          "moment_cells": 0,
+          "moment_columns_saved": 0
+        },
+        "fixed96-moments": {
+          "process_wall_s": 18.41879599999811,
+          "prepare_s": 17.7651846,
+          "query_s": 0.45912569999999997,
+          "area_s": 0.3747998,
+          "quadrature_columns": 142848,
+          "moment_cells": 0,
+          "moment_columns_saved": 0
+        },
+        "max_region_force_difference_N": 0.0,
+        "max_region_moment_difference_Nm": 0.0,
+        "max_centroid_difference_m": 0.0,
+        "region_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "fixed96-moments": {
+          "process_wall_s": 17.614666700003,
+          "prepare_s": 17.0606303,
+          "query_s": 0.4050075,
+          "area_s": 0.3290209,
+          "quadrature_columns": 142848,
+          "moment_cells": 0,
+          "moment_columns_saved": 0
+        },
+        "fixed96": {
+          "process_wall_s": 13.958181000001787,
+          "prepare_s": 13.4595449,
+          "query_s": 0.3530937,
+          "area_s": 0.2901031,
+          "quadrature_columns": 142848,
+          "moment_cells": 0,
+          "moment_columns_saved": 0
+        },
+        "max_region_force_difference_N": 0.0,
+        "max_region_moment_difference_Nm": 0.0,
+        "max_centroid_difference_m": 0.0,
+        "region_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  "stage_2": {
+    "parts_sha256": [
+      "c3c292c1a22baa70ceecf542be54486d252b61b0284d56e68253e59c1d6e0e31",
+      "ec870e7dccfa05a08176039ec056000c2fb7063b3b295cd41e15469bead56f4f"
+    ],
+    "poses": 6,
+    "stiffness_N_m": 160000000.0,
+    "maximum_depth_m": 0.0002,
+    "runs": [
+      {
+        "fixed96": {
+          "process_wall_s": 12.773695799998677,
+          "prepare_s": 11.8388899,
+          "query_s": 0.8156115,
+          "area_s": 0.7342951,
+          "quadrature_columns": 335313,
+          "moment_cells": 0,
+          "moment_columns_saved": 0
+        },
+        "fixed96-moments": {
+          "process_wall_s": 9.755946999997832,
+          "prepare_s": 8.902434,
+          "query_s": 0.7260849,
+          "area_s": 0.6527689,
+          "quadrature_columns": 335313,
+          "moment_cells": 0,
+          "moment_columns_saved": 0
+        },
+        "max_region_force_difference_N": 0.0,
+        "max_region_moment_difference_Nm": 0.0,
+        "max_centroid_difference_m": 0.0,
+        "region_counts": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "fixed96-moments": {
+          "process_wall_s": 11.183251999998902,
+          "prepare_s": 10.3313106,
+          "query_s": 0.7531683,
+          "area_s": 0.6761659,
+          "quadrature_columns": 335313,
+          "moment_cells": 0,
+          "moment_columns_saved": 0
+        },
+        "fixed96": {
+          "process_wall_s": 8.790516699998989,
+          "prepare_s": 8.0353517,
+          "query_s": 0.6619385999999999,
+          "area_s": 0.5935954,
+          "quadrature_columns": 335313,
+          "moment_cells": 0,
+          "moment_columns_saved": 0
+        },
+        "max_region_force_difference_N": 0.0,
+        "max_region_moment_difference_Nm": 0.0,
+        "max_centroid_difference_m": 0.0,
+        "region_counts": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 #pragma once
 #include "nurbscontact/compiled_part.hpp"
 #include <map>
+#include <mutex>
 #include <numeric>
 
 namespace nc::compiled {
@@ -149,9 +150,18 @@ struct Rule {
         Box box;
         Vec normal_lo, normal_hi;
         std::size_t first, end;
+        int moment_cell = -1;
     };
     std::vector<Block> blocks;
 };
+// Mean position, outward normal and the linear position coefficients for
+// normalized cell coordinates in [-1,1]. Lengths are in millimetres.
+struct MomentCell {
+    Rect domain;
+    Vec mean_point{}, mean_normal{}, half_u{}, half_v{};
+    double area{};
+};
+inline constexpr int moment_divisions = 6;
 struct Face {
     FaceInfo info;
     const Surface *analytic{};
@@ -172,23 +182,27 @@ struct Face {
         return {dot3(span_frame[0], x), dot3(span_frame[1], x), dot3(span_frame[2], x)};
     }
     Box box;
+    mutable std::vector<MomentCell> moments;
     const Patch *patch(Param uv) const;
     Jet at(Param uv) const;
     bool inside(Param uv) const;
     void roots(Vec p, Vec d, double end, double tol, int id, std::vector<RayRoot> &out) const;
     void span_roots(int span, Vec p, Vec d, double end, double tol, std::vector<RayRoot> &out) const;
-    Rule quadrature(int order) const;
+    Rule quadrature(int order, bool moment_cells = false) const;
 };
 class Solid {
     PartFile file_;
+    mutable std::once_flag moment_preparation_;
 
   public:
     std::vector<Face> faces;
     Tree tree;
     std::vector<Tile> tiles;
+    double boundary_padding = 1e-6;
     std::vector<int> material_sites;
     Tree site_tree, tile_tree;
     explicit Solid(PartFile, DiscoverySites = DiscoverySites::face_grid);
+    void prepare_moments() const;
     struct BlockFace {
         int face;
         std::vector<int> spans;
