@@ -62,6 +62,8 @@ class TriangleBvh {
 public:
     explicit TriangleBvh(std::vector<Triangle> triangles, std::size_t leaf_size = 4);
     const std::vector<Triangle>& triangles() const { return triangles_; }
+    // Conservative candidate facets for a cylinder parallel to the local z axis.
+    std::vector<std::size_t> cylinder_faces(Vec center, double radius) const;
 
     // Output points are expressed in A's frame. The cutoff merely limits search.
     std::optional<PointPair> closest_within(const TriangleBvh& b, Pose b_in_a, double cutoff,

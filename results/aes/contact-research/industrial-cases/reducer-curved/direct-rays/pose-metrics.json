@@ -1,0 +1,310 @@
+{
+  "original-n5-q1": {
+    "vs_STEP": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 10,
+      "rmse_Nm": 15.104491115407873,
+      "max_abs_Nm": 27.03537145967036
+    },
+    "vs_same_mesh": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 10,
+      "rmse_Nm": 14.36017926046761,
+      "max_abs_Nm": 34.880725935549975
+    }
+  },
+  "original-n5-q2": {
+    "vs_STEP": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 11,
+      "rmse_Nm": 13.060035388493164,
+      "max_abs_Nm": 26.69551124697088
+    },
+    "vs_same_mesh": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 11,
+      "rmse_Nm": 9.991216891697482,
+      "max_abs_Nm": 34.5408657228505
+    }
+  },
+  "original-n5-q4": {
+    "vs_STEP": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 12,
+      "rmse_Nm": 11.414553225404322,
+      "max_abs_Nm": 22.21307157455321
+    },
+    "vs_same_mesh": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 12,
+      "rmse_Nm": 1.265784389225206,
+      "max_abs_Nm": 3.9994945215537143
+    }
+  },
+  "original-n6-q1": {
+    "vs_STEP": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 10,
+      "rmse_Nm": 13.127602390835083,
+      "max_abs_Nm": 25.19190738693389
+    },
+    "vs_same_mesh": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 10,
+      "rmse_Nm": 13.595245196405337,
+      "max_abs_Nm": 33.211664415000044
+    }
+  },
+  "original-n6-q2": {
+    "vs_STEP": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 12,
+      "rmse_Nm": 8.634031486045103,
+      "max_abs_Nm": 17.029808158100963
+    },
+    "vs_same_mesh": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 12,
+      "rmse_Nm": 0.4308544874153627,
+      "max_abs_Nm": 1.1874629972543005
+    }
+  },
+  "original-n6-q4": {
+    "vs_STEP": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 12,
+      "rmse_Nm": 8.749293093669433,
+      "max_abs_Nm": 17.037403391610127
+    },
+    "vs_same_mesh": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 12,
+      "rmse_Nm": 0.25866102971632216,
+      "max_abs_Nm": 0.728423240265542
+    }
+  },
+  "original-n6-q8": {
+    "vs_STEP": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 12,
+      "rmse_Nm": 8.622354727007588,
+      "max_abs_Nm": 17.042344653931764
+    },
+    "vs_same_mesh": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 12,
+      "rmse_Nm": 0.1896190469306815,
+      "max_abs_Nm": 0.5761733283916328
+    }
+  },
+  "original-n8-q2": {
+    "vs_STEP": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 12,
+      "rmse_Nm": 6.497052845102424,
+      "max_abs_Nm": 15.333348947230917
+    },
+    "vs_same_mesh": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 12,
+      "rmse_Nm": 0.3348152068410032,
+      "max_abs_Nm": 0.8459596765585644
+    }
+  },
+  "independent-boolean-n6": {
+    "poses": 12,
+    "resolved": 12,
+    "matching_regions": 12,
+    "rmse_Nm": 6.559001715086659,
+    "max_abs_Nm": 8.967230061691218
+  },
+  "independent-cad-compiled": {
+    "poses": 12,
+    "resolved": 12,
+    "matching_regions": 11,
+    "rmse_Nm": 10.436634451574454,
+    "max_abs_Nm": 35.82158228172085
+  },
+  "independent-cad-boundary": {
+    "poses": 12,
+    "resolved": 12,
+    "matching_regions": 12,
+    "rmse_Nm": 1.529824270939811,
+    "max_abs_Nm": 2.3249289132990967
+  },
+  "independent-fixed96": {
+    "poses": 12,
+    "resolved": 12,
+    "matching_regions": 12,
+    "rmse_Nm": 1.9377794156457324,
+    "max_abs_Nm": 3.170477503687799
+  },
+  "independent-n6-q1": {
+    "vs_STEP": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 5,
+      "rmse_Nm": 19.371052244121074,
+      "max_abs_Nm": 29.20133558598762
+    },
+    "vs_same_mesh": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 5,
+      "rmse_Nm": 25.87216737568577,
+      "max_abs_Nm": 35.97764136492563
+    }
+  },
+  "independent-n6-q2": {
+    "vs_STEP": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 5,
+      "rmse_Nm": 19.268700703643237,
+      "max_abs_Nm": 28.959766555033795
+    },
+    "vs_same_mesh": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 5,
+      "rmse_Nm": 25.771682712020905,
+      "max_abs_Nm": 35.736072333971805
+    }
+  },
+  "independent-n6-q4": {
+    "vs_STEP": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 10,
+      "rmse_Nm": 11.764425286271665,
+      "max_abs_Nm": 24.90371527021992
+    },
+    "vs_same_mesh": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 10,
+      "rmse_Nm": 13.568834240038601,
+      "max_abs_Nm": 33.87094533191114
+    }
+  },
+  "independent-n6-q8": {
+    "vs_STEP": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 11,
+      "rmse_Nm": 9.35820388857641,
+      "max_abs_Nm": 24.93133639950959
+    },
+    "vs_same_mesh": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 11,
+      "rmse_Nm": 9.786104933604335,
+      "max_abs_Nm": 33.89856646120081
+    }
+  },
+  "independent-n8-q2": {
+    "poses": 12,
+    "resolved": 12,
+    "matching_regions": 6,
+    "rmse_Nm": 18.620404688912664,
+    "max_abs_Nm": 26.848403608287157
+  },
+  "independent-n5-q1": {
+    "poses": 12,
+    "resolved": 12,
+    "matching_regions": 5,
+    "rmse_Nm": 21.323673608316533,
+    "max_abs_Nm": 31.700629685548932
+  },
+  "stratified-boolean-n6": {
+    "poses": 12,
+    "resolved": 12,
+    "matching_regions": 12,
+    "rmse_Nm": 9.860817461634493,
+    "max_abs_Nm": 18.011973157966963
+  },
+  "stratified-cad-compiled": {
+    "poses": 12,
+    "resolved": 12,
+    "matching_regions": 12,
+    "rmse_Nm": 5.602076211022049,
+    "max_abs_Nm": 11.804915464307598
+  },
+  "stratified-cad-boundary": {
+    "poses": 12,
+    "resolved": 12,
+    "matching_regions": 12,
+    "rmse_Nm": 5.601669506466706,
+    "max_abs_Nm": 11.804915464307598
+  },
+  "stratified-fixed96": {
+    "poses": 12,
+    "resolved": 12,
+    "matching_regions": 12,
+    "rmse_Nm": 0.09595876290328147,
+    "max_abs_Nm": 0.32236494228574486
+  },
+  "stratified-n6-q2": {
+    "vs_STEP": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 12,
+      "rmse_Nm": 9.803594231087613,
+      "max_abs_Nm": 17.91459011683233
+    },
+    "vs_same_mesh": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 12,
+      "rmse_Nm": 0.18691072396525754,
+      "max_abs_Nm": 0.5765180434706565
+    }
+  },
+  "stratified-n6-q8": {
+    "vs_STEP": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 12,
+      "rmse_Nm": 9.808209280710772,
+      "max_abs_Nm": 17.912261146788566
+    },
+    "vs_same_mesh": {
+      "poses": 12,
+      "resolved": 12,
+      "matching_regions": 12,
+      "rmse_Nm": 0.07808968554681041,
+      "max_abs_Nm": 0.22019257607129816
+    }
+  },
+  "stratified-n8-q2": {
+    "poses": 12,
+    "resolved": 12,
+    "matching_regions": 12,
+    "rmse_Nm": 7.468766764512996,
+    "max_abs_Nm": 15.704438412305336
+  },
+  "stratified-n5-q1": {
+    "poses": 12,
+    "resolved": 12,
+    "matching_regions": 12,
+    "rmse_Nm": 12.320294797653494,
+    "max_abs_Nm": 23.12943551691066
+  }
+}

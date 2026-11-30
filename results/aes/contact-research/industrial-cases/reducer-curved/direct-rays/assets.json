@@ -1,0 +1,121 @@
+{
+  "CAD": {
+    "reducer-1a.ncpart": {
+      "bytes": 12414664,
+      "sha256": "da49161ea7cd13eb0bb003b4c24a6459a21aff0a1b87bff7c112d69318b460dc"
+    },
+    "reducer-1b.ncpart": {
+      "bytes": 24826696,
+      "sha256": "67d74054f362f0b7b0d8d6f1bffb66ef565a4e2cb90fd28625150cda52210b48"
+    },
+    "reducer-2a.ncpart": {
+      "bytes": 11380328,
+      "sha256": "c3c292c1a22baa70ceecf542be54486d252b61b0284d56e68253e59c1d6e0e31"
+    },
+    "reducer-2b.ncpart": {
+      "bytes": 22758664,
+      "sha256": "ec870e7dccfa05a08176039ec056000c2fb7063b3b295cd41e15469bead56f4f"
+    }
+  },
+  "expanded_mesh": {
+    "n5": {
+      "subdivisions": 5,
+      "parts": {
+        "reducer-1a": {
+          "facets": 159850,
+          "bytes": 3836416,
+          "setup_s": 0.2427843000041321,
+          "source_sha256": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+          "sha256": "7aa611583f2a79d0817c8826709df73c4f7d3bc922bcf4ad8c64358daaddecf2"
+        },
+        "reducer-1b": {
+          "facets": 509450,
+          "bytes": 12226816,
+          "setup_s": 0.5307603999972343,
+          "source_sha256": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+          "sha256": "58f65940158d13a32dae1b950ab37a814298c42c5037af4285f754f5a94b093c"
+        },
+        "reducer-2a": {
+          "facets": 165300,
+          "bytes": 3967216,
+          "setup_s": 0.20972440001787618,
+          "source_sha256": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+          "sha256": "b8af33d254ab5a27363d331b726625ab027319d45fb8665332452df36ad4be4f"
+        },
+        "reducer-2b": {
+          "facets": 548300,
+          "bytes": 13159216,
+          "setup_s": 0.6594741999870166,
+          "source_sha256": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2",
+          "sha256": "6f0996af70544ff27c53682accf5289b695914419819cb9091817cb1b5373110"
+        }
+      }
+    },
+    "n6": {
+      "subdivisions": 6,
+      "parts": {
+        "reducer-1a": {
+          "facets": 230184,
+          "bytes": 5524432,
+          "setup_s": 0.29406520002521574,
+          "source_sha256": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+          "sha256": "33e02f41c9ee37f5f898784f15d3bbff202a8fd8d627e516e3b2f4db742f6c23"
+        },
+        "reducer-1b": {
+          "facets": 733608,
+          "bytes": 17606608,
+          "setup_s": 0.8378093999926932,
+          "source_sha256": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+          "sha256": "bd5687010e22af93d2412262862785778f23c4cf709d143132a42214958936ef"
+        },
+        "reducer-2a": {
+          "facets": 238032,
+          "bytes": 5712784,
+          "setup_s": 0.24060419999295846,
+          "source_sha256": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+          "sha256": "47d8a78f71466598afc09efdb900886efd57efe715a91d7c105bc91eb70b8a7b"
+        },
+        "reducer-2b": {
+          "facets": 789552,
+          "bytes": 18949264,
+          "setup_s": 1.1483010000083596,
+          "source_sha256": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2",
+          "sha256": "4e8a085704718d858c2b3cea4de6e504697d3997ab9ccb08abcad594859dacd6"
+        }
+      }
+    },
+    "n8": {
+      "subdivisions": 8,
+      "parts": {
+        "reducer-1a": {
+          "facets": 409216,
+          "bytes": 9821200,
+          "setup_s": 0.42462579999119043,
+          "source_sha256": "a5e562474ef6097ddbf24389646bb8ce360fdf320beb421426aaa7d46cc6957b",
+          "sha256": "d286e18cfc8e8a01f3eb526c4bbdbd843cff3837862cb54a4ae39a85f4139ec5"
+        },
+        "reducer-1b": {
+          "facets": 1304192,
+          "bytes": 31300624,
+          "setup_s": 1.275829199992586,
+          "source_sha256": "db85e50f548e6e7d981e1133ab7764fabe63d48120541365a7597e63131d974c",
+          "sha256": "3a3d4904dfcfc63653a85266876fef582f1b49902f43b38ff27645f00c7ec19a"
+        },
+        "reducer-2a": {
+          "facets": 423168,
+          "bytes": 10156048,
+          "setup_s": 0.4001979000167921,
+          "source_sha256": "70135f72245a3f3b4e350bb391256a077589fd2f58f11c5ca502057efb290a8b",
+          "sha256": "7f21125dc31471a4226afa87dab0842e5e97570aa6da49d073667fbfb7cb3d8a"
+        },
+        "reducer-2b": {
+          "facets": 1403648,
+          "bytes": 33687568,
+          "setup_s": 1.3429398000007495,
+          "source_sha256": "93ab97308fb0a85b33336a5067e5f4c453a994015cbf87491c799bfe214675f2",
+          "sha256": "7b9cb3f4d786b7c18e910fbca614809b6255310a977d1940d11c6415396dd151"
+        }
+      }
+    }
+  }
+}

@@ -60,8 +60,8 @@ class LocalPair:
         return [region_data(p, *ids, caps[0], solids, self.reach) for p in intersection.decompose()]
 
 
-def replay(folder, n, out):
-    config = json.loads((AUDIT / "poses.json").read_text())
+def replay(folder, n, out, poses=AUDIT / "poses.json"):
+    config = json.loads(poses.read_text())
     rows = []
     for stage in config["stages"]:
         pair = LocalPair(folder, stage, n)
@@ -119,6 +119,7 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--subdivisions", type=int, default=5)
+    parser.add_argument("--poses", type=Path, default=AUDIT / "poses.json")
     parser.add_argument(
         "--audit-retries", type=Path, help="Recheck rejected local trial poses on whole solids"
     )
@@ -126,4 +127,4 @@ if __name__ == "__main__":
     if args.audit_retries:
         audit_retries(args.folder, args.subdivisions, args.audit_retries, args.out)
     else:
-        replay(args.folder, args.subdivisions, args.out)
+        replay(args.folder, args.subdivisions, args.out, args.poses)

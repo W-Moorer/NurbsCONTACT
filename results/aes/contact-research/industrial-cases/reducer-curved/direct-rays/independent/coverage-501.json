@@ -1,0 +1,305 @@
+{
+  "step": 501,
+  "subdivisions": 6,
+  "stages": {
+    "1": [
+      {
+        "volume_mm3": 2.6015732093802905e-05,
+        "box_mm": [
+          [
+            27.83665818536987,
+            -6.480778711622983,
+            -11.999999999999998
+          ],
+          [
+            27.842448066006174,
+            -6.478333434132947,
+            11.999999999999998
+          ]
+        ],
+        "depth_um": 0.24203343710604422,
+        "isolated_torque_Nm": 2.1198961368903095,
+        "base_and_target_counts": {
+          "1": [
+            {
+              "sites_in_box": 0,
+              "positive_exits": 0
+            },
+            {
+              "sites_in_box": 0,
+              "positive_exits": 0
+            }
+          ],
+          "2": [
+            {
+              "sites_in_box": 0,
+              "positive_exits": 0
+            },
+            {
+              "sites_in_box": 0,
+              "positive_exits": 0
+            }
+          ],
+          "4": [
+            {
+              "sites_in_box": 0,
+              "positive_exits": 0
+            },
+            {
+              "sites_in_box": 0,
+              "positive_exits": 0
+            }
+          ],
+          "8": [
+            {
+              "sites_in_box": 240,
+              "positive_exits": 240
+            },
+            {
+              "sites_in_box": 0,
+              "positive_exits": 0
+            }
+          ]
+        }
+      },
+      {
+        "volume_mm3": 0.0757402612093073,
+        "box_mm": [
+          [
+            29.895553690741487,
+            0.409988052605146,
+            -11.999999999999869
+          ],
+          [
+            30.494260133337086,
+            0.6283115538044316,
+            12.0
+          ]
+        ],
+        "depth_um": 7.445636484942054,
+        "isolated_torque_Nm": 67.14631995526133,
+        "base_and_target_counts": {
+          "1": [
+            {
+              "sites_in_box": 210,
+              "positive_exits": 210
+            },
+            {
+              "sites_in_box": 150,
+              "positive_exits": 150
+            }
+          ],
+          "2": [
+            {
+              "sites_in_box": 840,
+              "positive_exits": 840
+            },
+            {
+              "sites_in_box": 600,
+              "positive_exits": 600
+            }
+          ],
+          "4": [
+            {
+              "sites_in_box": 3240,
+              "positive_exits": 3240
+            },
+            {
+              "sites_in_box": 2400,
+              "positive_exits": 2400
+            }
+          ],
+          "8": [
+            {
+              "sites_in_box": 12720,
+              "positive_exits": 12720
+            },
+            {
+              "sites_in_box": 9840,
+              "positive_exits": 9840
+            }
+          ]
+        }
+      }
+    ],
+    "2": [
+      {
+        "volume_mm3": 1.3899871687608322e-05,
+        "box_mm": [
+          [
+            122.97101533422965,
+            7.492678729857764,
+            53.65604006309586
+          ],
+          [
+            123.03304545708595,
+            7.64043677385069,
+            54.0
+          ]
+        ],
+        "depth_um": 1.6121534148827086,
+        "isolated_torque_Nm": 15.61953365721971,
+        "base_and_target_counts": {
+          "1": [
+            {
+              "sites_in_box": 0,
+              "positive_exits": 0
+            },
+            {
+              "sites_in_box": 0,
+              "positive_exits": 0
+            }
+          ],
+          "2": [
+            {
+              "sites_in_box": 0,
+              "positive_exits": 0
+            },
+            {
+              "sites_in_box": 1,
+              "positive_exits": 0
+            }
+          ],
+          "4": [
+            {
+              "sites_in_box": 2,
+              "positive_exits": 1
+            },
+            {
+              "sites_in_box": 5,
+              "positive_exits": 1
+            }
+          ],
+          "8": [
+            {
+              "sites_in_box": 12,
+              "positive_exits": 7
+            },
+            {
+              "sites_in_box": 18,
+              "positive_exits": 4
+            }
+          ]
+        }
+      },
+      {
+        "volume_mm3": 0.1788495543671745,
+        "box_mm": [
+          [
+            124.77829176940357,
+            -7.283947826440821,
+            21.999999999999996
+          ],
+          [
+            128.22629580061965,
+            1.1455563915120213,
+            45.03481159056201
+          ]
+        ],
+        "depth_um": 12.337378039259915,
+        "isolated_torque_Nm": 122.43559199071747,
+        "base_and_target_counts": {
+          "1": [
+            {
+              "sites_in_box": 1352,
+              "positive_exits": 185
+            },
+            {
+              "sites_in_box": 1093,
+              "positive_exits": 153
+            }
+          ],
+          "2": [
+            {
+              "sites_in_box": 5420,
+              "positive_exits": 748
+            },
+            {
+              "sites_in_box": 4404,
+              "positive_exits": 618
+            }
+          ],
+          "4": [
+            {
+              "sites_in_box": 21598,
+              "positive_exits": 2981
+            },
+            {
+              "sites_in_box": 17611,
+              "positive_exits": 2457
+            }
+          ],
+          "8": [
+            {
+              "sites_in_box": 86459,
+              "positive_exits": 11938
+            },
+            {
+              "sites_in_box": 70290,
+              "positive_exits": 9827
+            }
+          ]
+        }
+      },
+      {
+        "volume_mm3": 0.18376019327176166,
+        "box_mm": [
+          [
+            122.85106850917302,
+            -1.6071535373708423,
+            28.514829528504745
+          ],
+          [
+            126.61533968402614,
+            7.6329105351309625,
+            54.0
+          ]
+        ],
+        "depth_um": 12.338388203157262,
+        "isolated_torque_Nm": 122.3741160570511,
+        "base_and_target_counts": {
+          "1": [
+            {
+              "sites_in_box": 1717,
+              "positive_exits": 188
+            },
+            {
+              "sites_in_box": 1446,
+              "positive_exits": 154
+            }
+          ],
+          "2": [
+            {
+              "sites_in_box": 6870,
+              "positive_exits": 754
+            },
+            {
+              "sites_in_box": 5765,
+              "positive_exits": 617
+            }
+          ],
+          "4": [
+            {
+              "sites_in_box": 27530,
+              "positive_exits": 3018
+            },
+            {
+              "sites_in_box": 23092,
+              "positive_exits": 2471
+            }
+          ],
+          "8": [
+            {
+              "sites_in_box": 109964,
+              "positive_exits": 12079
+            },
+            {
+              "sites_in_box": 92454,
+              "positive_exits": 9891
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

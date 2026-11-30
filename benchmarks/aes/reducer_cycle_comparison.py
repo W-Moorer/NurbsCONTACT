@@ -40,7 +40,10 @@ def plot_cycle(methods, path):
     axes[0].set_yticks(
         positions,
         [
-            labels[k] if k in labels else f"Local quadratic mesh, n={m['run']['subdivisions']}"
+            labels[k] if k in labels else (
+                f"Direct rays, n={m['run']['subdivisions']}, q={m['run']['ray_order']}"
+                if m["run"]["method"] == "mesh-p2-rays" else f"Local quadratic mesh, n={m['run']['subdivisions']}"
+            )
             for k, m in methods.items()
         ],
     )
@@ -58,6 +61,8 @@ def compare(scene, reference, runs, out):
             key = summary["method"]
             if key == "mesh-p2-local":
                 key += f"-n{summary['subdivisions']}"
+            elif key == "mesh-p2-rays":
+                key += f"-n{summary['subdivisions']}-q{summary['ray_order']}"
             if (
                 key in metrics
                 or summary["exit_code"]

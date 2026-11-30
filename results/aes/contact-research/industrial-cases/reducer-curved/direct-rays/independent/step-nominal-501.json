@@ -1,0 +1,51 @@
+{
+ "method": "step",
+ "reverse_sequence": false,
+ "cold_start_per_pose": false,
+ "executable_sha256": "3c8ae755a2358826a77651084ff970fdc99fb62e128d6b114878e83a0b8653ea",
+ "assets": {
+  "reducer-1a.step": "90a5180ba1d3cd2b6e603de00a80c94cded07bfdccdf13f26e8a693845920035",
+  "reducer-1b.step": "f0b5c19d140b2817f00ba29a3cadcd042141df5e2700e860dff7b9aedd37bf7b",
+  "reducer-2a.step": "9037e0d52ca2550e2251621d46a6781b9b698722842b4178b9758858ee8f14a9",
+  "reducer-2b.step": "93b72d60ebd26f3e94faedd22be00aa5d80dda5936605541ae3646ace82aee01"
+ },
+ "quadrature_tolerances": null,
+ "rows": [
+  {
+   "stage": 1,
+   "step": 501,
+   "resolved": true,
+   "regions": 2,
+   "wrench": [
+    773.4764895656826,
+    271.5965151657819,
+    724.058776025145,
+    2.76047094881335e-14,
+    -6.815568667829215e-09,
+    2.9154988054903552e-09,
+    -43.35766431423266,
+    43.35766431423266
+   ],
+   "rules": null,
+   "converged": null
+  },
+  {
+   "stage": 2,
+   "step": 501,
+   "resolved": true,
+   "regions": 3,
+   "wrench": [
+    1513.605343841903,
+    524.9737126018825,
+    -1316.0252986865426,
+    -531.9725555314207,
+    0.9893633462247509,
+    -37.35528981335097,
+    93.58605304823035,
+    93.58605304823035
+   ],
+   "rules": null,
+   "converged": null
+  }
+ ]
+}

@@ -45,6 +45,7 @@
 #include <variant>
 #ifdef NC_REDUCER_LOCAL
 #include "../benchmarks/aes/reducer_region_stream.hpp"
+#include "../benchmarks/aes/reducer_penetration.hpp"
 #endif
 
 namespace {
@@ -160,9 +161,10 @@ struct SurfaceOptions {
     bool pose_local_cubature{};
     bool chen() const { return method=="chen-2024" || method=="chen-2026"; }
     bool compiled() const { return method=="cad-compiled" || method=="cad-boundary"; }
-    bool streamed() const {
+    unsigned ray_order{1};
+    bool benchmark_mesh() const {
 #ifdef NC_REDUCER_LOCAL
-        return method=="mesh-p2-local";
+        return method=="mesh-p2-local" || method=="mesh-p2-rays";
 #else
         return false;
 #endif
@@ -476,7 +478,15 @@ Input read_scene(const Path& path,double deflection,std::optional<PairBackend> p
         for (auto& pair:input.pairs) {
             const std::array centers{center(pair.a),center(pair.b)};
 #ifdef NC_REDUCER_LOCAL
-            if (surface_options.streamed()) {
+            if (surface_options.method=="mesh-p2-rays") {
+                const auto asset=[&](int body) {
+                    return (surface_options.mesh_directory/files[body].filename()).replace_extension(".raymesh");
+                };
+                pair.regions=nc::bench::penetration_query(asset(pair.a),asset(pair.b),pair.material.maximum_depth,
+                                                         surface_options.ray_order);
+                continue;
+            }
+            if (surface_options.method=="mesh-p2-local") {
                 pair.regions=std::make_shared<nc::bench::StreamRegions>(files[pair.a].stem().string(),
                                                                         files[pair.b].stem().string());
                 continue;
@@ -1630,6 +1640,13 @@ int main(int argc,char** argv) {
                     surface.pose_local_cubature=value=="pose-adaptive";
                 }
                 else if (key=="--mesh-dir") surface.mesh_directory=argv[i+1];
+#ifdef NC_REDUCER_LOCAL
+                else if (key=="--ray-order") {
+                    const int order=std::stoi(argv[i+1]);
+                    if (order<1 || order>32) throw std::invalid_argument("ray order must be in [1,32]");
+                    surface.ray_order=static_cast<unsigned>(order);
+                }
+#endif
                 else if (key=="--spectral-radius") surface.spectral_radius=std::stod(argv[i+1]);
                 else if (key=="--geometry-update") {
                     if (value!="newton" && value!="predictor") throw std::invalid_argument("expected newton or predictor geometry");
@@ -1678,7 +1695,7 @@ int main(int argc,char** argv) {
                 throw std::invalid_argument("predictor geometry requires a mesh or cad-patch penalty method");
             if (surface.share_penalty_stiffness && surface.impulse_law)
                 throw std::invalid_argument("shared penalty stiffness requires the penalty solver");
-            if (!surface.cad() && !surface.streamed() && surface.method!="mesh-aabb" && surface.method!="mesh-obb" && surface.method!="mesh-sap")
+            if (!surface.cad() && !surface.benchmark_mesh() && surface.method!="mesh-aabb" && surface.method!="mesh-obb" && surface.method!="mesh-sap")
                 throw std::invalid_argument("unknown surface contact method");
             if (surface.chen() && !event_specified) event_tolerance=.2*std::stod(argv[3]);
             if (surface.chen() && !(event_tolerance>0))
@@ -1701,7 +1718,7 @@ int main(int argc,char** argv) {
         if (!named && argc>=11) event_tolerance=std::stod(argv[10]);
         if (!std::isfinite(event_tolerance) || event_tolerance<0) throw std::invalid_argument("invalid event tolerance");
 #ifdef NC_COMPILED_ONLY
-        if (!surface.compiled() && !surface.streamed()) throw std::invalid_argument("expected a compiled contact method");
+        if (!surface.compiled() && !surface.benchmark_mesh()) throw std::invalid_argument("expected a compiled contact method");
 #endif
         simulate(argv[1],std::stod(argv[2]),std::stod(argv[3]),std::stod(argv[4]),
                  static_cast<unsigned>(std::stoul(argv[5])),argv[6],pair_backend,settings,event_tolerance,surface);

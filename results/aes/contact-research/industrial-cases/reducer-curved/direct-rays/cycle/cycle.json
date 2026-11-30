@@ -1,0 +1,243 @@
+{
+  "reference_sha256": "a96b30a1c7daac7aab302a44f2d40b4241dcc83e5a6716684dddd7ec656c0500",
+  "samples": 1401,
+  "reference_peak_abs_torque_Nm": 509.32494922780234,
+  "reference_to_reference_torque_rms_Nm": 94.69336956824073,
+  "methods": {
+    "mesh-p2-rays-n5-q1": {
+      "run": {
+        "method": "mesh-p2-rays",
+        "scene_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+        "exe_sha256": "a82524daf016d2f5cd2502761df6650e8a85e7cf7519b766323239094047f19d",
+        "assets": {
+          "reducer-1a": "7aa611583f2a79d0817c8826709df73c4f7d3bc922bcf4ad8c64358daaddecf2",
+          "reducer-1b": "58f65940158d13a32dae1b950ab37a814298c42c5037af4285f754f5a94b093c",
+          "reducer-2a": "b8af33d254ab5a27363d331b726625ab027319d45fb8665332452df36ad4be4f",
+          "reducer-2b": "6f0996af70544ff27c53682accf5289b695914419819cb9091817cb1b5373110"
+        },
+        "dt_s": 0.0001,
+        "duration_s": 0.14,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "subdivisions": 5,
+        "ray_order": 1,
+        "region_calls": null,
+        "cold_to_exit_s": 51.702796300000045,
+        "python_geometry_setup_s": 0.00010530004510655999,
+        "exit_code": 0,
+        "unresolved_queries": 0,
+        "first_unresolved": [],
+        "sector_counts": {},
+        "steps": 1400,
+        "final_time_s": 0.1400000000000009,
+        "output_revolutions": 1.0496850090583918,
+        "final_output_speed_rad_s": 47.04984049415214,
+        "peak_normal_N": [
+          2933.565458441583,
+          6955.792954234967
+        ],
+        "response_sha256": "3a9cac0964f584c3d06bf961a8fc7a8c06fb5d3811b890411b311929706b205c",
+        "last_progress_s": 0.1400000000000009
+      },
+      "native_setup_s": 7.3429703,
+      "native_wall_s": 43.3741447,
+      "subdivisions": 0,
+      "torque_rms_difference_Nm": 47.55341612401321,
+      "original_reference_torque_rms_difference_Nm": 94.18142242883164,
+      "peak_abs_torque_Nm": 431.8903966961715,
+      "output_speed_rms_difference_rad_s": 0.5057548036541109
+    },
+    "cad-boundary": {
+      "run": {
+        "method": "cad-boundary",
+        "scene_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+        "exe_sha256": "a82524daf016d2f5cd2502761df6650e8a85e7cf7519b766323239094047f19d",
+        "assets": {
+          "reducer-1a": "da49161ea7cd13eb0bb003b4c24a6459a21aff0a1b87bff7c112d69318b460dc",
+          "reducer-1b": "67d74054f362f0b7b0d8d6f1bffb66ef565a4e2cb90fd28625150cda52210b48",
+          "reducer-2a": "c3c292c1a22baa70ceecf542be54486d252b61b0284d56e68253e59c1d6e0e31",
+          "reducer-2b": "ec870e7dccfa05a08176039ec056000c2fb7063b3b295cd41e15469bead56f4f"
+        },
+        "dt_s": 0.0001,
+        "duration_s": 0.14,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "subdivisions": null,
+        "ray_order": null,
+        "region_calls": null,
+        "cold_to_exit_s": 99.92178570001852,
+        "python_geometry_setup_s": 0.00013780000153928995,
+        "exit_code": 0,
+        "unresolved_queries": 0,
+        "first_unresolved": [],
+        "sector_counts": {},
+        "steps": 1400,
+        "final_time_s": 0.1400000000000009,
+        "output_revolutions": 1.0496821827093725,
+        "final_output_speed_rad_s": 47.144114920060325,
+        "peak_normal_N": [
+          2852.1322139633558,
+          6970.545216035871
+        ],
+        "response_sha256": "33041a96bdfe925534ee0b4025dca8695a6fbbd7631a1b69f864d4da1be2bd8e",
+        "last_progress_s": 0.1400000000000009
+      },
+      "native_setup_s": 42.7549899,
+      "native_wall_s": 55.0013024,
+      "subdivisions": 0,
+      "torque_rms_difference_Nm": 40.55754815431932,
+      "original_reference_torque_rms_difference_Nm": 89.23140191717484,
+      "peak_abs_torque_Nm": 432.63084367488136,
+      "output_speed_rms_difference_rad_s": 0.45703878851215796
+    },
+    "mesh-p2-rays-n6-q2": {
+      "run": {
+        "method": "mesh-p2-rays",
+        "scene_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+        "exe_sha256": "a82524daf016d2f5cd2502761df6650e8a85e7cf7519b766323239094047f19d",
+        "assets": {
+          "reducer-1a": "33e02f41c9ee37f5f898784f15d3bbff202a8fd8d627e516e3b2f4db742f6c23",
+          "reducer-1b": "bd5687010e22af93d2412262862785778f23c4cf709d143132a42214958936ef",
+          "reducer-2a": "47d8a78f71466598afc09efdb900886efd57efe715a91d7c105bc91eb70b8a7b",
+          "reducer-2b": "4e8a085704718d858c2b3cea4de6e504697d3997ab9ccb08abcad594859dacd6"
+        },
+        "dt_s": 0.0001,
+        "duration_s": 0.14,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "subdivisions": 6,
+        "ray_order": 2,
+        "region_calls": null,
+        "cold_to_exit_s": 189.3888217000058,
+        "python_geometry_setup_s": 0.00015410000924021006,
+        "exit_code": 0,
+        "unresolved_queries": 2,
+        "first_unresolved": [],
+        "sector_counts": {},
+        "steps": 1400,
+        "final_time_s": 0.1400000000000009,
+        "output_revolutions": 1.0496863570634878,
+        "final_output_speed_rad_s": 47.10245233015526,
+        "peak_normal_N": [
+          2927.1347814628634,
+          6900.833315515745
+        ],
+        "response_sha256": "93f37b655a80259af4adf5ddc5655660cd02bdfe891925c2d13dbba0f9dc61d9",
+        "last_progress_s": 0.1400000000000009
+      },
+      "native_setup_s": 11.0905637,
+      "native_wall_s": 177.160737,
+      "subdivisions": 3,
+      "torque_rms_difference_Nm": 42.755360469445016,
+      "original_reference_torque_rms_difference_Nm": 92.08839659020393,
+      "peak_abs_torque_Nm": 428.0433366400239,
+      "output_speed_rms_difference_rad_s": 0.46131551127324955
+    },
+    "cad-boundary-96": {
+      "run": {
+        "method": "cad-boundary-96",
+        "scene_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+        "exe_sha256": "a82524daf016d2f5cd2502761df6650e8a85e7cf7519b766323239094047f19d",
+        "assets": {
+          "reducer-1a": "da49161ea7cd13eb0bb003b4c24a6459a21aff0a1b87bff7c112d69318b460dc",
+          "reducer-1b": "67d74054f362f0b7b0d8d6f1bffb66ef565a4e2cb90fd28625150cda52210b48",
+          "reducer-2a": "c3c292c1a22baa70ceecf542be54486d252b61b0284d56e68253e59c1d6e0e31",
+          "reducer-2b": "ec870e7dccfa05a08176039ec056000c2fb7063b3b295cd41e15469bead56f4f"
+        },
+        "dt_s": 0.0001,
+        "duration_s": 0.14,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "subdivisions": null,
+        "ray_order": null,
+        "region_calls": null,
+        "cold_to_exit_s": 407.64020890003303,
+        "python_geometry_setup_s": 0.00016769999638199806,
+        "exit_code": 0,
+        "unresolved_queries": 0,
+        "first_unresolved": [],
+        "sector_counts": {},
+        "steps": 1400,
+        "final_time_s": 0.14000000000000087,
+        "output_revolutions": 1.0496839119064303,
+        "final_output_speed_rad_s": 47.243493922587184,
+        "peak_normal_N": [
+          2857.1907800139143,
+          7005.555858451495
+        ],
+        "response_sha256": "236fe58b9d80fec64205779cbd090753c57f47e838e58c5c5db3a281c7a46a81",
+        "last_progress_s": 0.14000000000000087
+      },
+      "native_setup_s": 40.7580062,
+      "native_wall_s": 364.2538193,
+      "subdivisions": 2,
+      "torque_rms_difference_Nm": 35.965197242071106,
+      "original_reference_torque_rms_difference_Nm": 90.72195023892384,
+      "peak_abs_torque_Nm": 433.83916697020754,
+      "output_speed_rms_difference_rad_s": 0.4260441089370054
+    },
+    "mesh-p2-rays-n6-q8": {
+      "run": {
+        "method": "mesh-p2-rays",
+        "scene_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+        "exe_sha256": "a82524daf016d2f5cd2502761df6650e8a85e7cf7519b766323239094047f19d",
+        "assets": {
+          "reducer-1a": "33e02f41c9ee37f5f898784f15d3bbff202a8fd8d627e516e3b2f4db742f6c23",
+          "reducer-1b": "bd5687010e22af93d2412262862785778f23c4cf709d143132a42214958936ef",
+          "reducer-2a": "47d8a78f71466598afc09efdb900886efd57efe715a91d7c105bc91eb70b8a7b",
+          "reducer-2b": "4e8a085704718d858c2b3cea4de6e504697d3997ab9ccb08abcad594859dacd6"
+        },
+        "dt_s": 0.0001,
+        "duration_s": 0.14,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "subdivisions": 6,
+        "ray_order": 8,
+        "region_calls": null,
+        "cold_to_exit_s": 2105.4497954000253,
+        "python_geometry_setup_s": 0.0001770000089891255,
+        "exit_code": 0,
+        "unresolved_queries": 3,
+        "first_unresolved": [],
+        "sector_counts": {},
+        "steps": 1400,
+        "final_time_s": 0.1400000000000009,
+        "output_revolutions": 1.0496847150406992,
+        "final_output_speed_rad_s": 47.188569337340226,
+        "peak_normal_N": [
+          2925.3217133905027,
+          6915.007125680057
+        ],
+        "response_sha256": "a8273cba838ed490e8fc66582cc61bd99ec03dabdadbf7076c3b5240e218b729",
+        "last_progress_s": 0.1400000000000009
+      },
+      "native_setup_s": 11.1004884,
+      "native_wall_s": 2093.3650807,
+      "subdivisions": 4,
+      "torque_rms_difference_Nm": 37.976141729979766,
+      "original_reference_torque_rms_difference_Nm": 91.16342276780382,
+      "peak_abs_torque_Nm": 428.30751506676665,
+      "output_speed_rms_difference_rad_s": 0.43564889800648016
+    }
+  }
+}

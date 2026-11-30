@@ -54,15 +54,24 @@ def run(args):
     pairs = {}
     assets = {}
     stage_names = [name for stage in config["stages"] for name in stage["parts"]]
-    extension = ".npz" if args.method == "mesh-p2-local" else ".ncpart"
+    direct = args.method == "mesh-p2-rays"
+    extension = {"mesh-p2-local": ".npz", "mesh-p2-rays": ".raymesh"}.get(args.method, ".ncpart")
+    if direct:
+        prep = json.loads((args.parts / "preparation.json").read_text())
+        if args.subdivisions != prep["subdivisions"]:
+            raise ValueError("P2 subdivision count differs from the prepared ray meshes")
     for name in stage_names:
         assets[name] = digest(args.parts / (name + extension))
+        if direct and assets[name] != prep["parts"][name]["sha256"]:
+            raise ValueError(f"Invalid native ray geometry for {name}")
     errors = []
     calls = 0
     start = perf_counter()
     if args.method == "mesh-p2-local":
         for stage in config["stages"]:
             pairs[tuple(stage["parts"])] = LocalPair(args.parts, stage, args.subdivisions)
+    elif direct:
+        command.extend(["--mesh-dir", str(args.parts), "--ray-order", str(args.ray_order)])
     else:
         command.extend(["--compiled-dir", str(args.parts)])
         if args.method == "cad-boundary-96":
@@ -105,17 +114,21 @@ def run(args):
         dt_s=config["dt_s"],
         duration_s=args.duration,
         cpu_affinity=cpus,
-        subdivisions=args.subdivisions if pairs else None,
-        region_calls=calls,
+        subdivisions=args.subdivisions if pairs or direct else None,
+        ray_order=args.ray_order if direct else None,
+        region_calls=calls if pairs else None,
         cold_to_exit_s=elapsed,
         python_geometry_setup_s=prepared - start,
         exit_code=code,
-        unresolved_queries=len(errors),
+        unresolved_queries=len(errors) if pairs else None,
         first_unresolved=errors[:1],
         sector_counts={",".join(key): list(map(len, pair.caches)) for key, pair in pairs.items()},
     )
     trace = work / "response.csv"
     if code == 0:
+        if not pairs:
+            with (work / "response.stats.csv").open() as stream:
+                summary["unresolved_queries"] = int(next(csv.DictReader(stream))["unresolved_queries"])
         with trace.open() as f:
             rows = list(csv.DictReader(f))
         first, last = rows[0], rows[-1]
@@ -152,11 +165,12 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument(
         "--method",
-        choices=["cad-compiled", "cad-boundary", "cad-boundary-96", "mesh-p2-local"],
+        choices=["cad-compiled", "cad-boundary", "cad-boundary-96", "mesh-p2-local", "mesh-p2-rays"],
         required=True,
     )
     parser.add_argument("--duration", type=float, default=0.14)
     parser.add_argument("--subdivisions", type=int, default=5)
+    parser.add_argument("--ray-order", type=int, choices=range(1,33), default=1)
     parser.add_argument("--cores", type=int, default=4)
     args = parser.parse_args()
     if args.cores < 1 or args.subdivisions < 1:

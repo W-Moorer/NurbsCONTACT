@@ -231,6 +231,29 @@ std::size_t TriangleBvh::build(std::size_t begin, std::size_t end, std::size_t l
     return node;
 }
 
+std::vector<std::size_t> TriangleBvh::cylinder_faces(Vec center, double radius) const {
+    if (!std::isfinite(radius) || radius < 0 || !std::isfinite(center[0]) || !std::isfinite(center[1]))
+        throw std::invalid_argument("invalid cylinder");
+    const auto intersects = [&](const Box& box) {
+        const double dx = std::max({box.lo[0] - center[0], center[0] - box.hi[0], 0.0});
+        const double dy = std::max({box.lo[1] - center[1], center[1] - box.hi[1], 0.0});
+        return dx*dx + dy*dy <= radius*radius;
+    };
+    std::vector<std::size_t> faces;
+    const auto visit = [&](const auto& self, const Node& node) -> void {
+        if (!intersects(node.box)) return;
+        if (node.leaf()) {
+            for (auto i=node.begin; i<node.end; ++i)
+                if (intersects(triangle_boxes_[ids_[i]])) faces.push_back(ids_[i]);
+        } else {
+            self(self, nodes_[node.first]);
+            self(self, nodes_[node.second]);
+        }
+    };
+    visit(visit, nodes_.front());
+    return faces;
+}
+
 std::optional<PointPair> TriangleBvh::closest_within(const TriangleBvh& b, Pose placement, double cutoff,
                                                      TriangleHint* hint, TriangleStatistics& statistics) const {
     return closest_impl(b, placement, cutoff, hint, statistics);
