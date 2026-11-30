@@ -8,6 +8,8 @@ The source follows the Elsevier CAS single-column layout of the ICRL `CoFlexSim-
 
 The [AES manuscript outline on multi-region CAD contact dynamics](Trimmed-CAD-Contact-Outline.md) develops three contributions: reusable B-rep compilation, trim-aware contact-region discovery, and transfer of regional forces and moments to implicit dynamics. The two-stage reducer is the industrial validation case. The PDF includes the four [regional contact studies](../../results/aes/contact-research/four-studies.md) and the underlying residual-controlled benchmark. The [argument map](Manuscript-Argument.papergraph) describes the earlier residual-controlled draft. The [baseline workflow](../../wiki/RigidContactBackend.md#如何使用和更新四线程基线) documents how to reproduce and update the CPU controls.
 
+The rotating-support study measures how a transient off-centre force changes angular impulse in six-degree-of-freedom dynamics. It also exercises a conservative trim-aware event cover on imported rational STEP geometry and compares published patch CCD on the same load outputs. [Proof, controls and reproduction commands](../../results/aes/contact-research/rotating-events/README.md)
+
 ## Build
 
 From the repository root, run `python benchmarks/hht/paper.py results/hht` with XeLaTeX, BibTeX, and `latexmk` on `PATH`. The build uses the figures here and publishes the same PDF in this directory and at `docs/manuscript.pdf`. The template uses Times New Roman, Arial, and Consolas and the TeX Live STIX Two Math font.

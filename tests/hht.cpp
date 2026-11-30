@@ -3,6 +3,7 @@
 #include "nurbscontact/predictor_regions.hpp"
 #include "nurbscontact/contact_dynamics.hpp"
 #include "nurbscontact/free_rigid.hpp"
+#include "nurbscontact/free_pose_path.hpp"
 #include "nurbscontact/triangle_bvh.hpp"
 
 #include <iostream>
@@ -16,6 +17,37 @@ using namespace nc::dynamics;
 
 void require(bool condition, const char* message) {
     if (!condition) throw std::runtime_error(message);
+}
+
+void check_free_trial_enclosures() {
+    State a{}, b{};
+    a.time=.125; b.time=.625;
+    a.q={1.,-2.,.25,.9,.22,-.13,.1}; b.q={2.,1.,-.1,.7,.25,.16,-.2};
+    a.v={-.6,.07,1.,-.1,.25,.3,-.3}; b.v={.25,-.04,.1,.3,-.2,.15,.2};
+    const Vec com{.08,-.05,.12};
+    const auto path=enclose_free_trial(a,b,0,com);
+    const FreeRigidBody body{0,{1.,2.,3.},{0,0,0}};
+    for(int k=0;k<16;++k) {
+        const Interval time{a.time+.5*k/16.,a.time+.5*(k+1)/16.};
+        const auto f=path(time);
+        for(double tt:{time.lo,time.center(),time.hi}) {
+            double u=2*(tt-a.time); Vector q(7);
+            for(size_t j=0;j<7;++j) q[j]=(1+2*u)*(1-u)*(1-u)*a.q[j]+.5*u*(1-u)*(1-u)*a.v[j]+
+                u*u*(3-2*u)*b.q[j]+.5*u*u*(u-1)*b.v[j];
+            ContactBodyState world{};world.derivative.resize(7);
+            body.kinematics(q,com,world);
+            for(int j=0;j<3;++j) {
+                require(f.origin[j].contains(world.pose.origin[j]),"Hermite path lost COM offset");
+                Vec e{};e[j]=1.;const Vec axis=world.pose.rotate(e);
+                for(int m=0;m<3;++m) require(f.axes[j][m].contains(axis[m]),"Hermite path lost orientation");
+            }
+        }
+    }
+    a.q={0,0,0,1,0,0,0}; b.q={0,0,0,-1,0,0,0};
+    a.v=Vector(7); b.v=Vector(7);
+    bool rejected=false;
+    try { (void)enclose_free_trial(a,b); } catch(const std::domain_error&) { rejected=true; }
+    require(rejected,"accepted Hermite trial with zero quaternion");
 }
 
 void check_pair_load_scheduler() {
@@ -363,6 +395,7 @@ void check_triangle_bvh() {
 
 int main() {
     try {
+        check_free_trial_enclosures();
         check_pair_load_scheduler();
         check_oscillator();
         check_oscillator(0.);

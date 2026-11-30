@@ -1,0 +1,219 @@
+{
+  "STEP": {
+    "floor": {
+      "faces": 6,
+      "rational_faces": 0,
+      "compile_process_s": 0.43139810000138823
+    },
+    "secondary": {
+      "faces": 7,
+      "rational_faces": 4,
+      "compile_process_s": 0.4331668000013451
+    }
+  },
+  "reference_trial_events_s": [
+    0.0029424095293765916,
+    0.01715314682620037
+  ],
+  "paths": [
+    [
+      0.0,
+      0.014,
+      -0.008,
+      0.05225,
+      0.9950041652780258,
+      -0.09983341664682815,
+      -0.0,
+      -0.0,
+      0.11,
+      -0.08,
+      0.0,
+      0.9983341664682815,
+      9.950041652780259,
+      0.2839424872351655,
+      1.0770337338926337
+    ],
+    [
+      0.02,
+      0.016207100000000002,
+      -0.0096043,
+      0.05226457639549594,
+      0.9945162531592843,
+      0.09901271535586968,
+      0.008126939633616782,
+      0.02108291686741096,
+      0.11070999999999999,
+      -0.08043000000000002,
+      0.001457639549594568,
+      -1.0471253783424226,
+      9.934571547489526,
+      0.5287514761265125,
+      1.0312579528484624
+    ]
+  ],
+  "sweep": [
+    {
+      "lift_mm": 100,
+      "width_s": 0.001,
+      "budget": 50000,
+      "elapsed_process_s": 0.3435172000026796,
+      "boundary_event_excluded": true,
+      "time_resolved": true,
+      "budget_exhausted": false,
+      "full_time_s": [
+        0,
+        0.02
+      ],
+      "strata": [
+        126,
+        159
+      ],
+      "first_unvisited_pair": 20034,
+      "empty_or_separated": 20034,
+      "unknown": 0,
+      "visited": 20034,
+      "transverse": 0,
+      "plane_separated": 0,
+      "plane_transverse": 0,
+      "boxes": 0,
+      "time_union_s": [],
+      "covered_duration_s": 0
+    },
+    {
+      "lift_mm": 0,
+      "width_s": 0.001,
+      "budget": 15,
+      "elapsed_process_s": 0.05331480000313604,
+      "boundary_event_excluded": false,
+      "time_resolved": false,
+      "budget_exhausted": true,
+      "full_time_s": [
+        0,
+        0.02
+      ],
+      "strata": [
+        126,
+        159
+      ],
+      "first_unvisited_pair": 15,
+      "empty_or_separated": 15,
+      "unknown": 0,
+      "visited": 15,
+      "transverse": 0,
+      "plane_separated": 0,
+      "plane_transverse": 0,
+      "boxes": 0,
+      "time_union_s": [
+        [
+          0,
+          0.02
+        ]
+      ],
+      "covered_duration_s": 0.02
+    },
+    {
+      "lift_mm": 0,
+      "width_s": 0.001,
+      "budget": 30000,
+      "elapsed_process_s": 0.9861394000035943,
+      "boundary_event_excluded": false,
+      "time_resolved": true,
+      "budget_exhausted": false,
+      "full_time_s": [
+        0,
+        0.02
+      ],
+      "strata": [
+        126,
+        159
+      ],
+      "first_unvisited_pair": 20034,
+      "empty_or_separated": 21329,
+      "unknown": 0,
+      "visited": 23230,
+      "transverse": 29,
+      "plane_separated": 9,
+      "plane_transverse": 29,
+      "boxes": 274,
+      "time_union_s": [
+        [
+          0.00125,
+          0.018750000000000003
+        ]
+      ],
+      "covered_duration_s": 0.0175
+    },
+    {
+      "lift_mm": 0,
+      "width_s": 0.00025,
+      "budget": 100000,
+      "elapsed_process_s": 1.7660257999959867,
+      "boundary_event_excluded": false,
+      "time_resolved": true,
+      "budget_exhausted": false,
+      "full_time_s": [
+        0,
+        0.02
+      ],
+      "strata": [
+        126,
+        159
+      ],
+      "first_unvisited_pair": 20034,
+      "empty_or_separated": 22030,
+      "unknown": 0,
+      "visited": 25204,
+      "transverse": 204,
+      "plane_separated": 32,
+      "plane_transverse": 204,
+      "boxes": 385,
+      "time_union_s": [
+        [
+          0.0015625,
+          0.018437500000000002
+        ]
+      ],
+      "covered_duration_s": 0.016875
+    },
+    {
+      "lift_mm": 0,
+      "width_s": 6.25e-05,
+      "budget": 300000,
+      "elapsed_process_s": 2.6188974999968195,
+      "boundary_event_excluded": false,
+      "time_resolved": true,
+      "budget_exhausted": false,
+      "full_time_s": [
+        0,
+        0.02
+      ],
+      "strata": [
+        126,
+        159
+      ],
+      "first_unvisited_pair": 20034,
+      "empty_or_separated": 22412,
+      "unknown": 0,
+      "visited": 26948,
+      "transverse": 499,
+      "plane_separated": 162,
+      "plane_transverse": 499,
+      "boxes": 580,
+      "time_union_s": [
+        [
+          0.0026562499999999998,
+          0.005390625
+        ],
+        [
+          0.005625,
+          0.009492187500000002
+        ],
+        [
+          0.0148046875,
+          0.017421875000000003
+        ]
+      ],
+      "covered_duration_s": 0.009218750000000005
+    }
+  ]
+}
