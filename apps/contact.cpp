@@ -1509,9 +1509,9 @@ void simulate(const Path& scene,double deflection,double dt,double duration,unsi
             "mesh_pair_bvh_builds,mesh_pair_bvh_reuses,mesh_patch_builds,mesh_patch_reuses,mesh_parallel_batches,mesh_max_workers,"
             "cad_region_index_s,cad_region_select_s,cad_region_common_s,cad_region_extract_s,"
             "cad_patch_queries,cad_patch_batches,cad_patch_batch_s,cad_patch_broad_s,cad_patch_search_s,cad_patch_group_s,cad_patch_area_s,cad_window_builds,cad_window_reuses,cad_path_reuses,cad_skipped_area_nodes,cad_pressure_clipped,cad_pressure_full,cad_full_blocks,cad_partial_blocks,cad_shared_columns,"
-            "cad_depth_tests,cad_depth_excluded,cad_depth_refinements,cad_depth_accepted,cad_depth_empty_blocks,cad_depth_interior_blocks,cad_quadrature_rules,cad_quadrature_converged,cad_moment_cells,cad_moment_columns_saved,cad_quadrature_columns,"
+            "cad_depth_tests,cad_depth_excluded,cad_depth_refinements,cad_depth_accepted,cad_depth_empty_blocks,cad_depth_interior_blocks,cad_quadrature_rules,cad_quadrature_converged,"
             "cad_impulse_footprints,cad_impulse_spline_faces,cad_impulse_rational_faces,impulse_patch_accepts,impulse_patch_sites,impulse_patch_fallbacks,"
-            "impulse_patch_spin_rejects,impulse_patch_slip_rejects,impulse_patch_moment_rejects,impulse_patch_residual_rejects\n"
+            "impulse_patch_spin_rejects,impulse_patch_slip_rejects,impulse_patch_moment_rejects,impulse_patch_residual_rejects,cad_moment_cells,cad_moment_columns_saved,cad_quadrature_columns\n"
         <<(n || surface.impulse_law ? wall : replay_s)<<','<<setup_s<<','<<steps<<','<<stats.accepted_steps<<','<<stats.subdivisions<<','<<stats.evaluations
         <<','<<stats.maximum_residual<<','<<work.pairs<<','<<work.culled<<','<<work.rays<<','<<work.missing
         <<','<<work.mesh.triangles<<','<<work.closest_queries<<','<<work.unresolved_queries<<','<<work.native_nodes
@@ -1530,11 +1530,11 @@ void simulate(const Path& scene,double deflection,double dt,double duration,unsi
         <<','<<work.cad_patch_queries<<','<<work.cad_patch_batches<<','<<work.cad_patch_batch_s<<','<<work.cad_patch_broad_s
         <<','<<work.cad_patch_search_s<<','<<work.cad_patch_group_s<<','<<work.cad_patch_area_s<<','<<work.cad_window_builds<<','<<work.cad_window_reuses<<','<<work.cad_path_reuses<<','<<work.cad_skipped_area_nodes<<','<<work.cad_pressure_clipped<<','<<work.cad_pressure_full<<','<<work.cad_full_blocks<<','<<work.cad_partial_blocks<<','<<work.cad_shared_columns;
     for (auto value:work.cad_depth_counts) report<<','<<value;
-    report<<','<<work.cad_quadrature_rules<<','<<work.cad_quadrature_converged<<','<<work.cad_moment_cells<<','<<work.cad_moment_columns_saved<<','<<work.cad_quadrature_columns;
+    report<<','<<work.cad_quadrature_rules<<','<<work.cad_quadrature_converged;
     report<<','<<work.cad_impulse_footprints<<','<<work.cad_impulse_spline_faces<<','<<work.cad_impulse_rational_faces
           <<','<<work.impulse_patch_accepts<<','<<work.impulse_patch_sites<<','<<work.impulse_patch_fallbacks
           <<','<<work.impulse_patch_spin_rejects<<','<<work.impulse_patch_slip_rejects<<','<<work.impulse_patch_moment_rejects
-          <<','<<work.impulse_patch_residual_rejects;
+          <<','<<work.impulse_patch_residual_rejects<<','<<work.cad_moment_cells<<','<<work.cad_moment_columns_saved<<','<<work.cad_quadrature_columns;
     report<<'\n';
     if (!trace || !report) throw std::runtime_error("failed to write contact run");
 }
