@@ -260,36 +260,36 @@ struct Detection {
         double mag = length(n);
         return {j.p, mag ? scale(n, f.info.orientation / mag) : Vec{}, uv, mag};
     }
-    std::optional<Witness> find(Pair ids, std::vector<Proposal> &proposals, const Seed *prior,
-                                bool pose_local) const {
+    std::vector<Witness> find(Pair ids, std::vector<Proposal> &proposals, std::span<const Seed> prior,
+                              bool pose_local) const {
+        std::vector<Witness> found;
         double best = -infinity;
         Seed seed{};
-        if (prior) {
-            auto s = node(prior->side, ids[prior->side], prior->uv);
-            if (auto w = sample(ids, *prior, s, best))
-                return w;
-            seed = *prior;
+        for (const auto &old : prior) {
+            const double previous_best = best;
+            if (auto w = sample(ids, old, node(old.side, ids[old.side], old.uv), best))
+                found.push_back(*w);
+            if (best > previous_best)
+                seed = old;
         }
         std::sort(proposals.begin(), proposals.end(), [pose_local](const auto &a, const auto &b) {
             if (!pose_local || a.score != b.score) return a.score > b.score;
             return std::tie(a.side, a.site, a.tile) < std::tie(b.side, b.site, b.tile);
         });
-        std::vector<std::pair<int, int>> tried;
+        std::set<std::tuple<int, int, int>> tried;
         for (auto &p : proposals) {
-            std::pair k{p.side, p.site};
-            if (std::find(tried.begin(), tried.end(), k) != tried.end())
+            if (!tried.emplace(p.side, p.site, p.tile).second)
                 continue;
-            tried.push_back(k);
             const auto &s = bodies[p.side]->tiles[p.site].site;
             Seed trial{p.side, s.uv, p.tile};
             const double old = best;
             if (auto w = sample(ids, trial, s, best))
-                return w;
+                found.push_back(*w);
             if (best > old)
                 seed = trial;
         }
-        if (!std::isfinite(best))
-            return {};
+        if (!found.empty() || !std::isfinite(best))
+            return found;
         const auto &f = face(seed.side, ids[seed.side]);
         Param span{f.info.domain.u.width() / 12, f.info.domain.v.width() / 12};
         for (int k = 0; k < 10; ++k) {
@@ -308,7 +308,7 @@ struct Detection {
                 auto trial = seed;
                 trial.uv = uv;
                 if (auto w = sample(ids, trial, s, best))
-                    return w;
+                    return {*w};
                 if (best > old)
                     seed.uv = uv;
             }
@@ -425,6 +425,34 @@ struct Detection {
         q.centroid = add(q.centroid, scale(sub(point, scale(normal, .5 * depth)), vol));
     }
     using Groups = std::array<std::map<int, std::set<int>>, 2>;
+    // Usually a face pair belongs to exactly one component. Only ambiguous
+    // pairs need a geometric ownership check at a quadrature sample.
+    using Owner = std::pair<int, const Witness *>;
+    std::map<Pair, std::vector<Owner>> shared;
+    int component{};
+    bool owns(int side, int id, const NodeSample &s, const RayRoot &hit) const {
+        if (shared.empty()) return true;
+        const Pair pair = side ? Pair{hit.face, id} : Pair{id, hit.face};
+        auto entry = shared.find(pair);
+        if (entry == shared.end()) return true;
+        Vec p = sub(s.point, scale(s.normal, .5 * hit.t));
+        if (side) p = rel[1].point(p);
+        const auto &anchors = entry->second;
+        auto nearest = std::min_element(anchors.begin(), anchors.end(), [&](const Owner &a, const Owner &b) {
+            return squared(sub(p, a.second->point)) < squared(sub(p, b.second->point));
+        });
+        if (straight(p, nearest->second->point)) return nearest->first == component;
+        Witness w{};
+        w.faces = pair;
+        w.point = p;
+        w.exits[side] = {hit.t * .5, s.normal, s.uv, id};
+        w.exits[1-side] = hit;
+        for (const auto &[label, anchor] : anchors) {
+            std::vector<Vec> path;
+            if (connected(w, *anchor, 5, path)) return label == component;
+        }
+        throw UnresolvedContact("CAD quadrature sample could not be connected to a contact region");
+    }
     std::optional<Witness> resultant(const Integral &q, Vec &arm) const {
         double area = length(q.area);
         if (!(q.volume > 0 && area > 1e-18))
@@ -443,7 +471,7 @@ struct Detection {
             const std::set<int> *targets;
             BlockEntry *table;
             std::size_t block_id, offset;
-            int side;
+            int side, face;
         };
         std::vector<Job> jobs;
         std::size_t sites = 0;
@@ -458,7 +486,7 @@ struct Detection {
                     const auto &block = r.blocks[block_id];
                     if (!around.overlaps(block.box, reach))
                         continue;
-                    jobs.push_back({&r, &targets, &cached.blocks[block_id], block_id, sites, side});
+                    jobs.push_back({&r, &targets, &cached.blocks[block_id], block_id, sites, side, id});
                     sites += block.end - block.first;
                 }
             }
@@ -468,7 +496,7 @@ struct Detection {
         contact_tasks::ranges(jobs.size(), 2, [&](std::size_t first, std::size_t end) {
             std::vector<RayRoot> scratch;
             for (auto j = first; j < end; ++j) {
-                const auto &[rule, target_set, entry, block_id, offset, side] = jobs[j];
+                const auto &[rule, target_set, entry, block_id, offset, side, id] = jobs[j];
                 const auto &targets = *target_set;
                 const auto &r = *rule;
                 const auto &block = r.blocks[block_id];
@@ -500,7 +528,7 @@ struct Detection {
                                      [&](int t) { return face(1 - side, t).box.ray(p, d, reach, 1e-7); }))
                         continue;
                     auto root = solid.first(p, d, reach, candidates, scratch);
-                    if (root && targets.contains(root->face))
+                    if (root && targets.contains(root->face) && owns(side, id, s, *root))
                         depths[offset + (i - block.first)] = root->t;
                 }
             }
@@ -562,7 +590,7 @@ struct Detection {
                 return false;
             auto s = node(side, id, uv);
             auto hit = solid.first(rel[side].point(s.point), rel[side].direction(scale(s.normal, -1)), reach);
-            if (!hit || !targets.contains(hit->face))
+            if (!hit || !targets.contains(hit->face) || !owns(side, id, s, *hit))
                 return false;
             if (weight > 0) {
                 s.area *= weight;
@@ -632,7 +660,7 @@ struct Detection {
                         s.area *= r.u.width() * r.v.width() / (order * order);
                         auto h = bodies[1 - side]->first(rel[side].point(s.point),
                                                          rel[side].direction(scale(s.normal, -1)), reach);
-                        if (h && targets.contains(h->face))
+                        if (h && targets.contains(h->face) && owns(side, id, s, *h))
                             sum(q, side, s, h->t);
                     }
             }
@@ -644,7 +672,7 @@ class CompiledPair final : public RegionQuery {
     double reach_;
     std::optional<LoadQuadrature> integration_;
     mutable std::array<Rules, 2> rules_;
-    mutable std::map<Pair, Seed> previous_;
+    mutable std::map<Pair, std::vector<Seed>> previous_;
     mutable std::array<WindowCache, 2> windows_{};
     mutable std::map<std::pair<Pair, Pair>, std::vector<Vec>> paths_;
     mutable std::map<std::pair<Pair, Pair>, std::vector<Blocker>> blockers_;
@@ -696,26 +724,21 @@ class CompiledPair final : public RegionQuery {
         auto now = Clock::now();
         work.cad_patch_broad_s += std::chrono::duration<double>(now - tic).count();
         std::vector<Witness> found;
-        std::map<Pair, Seed> next;
         std::vector<Candidates::iterator> candidates;
         candidates.reserve(pairs.size());
         for (auto it = pairs.begin(); it != pairs.end(); ++it) candidates.push_back(it);
-        std::vector<std::optional<Witness>> confirmed(candidates.size());
+        std::vector<std::vector<Witness>> confirmed(candidates.size());
         const auto &previous = std::as_const(previous_);
         contact_tasks::ranges(candidates.size(), 2, [&](auto first, auto end) {
             for (auto i = first; i < end; ++i) {
                 auto &[ids, proposals] = *candidates[i];
                 const auto seed = previous.find(ids);
-                confirmed[i] = query.find(ids, proposals, seed == previous.end() ? nullptr : &seed->second,
-                                          pose_local);
+                const std::span<const Seed> prior = seed == previous.end() ? std::span<const Seed>{} : seed->second;
+                confirmed[i] = query.find(ids, proposals, prior, pose_local);
             }
         });
-        for (std::size_t i = 0; i < confirmed.size(); ++i) {
-            if (!confirmed[i]) continue;
-            found.push_back(*confirmed[i]);
-            if (!pose_local) next.emplace_hint(next.end(), candidates[i]->first, confirmed[i]->seed);
-        }
-        previous_ = std::move(next);
+        for (const auto &hits : confirmed)
+            found.insert(found.end(), hits.begin(), hits.end());
         const auto search = Clock::now();
         work.cad_patch_search_s += std::chrono::duration<double>(search - now).count();
         std::vector<int> labels(found.size());
@@ -761,14 +784,33 @@ class CompiledPair final : public RegionQuery {
         std::map<int, std::vector<Witness>> components;
         for (std::size_t k = 0; k < found.size(); ++k)
             components[labels[k]].push_back(found[k]);
+        previous_.clear();
+        std::map<Pair, int> first_owner;
+        for (const auto &[label, witnesses] : components) {
+            std::set<Pair> seen;
+            for (const auto &w : witnesses) {
+                if (!seen.insert(w.faces).second) continue;
+                if (!pose_local) previous_[w.faces].push_back(w.seed);
+                if (first_owner.emplace(w.faces, label).first->second != label)
+                    query.shared.try_emplace(w.faces);
+            }
+        }
+        if (!query.shared.empty())
+            for (const auto &[label, witnesses] : components)
+                for (const auto &w : witnesses)
+                    if (auto it = query.shared.find(w.faces); it != query.shared.end())
+                        it->second.emplace_back(label, &w);
         const auto grouped = Clock::now();
         work.cad_patch_group_s += std::chrono::duration<double>(grouped - search).count();
         std::vector<ContactRegion> result;
         for (auto &[label, witnesses] : components) {
+            query.component = label;
             if (groups) {
                 auto &faces = groups->emplace_back();
                 for (const auto &w : witnesses)
                     faces.push_back({w.faces[0] + 1, w.faces[1] + 1});
+                std::sort(faces.begin(), faces.end());
+                faces.erase(std::unique(faces.begin(), faces.end()), faces.end());
             }
             Detection::Groups faces;
             for (auto &w : witnesses)
@@ -819,6 +861,12 @@ class CompiledPair final : public RegionQuery {
                     throw UnresolvedContact(law.reference_order
                                                 ? "fixed CAD quadrature missed the contact region"
                                                 : "compiled CAD force/moment quadrature did not converge");
+            } else if (std::any_of(witnesses.begin(), witnesses.end(),
+                                   [&](const Witness &site) { return query.shared.contains(site.faces); })) {
+                // The complete face spans several islands. Integrate strips on
+                // this island's footprint so one coarse cell cannot move its load.
+                Detection::Windows windows;
+                w = query.local_integral(witnesses, faces, arm, 24, &windows);
             } else {
                 for (int order : {12, 24, 48, 96})
                     if ((w = query.integrate(faces, order, arm)))

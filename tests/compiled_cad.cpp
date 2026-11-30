@@ -15,16 +15,17 @@ IVec point(Vec x) {
     return {Interval{x[0]}, Interval{x[1]}, Interval{x[2]}};
 }
 
-PartFile box() {
+PartFile box(Vec half = {1, 1, 1}) {
     PartFile file;
     file.geometry.trims.emplace_back();
-    Rect domain{{-1, 1}, {-1, 1}};
     for (int axis = 0; axis < 3; ++axis)
         for (int sign : {-1, 1}) {
-            Vec center{}, x{}, y{}, lo{-1, -1, -1}, hi{1, 1, 1};
-            center[axis] = lo[axis] = hi[axis] = sign;
-            x[(axis + 1) % 3] = 1;
-            y[(axis + 2) % 3] = sign;
+            Vec center{}, x{}, y{}, lo = scale(half, -1), hi = half;
+            center[axis] = lo[axis] = hi[axis] = sign * half[axis];
+            const int u = (axis + 1) % 3, v = (axis + 2) % 3;
+            x[u] = 1;
+            y[v] = sign;
+            const Rect domain{{-half[u], half[u]}, {-half[v], half[v]}};
             file.faces.push_back({domain, lo, hi, 1e-7, 1, true});
             file.geometry.patches.push_back(
                 {Plane{point(center), point(x), point(y)}, domain, file.faces.size(), 0});
@@ -100,24 +101,69 @@ void split_and_swap() {
     }
     require(work.cad_quadrature_converged == 8, "split box missed quadrature convergence");
 }
-void trims() {
-    PartFile file;
-    Rect domain{{-2, 2}, {-2, 2}};
+TrimDomain square_annulus(double outer, double inner) {
     TrimDomain trim;
-    for (double r : {2., .5}) {
+    for (double r : {outer, inner}) {
         std::array<Vec, 4> pts{{{-r, -r, 0}, {r, -r, 0}, {r, r, 0}, {-r, r, 0}}};
         trim.loops.emplace_back();
         for (int i = 0; i < 4; ++i)
             trim.loops.back().push_back(
                 {BezierCurve{{homogeneous(point(pts[i])), homogeneous(point(pts[(i + 1) % 4]))}}, {}, {}, {}});
     }
-    file.geometry.trims.push_back(trim);
+    return trim;
+}
+void trims() {
+    PartFile file;
+    Rect domain{{-2, 2}, {-2, 2}};
+    file.geometry.trims.push_back(square_annulus(2., .5));
     file.faces.push_back({domain, {-2, -2, 0}, {2, 2, 0}, 1e-7, 1, false});
     file.geometry.patches.push_back({Plane{point({}), point({1, 0, 0}), point({0, 1, 0})}, domain, 1, 0});
     Solid part(std::move(file));
     require(!part.first({.2, .1, -.1}, {0, 0, 1}, 1), "a hole generated a material exit");
     auto hit = part.first({.8, .1, -.1}, {0, 0, 1}, 1);
     require(hit && std::abs(hit->t - .1) < 1e-12, "lost the face surrounding the hole");
+}
+void two_regions_on_one_face_pair() {
+    // A narrow bar rests across the opening of a square through-hole. Both
+    // disconnected contact rectangles use the same two planar CAD faces.
+    auto frame = box();
+    frame.geometry.trims.push_back(square_annulus(1., .4));
+    for (int id : {4, 5}) {
+        frame.geometry.patches[id].trim_id = 1;
+        frame.faces[id].rectangle = false;
+    }
+    auto bore = box({.4, .4, 1});
+    for (int id = 0; id < 4; ++id) {
+        auto info = bore.faces[id];
+        info.orientation = -1;
+        frame.faces.push_back(info);
+        auto patch = bore.geometry.patches[id];
+        patch.face_id = frame.faces.size();
+        frame.geometry.patches.push_back(patch);
+    }
+    auto a = std::make_shared<Solid>(std::move(frame), DiscoverySites::trim_boundary);
+    auto b = std::make_shared<Solid>(box({.8, .24, 1}), DiscoverySites::trim_boundary);
+    auto pair = region_query(a, b, .00012, LoadQuadrature{1e7, 1, .05, .001, 96, true});
+    dynamics::ContactWork work;
+    dynamics::ContactPose pose;
+    for (double shift : {0., .05, -.05, 0.}) {
+        pose.origin = {.001 * shift, 0, .0019};
+        GroupFaces faces;
+        auto regions = pair->with_faces({}, pose, work, faces);
+        require(regions.size() == 2 && faces[0] == faces[1] && faces[0].size() == 1,
+                "disjoint supports on the same CAD face pair must remain separate");
+        std::sort(regions.begin(), regions.end(), [](auto &l, auto &r) { return l.point[0] < r.point[0]; });
+        Vec moment{};
+        for (int i = 0; i < 2; ++i) {
+            const auto &r = regions[i];
+            const double center = (i ? .6 : -.6) + shift / 2.;
+            require(std::abs(1000 * r.point[0] - center) < .015, "quadrature mixed disjoint support areas");
+            const Vec f = scale(r.normal, .5e7 * r.depth_m);
+            require(length(sub(f, {0, 0, 500})) < 1e-6, "wrong load on one side of the through-hole");
+            moment = add(moment, add(cross3(r.point, f), scale(r.pressure_arm, length(f))));
+        }
+        require(std::abs(moment[1] + shift / 2.) < .01, "eccentric bar moment disagrees with analytic result");
+    }
 }
 void curved_roots() {
     const Rect domain{{0, 1}, {0, 1}};
@@ -155,6 +201,7 @@ int main() {
     try {
         overlap();
         split_and_swap();
+        two_regions_on_one_face_pair();
         trims();
         curved_roots();
     } catch (const std::exception &e) {

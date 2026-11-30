@@ -1,0 +1,529 @@
+{
+  "poses": {
+    "boundary": {
+      "rows": [
+        {
+          "stage": 1,
+          "step": 271,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 76.98162022320723,
+          "reference_Nm": 82.57015410190994
+        },
+        {
+          "stage": 1,
+          "step": 1891,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 85.44598191276515,
+          "reference_Nm": 90.95238695039319
+        },
+        {
+          "stage": 1,
+          "step": 5077,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 73.5124113431447,
+          "reference_Nm": 74.3524419157861
+        },
+        {
+          "stage": 1,
+          "step": 14653,
+          "regions": 1,
+          "reference_regions": 1,
+          "torque_Nm": 74.53704782299793,
+          "reference_Nm": 74.74271280835893
+        },
+        {
+          "stage": 1,
+          "step": 25171,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 53.74990924679314,
+          "reference_Nm": 56.364509696528756
+        },
+        {
+          "stage": 1,
+          "step": 34981,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 66.17843768000931,
+          "reference_Nm": 68.34163929798297
+        },
+        {
+          "stage": 2,
+          "step": 271,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 152.70275664353332,
+          "reference_Nm": 153.08414242570345
+        },
+        {
+          "stage": 2,
+          "step": 1891,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 186.31983988109135,
+          "reference_Nm": 204.2585481348067
+        },
+        {
+          "stage": 2,
+          "step": 5077,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 87.08802624361587,
+          "reference_Nm": 90.68769496053648
+        },
+        {
+          "stage": 2,
+          "step": 14653,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 110.0456468333789,
+          "reference_Nm": 109.69022678935883
+        },
+        {
+          "stage": 2,
+          "step": 25171,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 121.76629673555053,
+          "reference_Nm": 119.32410740096702
+        },
+        {
+          "stage": 2,
+          "step": 34981,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 132.13996116650827,
+          "reference_Nm": 154.62535119495462
+        }
+      ],
+      "pose_input_sha256": "c3869b6c0898ff162455fa6a7a6dbbd56a31cf31de3d19849e1d5943c0e87af1",
+      "reference_sha256": "726f76a257fa86da6acbd206ed8d576331e564d715ee6dfe3026f6887b77732b",
+      "rmse_Nm": 8.757850926626219
+    },
+    "independent": {
+      "rows": [
+        {
+          "stage": 1,
+          "step": 501,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 44.48461645359861,
+          "reference_Nm": 43.35766431471866
+        },
+        {
+          "stage": 1,
+          "step": 4001,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 48.74116639632342,
+          "reference_Nm": 46.67329262426749
+        },
+        {
+          "stage": 1,
+          "step": 14001,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 48.741016571769634,
+          "reference_Nm": 46.67329973759008
+        },
+        {
+          "stage": 1,
+          "step": 24001,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 48.741016765975004,
+          "reference_Nm": 46.67330014841423
+        },
+        {
+          "stage": 1,
+          "step": 34001,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 48.7410172511876,
+          "reference_Nm": 46.673301219720784
+        },
+        {
+          "stage": 1,
+          "step": 47001,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 46.88987620173322,
+          "reference_Nm": 44.56494728843413
+        },
+        {
+          "stage": 2,
+          "step": 501,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 91.53909413401526,
+          "reference_Nm": 93.58605301393584
+        },
+        {
+          "stage": 2,
+          "step": 4001,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 163.4086403718316,
+          "reference_Nm": 163.56309662905286
+        },
+        {
+          "stage": 2,
+          "step": 14001,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 163.40809706359926,
+          "reference_Nm": 163.56256333780058
+        },
+        {
+          "stage": 2,
+          "step": 24001,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 163.40809704682587,
+          "reference_Nm": 163.5625633287592
+        },
+        {
+          "stage": 2,
+          "step": 34001,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 163.4080970095098,
+          "reference_Nm": 163.56256332210992
+        },
+        {
+          "stage": 2,
+          "step": 47001,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 160.35656309781078,
+          "reference_Nm": 160.50181697246174
+        }
+      ],
+      "pose_input_sha256": "7b506ea52719abdd3ca95041aa3d22f0df64bd09cdd56bfb41a80f8889bf022a",
+      "reference_sha256": "2dcd1559c834aa2845c444b050cb48036a945acb1b618ce0e493560f4d65a0ce",
+      "rmse_Nm": 1.529824270939811
+    },
+    "stratified": {
+      "rows": [
+        {
+          "stage": 1,
+          "step": 2280,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 97.91695759544993,
+          "reference_Nm": 95.6646087509217
+        },
+        {
+          "stage": 1,
+          "step": 9268,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 61.108360291452506,
+          "reference_Nm": 65.4458916926852
+        },
+        {
+          "stage": 1,
+          "step": 22111,
+          "regions": 1,
+          "reference_regions": 1,
+          "torque_Nm": 62.940084891340746,
+          "reference_Nm": 69.21288727911647
+        },
+        {
+          "stage": 1,
+          "step": 30722,
+          "regions": 1,
+          "reference_regions": 1,
+          "torque_Nm": 58.23916817117199,
+          "reference_Nm": 62.35246733713953
+        },
+        {
+          "stage": 1,
+          "step": 38240,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 64.86531576952312,
+          "reference_Nm": 76.67023123383072
+        },
+        {
+          "stage": 1,
+          "step": 43147,
+          "regions": 2,
+          "reference_regions": 2,
+          "torque_Nm": 61.473170145250236,
+          "reference_Nm": 70.7485660018788
+        },
+        {
+          "stage": 2,
+          "step": 2280,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 171.77287130915425,
+          "reference_Nm": 171.01972697292814
+        },
+        {
+          "stage": 2,
+          "step": 9268,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 124.04931732471576,
+          "reference_Nm": 124.56204912115433
+        },
+        {
+          "stage": 2,
+          "step": 22111,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 158.27300961057546,
+          "reference_Nm": 166.62038961086085
+        },
+        {
+          "stage": 2,
+          "step": 30722,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 102.19628522594387,
+          "reference_Nm": 102.79183684910791
+        },
+        {
+          "stage": 2,
+          "step": 38240,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 138.17256355242634,
+          "reference_Nm": 138.1524864871551
+        },
+        {
+          "stage": 2,
+          "step": 43147,
+          "regions": 3,
+          "reference_regions": 3,
+          "torque_Nm": 117.45161192436196,
+          "reference_Nm": 117.82164695072926
+        }
+      ],
+      "pose_input_sha256": "afb0038280cedbf71116886350220206fd2d52360d04d8ec2f4733cc2a454b0d",
+      "reference_sha256": "63290b6adc3b896e1e45cb8c1dfdc9cd48e50909f660c10cb1c6085546f1abb5",
+      "rmse_Nm": 5.601669506466707
+    }
+  },
+  "execution_order": [
+    [
+      "cad",
+      "mesh"
+    ],
+    [
+      "mesh",
+      "cad"
+    ]
+  ],
+  "cycles": [
+    {
+      "reference_sha256": "a96b30a1c7daac7aab302a44f2d40b4241dcc83e5a6716684dddd7ec656c0500",
+      "samples": 1401,
+      "reference_peak_abs_torque_Nm": 509.32494922780234,
+      "reference_to_reference_torque_rms_Nm": 94.69336956824073,
+      "methods": {
+        "cad-boundary": {
+          "run": {
+            "method": "cad-boundary",
+            "scene_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+            "exe_sha256": "827d2b6ab4f5d7e04fa55ca04a6e63f01b1e964f5c7f53f318d536cc7c3abf86",
+            "assets": {
+              "reducer-1a": "da49161ea7cd13eb0bb003b4c24a6459a21aff0a1b87bff7c112d69318b460dc",
+              "reducer-1b": "67d74054f362f0b7b0d8d6f1bffb66ef565a4e2cb90fd28625150cda52210b48",
+              "reducer-2a": "c3c292c1a22baa70ceecf542be54486d252b61b0284d56e68253e59c1d6e0e31",
+              "reducer-2b": "ec870e7dccfa05a08176039ec056000c2fb7063b3b295cd41e15469bead56f4f"
+            },
+            "dt_s": 0.0001,
+            "duration_s": 0.14,
+            "cpu_affinity": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "subdivisions": null,
+            "ray_order": null,
+            "region_calls": null,
+            "cold_to_exit_s": 46.59458679999989,
+            "python_geometry_setup_s": 5.020000025979243e-05,
+            "exit_code": 0,
+            "unresolved_queries": 0,
+            "first_unresolved": [],
+            "sector_counts": {},
+            "steps": 1400,
+            "final_time_s": 0.1400000000000009,
+            "output_revolutions": 1.0496821827093732,
+            "final_output_speed_rad_s": 47.144114920045936,
+            "peak_normal_N": [
+              2852.1322139633558,
+              6970.545216035871
+            ],
+            "response_sha256": "89b03b93f373354b3aefd34dcf973ac87a211c956619c5bd2178d36a3d585226",
+            "last_progress_s": 0.1400000000000009
+          },
+          "native_setup_s": 14.6083837,
+          "native_wall_s": 31.3216487,
+          "subdivisions": 0,
+          "torque_rms_difference_Nm": 40.55754815440289,
+          "original_reference_torque_rms_difference_Nm": 89.231401917129,
+          "peak_abs_torque_Nm": 432.63084367488136,
+          "output_speed_rms_difference_rad_s": 0.4570387885129758
+        },
+        "mesh-p2-rays-n6-q2": {
+          "run": {
+            "method": "mesh-p2-rays",
+            "scene_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+            "exe_sha256": "827d2b6ab4f5d7e04fa55ca04a6e63f01b1e964f5c7f53f318d536cc7c3abf86",
+            "assets": {
+              "reducer-1a": "33e02f41c9ee37f5f898784f15d3bbff202a8fd8d627e516e3b2f4db742f6c23",
+              "reducer-1b": "bd5687010e22af93d2412262862785778f23c4cf709d143132a42214958936ef",
+              "reducer-2a": "47d8a78f71466598afc09efdb900886efd57efe715a91d7c105bc91eb70b8a7b",
+              "reducer-2b": "4e8a085704718d858c2b3cea4de6e504697d3997ab9ccb08abcad594859dacd6"
+            },
+            "dt_s": 0.0001,
+            "duration_s": 0.14,
+            "cpu_affinity": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "subdivisions": 6,
+            "ray_order": 2,
+            "region_calls": null,
+            "cold_to_exit_s": 59.59245340000052,
+            "python_geometry_setup_s": 3.370000013092067e-05,
+            "exit_code": 0,
+            "unresolved_queries": 2,
+            "first_unresolved": [],
+            "sector_counts": {},
+            "steps": 1400,
+            "final_time_s": 0.1400000000000009,
+            "output_revolutions": 1.0496863570634878,
+            "final_output_speed_rad_s": 47.10245233015526,
+            "peak_normal_N": [
+              2927.1347814628634,
+              6900.833315515745
+            ],
+            "response_sha256": "93f37b655a80259af4adf5ddc5655660cd02bdfe891925c2d13dbba0f9dc61d9",
+            "last_progress_s": 0.1400000000000009
+          },
+          "native_setup_s": 3.652669,
+          "native_wall_s": 55.6557494,
+          "subdivisions": 3,
+          "torque_rms_difference_Nm": 42.755360469445016,
+          "original_reference_torque_rms_difference_Nm": 92.08839659020393,
+          "peak_abs_torque_Nm": 428.0433366400239,
+          "output_speed_rms_difference_rad_s": 0.46131551127324955
+        }
+      }
+    },
+    {
+      "reference_sha256": "a96b30a1c7daac7aab302a44f2d40b4241dcc83e5a6716684dddd7ec656c0500",
+      "samples": 1401,
+      "reference_peak_abs_torque_Nm": 509.32494922780234,
+      "reference_to_reference_torque_rms_Nm": 94.69336956824073,
+      "methods": {
+        "cad-boundary": {
+          "run": {
+            "method": "cad-boundary",
+            "scene_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+            "exe_sha256": "827d2b6ab4f5d7e04fa55ca04a6e63f01b1e964f5c7f53f318d536cc7c3abf86",
+            "assets": {
+              "reducer-1a": "da49161ea7cd13eb0bb003b4c24a6459a21aff0a1b87bff7c112d69318b460dc",
+              "reducer-1b": "67d74054f362f0b7b0d8d6f1bffb66ef565a4e2cb90fd28625150cda52210b48",
+              "reducer-2a": "c3c292c1a22baa70ceecf542be54486d252b61b0284d56e68253e59c1d6e0e31",
+              "reducer-2b": "ec870e7dccfa05a08176039ec056000c2fb7063b3b295cd41e15469bead56f4f"
+            },
+            "dt_s": 0.0001,
+            "duration_s": 0.14,
+            "cpu_affinity": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "subdivisions": null,
+            "ray_order": null,
+            "region_calls": null,
+            "cold_to_exit_s": 37.78502690000096,
+            "python_geometry_setup_s": 2.350000067963265e-05,
+            "exit_code": 0,
+            "unresolved_queries": 0,
+            "first_unresolved": [],
+            "sector_counts": {},
+            "steps": 1400,
+            "final_time_s": 0.1400000000000009,
+            "output_revolutions": 1.0496821827093732,
+            "final_output_speed_rad_s": 47.144114920045936,
+            "peak_normal_N": [
+              2852.1322139633558,
+              6970.545216035871
+            ],
+            "response_sha256": "89b03b93f373354b3aefd34dcf973ac87a211c956619c5bd2178d36a3d585226",
+            "last_progress_s": 0.1400000000000009
+          },
+          "native_setup_s": 11.745178,
+          "native_wall_s": 25.5657419,
+          "subdivisions": 0,
+          "torque_rms_difference_Nm": 40.55754815440289,
+          "original_reference_torque_rms_difference_Nm": 89.231401917129,
+          "peak_abs_torque_Nm": 432.63084367488136,
+          "output_speed_rms_difference_rad_s": 0.4570387885129758
+        },
+        "mesh-p2-rays-n6-q2": {
+          "run": {
+            "method": "mesh-p2-rays",
+            "scene_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+            "exe_sha256": "827d2b6ab4f5d7e04fa55ca04a6e63f01b1e964f5c7f53f318d536cc7c3abf86",
+            "assets": {
+              "reducer-1a": "33e02f41c9ee37f5f898784f15d3bbff202a8fd8d627e516e3b2f4db742f6c23",
+              "reducer-1b": "bd5687010e22af93d2412262862785778f23c4cf709d143132a42214958936ef",
+              "reducer-2a": "47d8a78f71466598afc09efdb900886efd57efe715a91d7c105bc91eb70b8a7b",
+              "reducer-2b": "4e8a085704718d858c2b3cea4de6e504697d3997ab9ccb08abcad594859dacd6"
+            },
+            "dt_s": 0.0001,
+            "duration_s": 0.14,
+            "cpu_affinity": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "subdivisions": 6,
+            "ray_order": 2,
+            "region_calls": null,
+            "cold_to_exit_s": 57.65119340000092,
+            "python_geometry_setup_s": 6.190000021888409e-05,
+            "exit_code": 0,
+            "unresolved_queries": 2,
+            "first_unresolved": [],
+            "sector_counts": {},
+            "steps": 1400,
+            "final_time_s": 0.1400000000000009,
+            "output_revolutions": 1.0496863570634878,
+            "final_output_speed_rad_s": 47.10245233015526,
+            "peak_normal_N": [
+              2927.1347814628634,
+              6900.833315515745
+            ],
+            "response_sha256": "93f37b655a80259af4adf5ddc5655660cd02bdfe891925c2d13dbba0f9dc61d9",
+            "last_progress_s": 0.1400000000000009
+          },
+          "native_setup_s": 3.9523069,
+          "native_wall_s": 53.4585229,
+          "subdivisions": 3,
+          "torque_rms_difference_Nm": 42.755360469445016,
+          "original_reference_torque_rms_difference_Nm": 92.08839659020393,
+          "peak_abs_torque_Nm": 428.0433366400239,
+          "output_speed_rms_difference_rad_s": 0.46131551127324955
+        }
+      }
+    }
+  ]
+}

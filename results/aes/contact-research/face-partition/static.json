@@ -1,0 +1,1879 @@
+{
+  "stiffness_N_per_m": 1000000.0,
+  "prior_pose_executable_sha256": "6ca05c1b787e3fa2d610307c9c8680b96c67d97833d04458b8104587f342f853",
+  "updated_pose_executable_sha256": "1d2940a612f0ca1c3f52ea1851dee437f6212ed05dc704534902a31e1b9ad0be",
+  "compiler_sha256": "a317944ad87ff88e57d498e414cf3abaac9971ed9852dd29695f60cb6dd690f4",
+  "cadquery_ocp_version": "7.8.1.1.post1",
+  "quartic": {
+    "reference_regions": 2,
+    "reference_My_per_F_mm": 0,
+    "queries": [
+      {
+        "version": "before",
+        "trim_boundary": false,
+        "groups": [
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "regions": 1,
+        "centers_x_mm": [
+          -9.842972939833608
+        ],
+        "My_per_F_mm": 9.800593998202801
+      },
+      {
+        "version": "before",
+        "trim_boundary": true,
+        "groups": [
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "regions": 1,
+        "centers_x_mm": [
+          -9.842972939833606
+        ],
+        "My_per_F_mm": 9.800593998202805
+      },
+      {
+        "version": "after",
+        "trim_boundary": false,
+        "groups": [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "regions": 2,
+        "centers_x_mm": [
+          -9.91030829927539,
+          9.910308299275401
+        ],
+        "My_per_F_mm": 4.240573457234851e-15
+      },
+      {
+        "version": "after",
+        "trim_boundary": true,
+        "groups": [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "regions": 2,
+        "centers_x_mm": [
+          -9.91030829927539,
+          9.910308299275401
+        ],
+        "My_per_F_mm": 4.240573457234851e-15
+      }
+    ]
+  },
+  "prior_fixed96": [
+    {
+      "case": "single",
+      "split": false,
+      "faces": 6,
+      "reference_regions": 1,
+      "resolved": true,
+      "regions": 1,
+      "reference_force_N": [
+        0.0,
+        0.0,
+        75.0
+      ],
+      "reference_moment_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "force_N": [
+        -3.46482718237708e-19,
+        -2.0459804511936656e-16,
+        75.0
+      ],
+      "moment_Nm": [
+        -3.1931847312787178e-18,
+        -8.914307374819752e-17,
+        1.071930909547909e-21
+      ],
+      "centers_x_mm": [
+        -3.8125388514263224e-16
+      ]
+    },
+    {
+      "case": "single",
+      "split": true,
+      "faces": 10,
+      "reference_regions": 1,
+      "resolved": true,
+      "regions": 1,
+      "reference_force_N": [
+        0.0,
+        0.0,
+        75.0
+      ],
+      "reference_moment_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "force_N": [
+        -9.394496483930164e-17,
+        -2.0627234683178153e-16,
+        75.0
+      ],
+      "moment_Nm": [
+        -3.8975914694287066e-18,
+        -8.902453242672384e-17,
+        -8.48835145014408e-22
+      ],
+      "centers_x_mm": [
+        -1.9291751444530512e-16
+      ]
+    },
+    {
+      "case": "symmetric",
+      "split": false,
+      "faces": 6,
+      "reference_regions": 2,
+      "resolved": true,
+      "regions": 1,
+      "reference_force_N": [
+        0.0,
+        0.0,
+        75.0
+      ],
+      "reference_moment_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "force_N": [
+        -1.0736123869043293e-12,
+        0.0018784627291665672,
+        74.99999999960131
+      ],
+      "moment_Nm": [
+        0.0001878460957344559,
+        0.7499999999960247,
+        -1.8784627291662284e-05
+      ],
+      "centers_x_mm": [
+        -9.999999999997035
+      ]
+    },
+    {
+      "case": "symmetric",
+      "split": true,
+      "faces": 10,
+      "reference_regions": 2,
+      "resolved": true,
+      "regions": 2,
+      "reference_force_N": [
+        0.0,
+        0.0,
+        75.0
+      ],
+      "reference_moment_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "force_N": [
+        -3.2959746043559335e-16,
+        -1.5703618889628995e-16,
+        74.99999999106542
+      ],
+      "moment_Nm": [
+        -2.1273734601062515e-18,
+        -8.049116928532385e-15,
+        1.8195552625102404e-19
+      ],
+      "centers_x_mm": [
+        -10.000039558819266,
+        10.000039558820308
+      ]
+    },
+    {
+      "case": "right-loaded",
+      "split": false,
+      "faces": 6,
+      "reference_regions": 2,
+      "resolved": true,
+      "regions": 1,
+      "reference_force_N": [
+        0.0,
+        0.0,
+        82.5
+      ],
+      "reference_moment_Nm": [
+        0.0,
+        -0.07500000000000001,
+        0.0
+      ],
+      "force_N": [
+        7.465980501699521e-13,
+        0.0014845197426995602,
+        89.99999999703344
+      ],
+      "moment_Nm": [
+        0.0001484529848067761,
+        -0.8999999999703315,
+        1.4845197426993098e-05
+      ],
+      "centers_x_mm": [
+        9.999999999998009
+      ]
+    },
+    {
+      "case": "right-loaded",
+      "split": true,
+      "faces": 10,
+      "reference_regions": 2,
+      "resolved": true,
+      "regions": 2,
+      "reference_force_N": [
+        0.0,
+        0.0,
+        82.5
+      ],
+      "reference_moment_Nm": [
+        0.0,
+        -0.07500000000000001,
+        0.0
+      ],
+      "force_N": [
+        0.00046858498063165896,
+        -1.8355947039027039e-16,
+        82.49999999050682
+      ],
+      "moment_Nm": [
+        -1.6455249937682157e-18,
+        -0.07504686001812189,
+        -6.385155416854835e-20
+      ],
+      "centers_x_mm": [
+        -10.000039558819266,
+        9.9999523085506
+      ]
+    }
+  ],
+  "updated": {
+    "ordinary": [
+      {
+        "case": "single",
+        "split": false,
+        "rule": "ordinary",
+        "faces": 6,
+        "reference_regions": 1,
+        "resolved": true,
+        "regions": 1,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          0.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -5.17915037779614e-16,
+          -2.0266240608767504e-16,
+          75.0
+        ],
+        "moment_Nm": [
+          -1.4411548877345792e-18,
+          -6.341081506032145e-17,
+          -5.629511280213195e-21
+        ],
+        "centers_x_mm": [
+          1.918820496265446e-15
+        ]
+      },
+      {
+        "case": "single",
+        "split": true,
+        "rule": "ordinary",
+        "faces": 10,
+        "reference_regions": 1,
+        "resolved": true,
+        "regions": 1,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          0.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ],
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          2.0266240608767504e-16,
+          -6.755413536255834e-17,
+          75.0
+        ],
+        "moment_Nm": [
+          1.4411548877345762e-18,
+          -6.341081506032144e-17,
+          4.222133460159897e-21
+        ],
+        "centers_x_mm": [
+          1.8340746058127044e-15
+        ]
+      },
+      {
+        "case": "symmetric",
+        "split": false,
+        "rule": "ordinary",
+        "faces": 6,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -2.1112542653741318e-13,
+          -1.5734110586461813e-16,
+          74.99999999989504
+        ],
+        "moment_Nm": [
+          -5.376413996570395e-17,
+          6.106226635438361e-15,
+          -2.6269123761737767e-19
+        ],
+        "centers_x_mm": [
+          -9.999999999997035,
+          9.99999999999799
+        ]
+      },
+      {
+        "case": "symmetric",
+        "split": true,
+        "rule": "ordinary",
+        "faces": 10,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          4.7531423241764514e-15,
+          -1.8076488736459753e-16,
+          74.99913188182632
+        ],
+        "moment_Nm": [
+          -2.7627349949455507e-18,
+          -1.5376588891058418e-14,
+          1.2950320288815238e-19
+        ],
+        "centers_x_mm": [
+          -10.013244876044057,
+          10.013244876044837
+        ]
+      },
+      {
+        "case": "right-loaded",
+        "split": false,
+        "rule": "ordinary",
+        "faces": 6,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          -0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -2.1526367889108795e-05,
+          -1.9585915077745136e-16,
+          82.49999999989501
+        ],
+        "moment_Nm": [
+          -7.358113909208821e-17,
+          -0.07499784736329507,
+          -9.21521714147522e-19
+        ],
+        "centers_x_mm": [
+          -9.999999999997035,
+          9.999999921818219
+        ]
+      },
+      {
+        "case": "right-loaded",
+        "split": true,
+        "rule": "ordinary",
+        "faces": 10,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          -0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -0.01010733774179623,
+          -1.91553630787248e-16,
+          82.49756706126877
+        ],
+        "moment_Nm": [
+          -2.900844522067923e-18,
+          -0.07397448946861757,
+          8.665873726355469e-21
+        ],
+        "centers_x_mm": [
+          -10.013244876044057,
+          9.97180390628442
+        ]
+      },
+      {
+        "case": "left-loaded",
+        "split": false,
+        "rule": "ordinary",
+        "faces": 6,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          2.1526367541141155e-05,
+          -2.0066126605914857e-16,
+          82.49999999989501
+        ],
+        "moment_Nm": [
+          -7.887119845490192e-17,
+          0.07499784736329762,
+          3.436765608965244e-19
+        ],
+        "centers_x_mm": [
+          -9.99999992181728,
+          9.99999999999799
+        ]
+      },
+      {
+        "case": "left-loaded",
+        "split": true,
+        "rule": "ordinary",
+        "faces": 10,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          0.010107337741806582,
+          -1.9317210180821455e-16,
+          82.49756706126882
+        ],
+        "moment_Nm": [
+          -1.5194770245951291e-18,
+          0.07397448946858443,
+          1.2083732916188589e-19
+        ],
+        "centers_x_mm": [
+          -9.97180390628374,
+          10.013244876044837
+        ]
+      }
+    ],
+    "fixed96": [
+      {
+        "case": "single",
+        "split": false,
+        "rule": "fixed96",
+        "faces": 6,
+        "reference_regions": 1,
+        "resolved": true,
+        "regions": 1,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          0.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -3.46482718237708e-19,
+          -2.0459804511936656e-16,
+          75.0
+        ],
+        "moment_Nm": [
+          -3.1931847312787178e-18,
+          -8.914307374819752e-17,
+          1.071930909547909e-21
+        ],
+        "centers_x_mm": [
+          -3.8125388514263224e-16
+        ]
+      },
+      {
+        "case": "single",
+        "split": true,
+        "rule": "fixed96",
+        "faces": 10,
+        "reference_regions": 1,
+        "resolved": true,
+        "regions": 1,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          0.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ],
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -9.394496483930164e-17,
+          -2.0627234683178153e-16,
+          75.0
+        ],
+        "moment_Nm": [
+          -3.8975914694287066e-18,
+          -8.902453242672384e-17,
+          -8.48835145014408e-22
+        ],
+        "centers_x_mm": [
+          -1.9291751444530512e-16
+        ]
+      },
+      {
+        "case": "symmetric",
+        "split": false,
+        "rule": "fixed96",
+        "faces": 6,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          1.8800065670898647e-16,
+          -1.594986631908886e-16,
+          74.9999985797455
+        ],
+        "moment_Nm": [
+          -3.538559374027819e-18,
+          -1.3988810110276972e-14,
+          8.915510922849847e-20
+        ],
+        "centers_x_mm": [
+          -10.000534687759986,
+          10.000534687760977
+        ]
+      },
+      {
+        "case": "symmetric",
+        "split": true,
+        "rule": "fixed96",
+        "faces": 10,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -3.2959746043559335e-16,
+          -1.5703618889628995e-16,
+          74.99999999106542
+        ],
+        "moment_Nm": [
+          -2.1273734601062515e-18,
+          -8.049116928532385e-15,
+          1.8195552625102404e-19
+        ],
+        "centers_x_mm": [
+          -10.000039558819266,
+          10.000039558820308
+        ]
+      },
+      {
+        "case": "right-loaded",
+        "split": false,
+        "rule": "fixed96",
+        "faces": 6,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          -0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          0.00046632406078497585,
+          -1.933494032749613e-16,
+          82.49999859359052
+        ],
+        "moment_Nm": [
+          -3.766221883683196e-18,
+          -0.07504662934915063,
+          8.233770885927137e-22
+        ],
+        "centers_x_mm": [
+          -10.000534687759986,
+          10.000528844718438
+        ]
+      },
+      {
+        "case": "right-loaded",
+        "split": true,
+        "rule": "fixed96",
+        "faces": 10,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          -0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          0.00046858498063165896,
+          -1.8355947039027039e-16,
+          82.49999999050682
+        ],
+        "moment_Nm": [
+          -1.6455249937682157e-18,
+          -0.07504686001812189,
+          -6.385155416854835e-20
+        ],
+        "centers_x_mm": [
+          -10.000039558819266,
+          9.9999523085506
+        ]
+      },
+      {
+        "case": "left-loaded",
+        "split": false,
+        "rule": "fixed96",
+        "faces": 6,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -0.0004663240607846316,
+          -1.7721208222811521e-16,
+          82.49999859359052
+        ],
+        "moment_Nm": [
+          -2.7046540714748364e-18,
+          0.07504662934911932,
+          5.648331765736519e-19
+        ],
+        "centers_x_mm": [
+          -10.00052884471749,
+          10.000534687760977
+        ]
+      },
+      {
+        "case": "left-loaded",
+        "split": true,
+        "rule": "fixed96",
+        "faces": 10,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -0.00046858498063257967,
+          -1.686006375863584e-16,
+          82.49999999050678
+        ],
+        "moment_Nm": [
+          -1.2909627504171121e-18,
+          0.07504686001810307,
+          3.8435404687156416e-19
+        ],
+        "centers_x_mm": [
+          -9.999952308549636,
+          10.000039558820308
+        ]
+      }
+    ],
+    "adaptive": [
+      {
+        "case": "single",
+        "split": false,
+        "rule": "adaptive",
+        "faces": 6,
+        "reference_regions": 1,
+        "resolved": true,
+        "regions": 1,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          0.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -9.28938362516593e-16,
+          -3.2512842688080755e-16,
+          74.99999999999996
+        ],
+        "moment_Nm": [
+          8.917808280159294e-18,
+          -5.053424692090266e-17,
+          0.0
+        ],
+        "centers_x_mm": [
+          3.2995067727054634e-16
+        ]
+      },
+      {
+        "case": "single",
+        "split": true,
+        "rule": "adaptive",
+        "faces": 10,
+        "reference_regions": 1,
+        "resolved": true,
+        "regions": 1,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          0.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ],
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          1.9505558204292678e-16,
+          -2.4381947755365845e-16,
+          75.0
+        ],
+        "moment_Nm": [
+          6.241778625373658e-18,
+          -3.745067175224193e-17,
+          0.0
+        ],
+        "centers_x_mm": [
+          -2.1531851840542744e-15
+        ]
+      },
+      {
+        "case": "symmetric",
+        "split": false,
+        "rule": "adaptive",
+        "faces": 6,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -1.9080260751173593e-13,
+          -2.3108423908225956e-16,
+          74.99999999989504
+        ],
+        "moment_Nm": [
+          -4.3589784887937734e-17,
+          6.2727600891321345e-15,
+          -1.9459725396394006e-19
+        ],
+        "centers_x_mm": [
+          -9.999999999997039,
+          9.999999999997993
+        ]
+      },
+      {
+        "case": "symmetric",
+        "split": true,
+        "rule": "adaptive",
+        "faces": 10,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -1.507583120841094e-16,
+          -2.0674943506480422e-16,
+          74.99999999989032
+        ],
+        "moment_Nm": [
+          -4.358764560425052e-17,
+          -2.375877272697835e-14,
+          -1.945877035903761e-19
+        ],
+        "centers_x_mm": [
+          -10.000000705413475,
+          10.000000705414426
+        ]
+      },
+      {
+        "case": "right-loaded",
+        "split": false,
+        "rule": "adaptive",
+        "faces": 6,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          -0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -0.00015870070437337122,
+          -2.2652219507883006e-16,
+          82.49999999989399
+        ],
+        "moment_Nm": [
+          -7.251934379963064e-17,
+          -0.07498412992984738,
+          -9.891818922965306e-19
+        ],
+        "centers_x_mm": [
+          -9.999999999997039,
+          9.999999572866583
+        ]
+      },
+      {
+        "case": "right-loaded",
+        "split": true,
+        "rule": "adaptive",
+        "faces": 10,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          -0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -0.0002462162490671616,
+          -2.371626486632294e-16,
+          82.49999999989245
+        ],
+        "moment_Nm": [
+          -6.058410246685812e-17,
+          -0.07497686517733404,
+          -4.257494507282277e-19
+        ],
+        "centers_x_mm": [
+          -10.000000705413475,
+          9.999999777167702
+        ]
+      },
+      {
+        "case": "left-loaded",
+        "split": false,
+        "rule": "adaptive",
+        "faces": 6,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          0.0001587007040358049,
+          -2.8429247427362544e-16,
+          82.49999999989396
+        ],
+        "moment_Nm": [
+          -7.550313505584647e-17,
+          0.07498412992984926,
+          5.1485420806246085e-19
+        ],
+        "centers_x_mm": [
+          -9.999999572865644,
+          9.999999999997993
+        ]
+      },
+      {
+        "case": "left-loaded",
+        "split": true,
+        "rule": "adaptive",
+        "faces": 10,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          0.00024621624906714213,
+          -2.8429157935464694e-16,
+          82.49999999989244
+        ],
+        "moment_Nm": [
+          -5.760023480034241e-17,
+          0.07497686517726737,
+          1.3791588255926733e-19
+        ],
+        "centers_x_mm": [
+          -9.999999777166765,
+          10.000000705414426
+        ]
+      }
+    ],
+    "pose-adaptive": [
+      {
+        "case": "single",
+        "split": false,
+        "rule": "pose-adaptive",
+        "faces": 6,
+        "reference_regions": 1,
+        "resolved": true,
+        "regions": 1,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          0.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -9.28938362516593e-16,
+          -3.2512842688080755e-16,
+          74.99999999999996
+        ],
+        "moment_Nm": [
+          8.917808280159294e-18,
+          -5.053424692090266e-17,
+          0.0
+        ],
+        "centers_x_mm": [
+          3.2995067727054634e-16
+        ]
+      },
+      {
+        "case": "single",
+        "split": true,
+        "rule": "pose-adaptive",
+        "faces": 10,
+        "reference_regions": 1,
+        "resolved": true,
+        "regions": 1,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          0.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ],
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          1.9505558204292678e-16,
+          -2.4381947755365845e-16,
+          75.0
+        ],
+        "moment_Nm": [
+          6.241778625373658e-18,
+          -3.745067175224193e-17,
+          0.0
+        ],
+        "centers_x_mm": [
+          -2.1531851840542744e-15
+        ]
+      },
+      {
+        "case": "symmetric",
+        "split": false,
+        "rule": "pose-adaptive",
+        "faces": 6,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -1.9080260751173593e-13,
+          -2.3108423908225956e-16,
+          74.99999999989504
+        ],
+        "moment_Nm": [
+          -4.3589784887937734e-17,
+          6.2727600891321345e-15,
+          -1.9459725396394006e-19
+        ],
+        "centers_x_mm": [
+          -9.999999999997039,
+          9.999999999997993
+        ]
+      },
+      {
+        "case": "symmetric",
+        "split": true,
+        "rule": "pose-adaptive",
+        "faces": 10,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -1.507583120841094e-16,
+          -2.0674943506480422e-16,
+          74.99999999989032
+        ],
+        "moment_Nm": [
+          -4.358764560425052e-17,
+          -2.375877272697835e-14,
+          -1.945877035903761e-19
+        ],
+        "centers_x_mm": [
+          -10.000000705413475,
+          10.000000705414426
+        ]
+      },
+      {
+        "case": "right-loaded",
+        "split": false,
+        "rule": "pose-adaptive",
+        "faces": 6,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          -0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -0.00015870070437337122,
+          -2.2652219507883006e-16,
+          82.49999999989399
+        ],
+        "moment_Nm": [
+          -7.251934379963064e-17,
+          -0.07498412992984738,
+          -9.891818922965306e-19
+        ],
+        "centers_x_mm": [
+          -9.999999999997039,
+          9.999999572866583
+        ]
+      },
+      {
+        "case": "right-loaded",
+        "split": true,
+        "rule": "pose-adaptive",
+        "faces": 10,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          -0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          -0.0002462162490671616,
+          -2.371626486632294e-16,
+          82.49999999989245
+        ],
+        "moment_Nm": [
+          -6.058410246685812e-17,
+          -0.07497686517733404,
+          -4.257494507282277e-19
+        ],
+        "centers_x_mm": [
+          -10.000000705413475,
+          9.999999777167702
+        ]
+      },
+      {
+        "case": "left-loaded",
+        "split": false,
+        "rule": "pose-adaptive",
+        "faces": 6,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          0.0001587007040358049,
+          -2.8429247427362544e-16,
+          82.49999999989396
+        ],
+        "moment_Nm": [
+          -7.550313505584647e-17,
+          0.07498412992984926,
+          5.1485420806246085e-19
+        ],
+        "centers_x_mm": [
+          -9.999999572865644,
+          9.999999999997993
+        ]
+      },
+      {
+        "case": "left-loaded",
+        "split": true,
+        "rule": "pose-adaptive",
+        "faces": 10,
+        "reference_regions": 2,
+        "resolved": true,
+        "regions": 2,
+        "reference_force_N": [
+          0.0,
+          0.0,
+          82.5
+        ],
+        "reference_moment_Nm": [
+          0.0,
+          0.07500000000000001,
+          0.0
+        ],
+        "reference_centers_x_mm": [
+          -10.0,
+          10.0
+        ],
+        "group_faces": [
+          [
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              8,
+              5
+            ]
+          ]
+        ],
+        "force_N": [
+          0.00024621624906714213,
+          -2.8429157935464694e-16,
+          82.49999999989244
+        ],
+        "moment_Nm": [
+          -5.760023480034241e-17,
+          0.07497686517726737,
+          1.3791588255926733e-19
+        ],
+        "centers_x_mm": [
+          -9.999999777166765,
+          10.000000705414426
+        ]
+      }
+    ]
+  }
+}
