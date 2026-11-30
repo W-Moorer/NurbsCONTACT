@@ -1,4 +1,4 @@
-# Residual-Controlled CAD Contact Simulation of Rigid Mechanisms
+# Resolving Transient Support in Rigid-Body Contact on Trimmed CAD Surfaces
 
 [Manuscript PDF](Residual-Aware-CAD-Contact.pdf) · [LaTeX source](Residual-Aware-CAD-Contact.tex) · [Benchmark protocol](../../benchmarks/aes/protocol.md) · [Measured results](../../results/aes/)
 
@@ -6,9 +6,9 @@ The source follows the Elsevier CAS single-column layout of the ICRL `CoFlexSim-
 
 ## Research status
 
-The [AES manuscript outline on multi-region CAD contact dynamics](Trimmed-CAD-Contact-Outline.md) develops three contributions: reusable B-rep compilation, trim-aware contact-region discovery, and transfer of regional forces and moments to implicit dynamics. The two-stage reducer is the industrial validation case. The PDF includes the four [regional contact studies](../../results/aes/contact-research/four-studies.md) and the underlying residual-controlled benchmark. The [argument map](Manuscript-Argument.papergraph) describes the earlier residual-controlled draft. The [baseline workflow](../../wiki/RigidContactBackend.md#如何使用和更新四线程基线) documents how to reproduce and update the CPU controls.
+The paper develops a conservative test for changes in overlap topology on trimmed CAD solids. For convex paraboloidal pads against a covering plane, a second result eliminates the surface coordinates from the support decision. The free-body experiment measures the angular impulse lost when a support appears and disappears within a step. The single-axis rotor compares the cost of the scalar reduction, a general CAD search and localized patch CCD at the same peak-moment error threshold. [Proof, controls and reproduction commands](../../results/aes/contact-research/rotating-events/README.md)
 
-The rotating-support study measures how a transient off-centre force changes angular impulse in six-degree-of-freedom dynamics. It also exercises a conservative trim-aware event cover on imported rational STEP geometry and compares published patch CCD on the same load outputs. [Proof, controls and reproduction commands](../../results/aes/contact-research/rotating-events/README.md)
+The reducer, cam and rail studies document the underlying contact backend and its engineering applications. The earlier outline and argument map record the development of that backend. [Backend outline](Trimmed-CAD-Contact-Outline.md) · [Regional studies](../../results/aes/contact-research/four-studies.md) · [Earlier argument map](Manuscript-Argument.papergraph) · [CPU baseline workflow](../../wiki/RigidContactBackend.md#如何使用和更新四线程基线)
 
 ## Build
 

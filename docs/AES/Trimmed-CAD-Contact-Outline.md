@@ -1,10 +1,12 @@
 # Multi-region contact dynamics on precompiled, trimmed CAD solids
 
-**Manuscript outline for *Advances in Engineering Software* · Research article**
+**Backend research outline for *Advances in Engineering Software***
+
+The current manuscript develops two contributions. A geometric condition gives a conservative time cover for changes of overlap topology on trimmed solids. A scalar reduction for selected pad–plane geometries removes the search over surface coordinates and is timed at a common rotor moment tolerance. The outline below records the backend design and supporting studies that led to these claims. [Current manuscript](../manuscript.pdf) · [Derivation and matched comparisons](rotating-support-results.tex)
 
 **Engineering question.** In an assembly of $N$ moving rigid bodies, which surface regions carry load at a given configuration, and how accurately and efficiently can their forces and moments be transferred to the bodies? Each distinct CAD part supplies its oriented faces and trim loops in material coordinates. The scene declares the body pairs eligible for contact. At each trial configuration the backend queries those pairs, then assembles the loads from their active regions into the same system equations. A change in support location can tilt a body, move a follower or alter transmitted shaft torque. [Scene and pair definitions](../../apps/contact.cpp) · [System force assembly](../../src/contact_dynamics.cpp) · [Journal scope](https://shop.elsevier.com/journals/advances-in-engineering-software/0965-9978)
 
-## Working abstract
+## Earlier backend abstract
 
 Several body pairs in a mechanical assembly can carry load simultaneously. On each pair a load-bearing region can cross CAD face boundaries, while a single face pair can support several disconnected regions. We present a multibody contact backend that compiles the oriented surfaces and trim curves of each STEP part into a reusable geometric model. At a trial system configuration, searches from face interiors and trim boundaries identify positive penetration, and connectivity tests group the samples into load-bearing regions. The backend integrates the oriented area and its first moment on each region and assembles the corresponding normal loads into the implicit equations of motion. An eccentric two-pad support reproduces the reversal of moment at constant total force under equivalent CAD face partitions. In a two-stage reducer, boundary search recovered a third region at one helical gear pose and reduced the shaft-torque discrepancy against source-solid intersection from 35.82 to 2.05 N·m. With configurations selected for comparable fixed-pose torque error, the revised CAD backend reduced wall time by 21.8–34.5% in two runs with reversed execution order over approximately one output-shaft revolution relative to a locally queried, subdivided quadratic mesh.
 
@@ -53,7 +55,7 @@ A new support can appear and disappear within one accepted time step while anoth
 
 A manufactured check gives a closed-form target. Consider two existing regions with constant shared moment $T_0=90$ N·m, and a third whose penetration on a prescribed path is $d(t)=[\delta-c(t-t_*)^2]_+$. Set $\delta=2$ µm, $c=2$ m/s², stiffness $k=10^6$ N/m and signed lever arm $e=0.05$ m. The third region lasts $2s=2\sqrt{\delta/c}=2$ ms. Its full-stiffness angular impulse is $J=4ke\delta s/3$. The change relative to omitting the event under the shared-stiffness law is $(J-2sT_0)/3=-0.05995556$ N·m·s. The limit of the instantaneous moment change just inside either endpoint is −30 N·m. Peak moment and angular impulse therefore require separate checks. This is an analytical target on a prescribed trajectory. Related square-root and three-halves laws at grazing contacts have established precedents. [Grazing analysis](https://doi.org/10.1016/S0167-2789(01)00349-9)
 
-## Manuscript structure
+## Earlier manuscript structure
 
 | Section | Argument | Principal evidence or illustration |
 | --- | --- | --- |
