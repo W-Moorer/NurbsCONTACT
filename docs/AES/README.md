@@ -6,7 +6,7 @@ The source follows the Elsevier CAS single-column layout of the ICRL `CoFlexSim-
 
 ## Research status
 
-The [AES manuscript outline on torque from trimmed CAD surfaces](Trimmed-CAD-Contact-Outline.md) defines the working title, abstract, contributions, section order and evidence for the reducer study. The PDF and [argument map](Manuscript-Argument.papergraph) describe the earlier residual-controlled draft. The [baseline workflow](../../wiki/RigidContactBackend.md#如何使用和更新四线程基线) documents how to reproduce and update the CPU controls.
+The [AES manuscript outline on multi-region CAD contact dynamics](Trimmed-CAD-Contact-Outline.md) develops three contributions: reusable B-rep compilation, trim-aware contact-region discovery, and transfer of regional forces and moments to implicit dynamics. The two-stage reducer is the industrial validation case. The PDF and [argument map](Manuscript-Argument.papergraph) describe the earlier residual-controlled draft. The [baseline workflow](../../wiki/RigidContactBackend.md#如何使用和更新四线程基线) documents how to reproduce and update the CPU controls.
 
 ## Build
 
