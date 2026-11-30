@@ -6,7 +6,7 @@ The source follows the Elsevier CAS single-column layout of the ICRL `CoFlexSim-
 
 ## Research status
 
-The project has a frozen CPU baseline for CAD and mesh contact. The research contribution is still open. The [argument map](Manuscript-Argument.papergraph) records claims and evidence from the existing draft. Use the [baseline workflow](../../wiki/RigidContactBackend.md#如何使用和更新四线程基线) to reproduce the controls, evaluate a candidate against an independent reference, and record the evidence for changing the baseline.
+The [AES manuscript outline on torque from trimmed CAD surfaces](Trimmed-CAD-Contact-Outline.md) defines the working title, abstract, contributions, section order and evidence for the reducer study. The PDF and [argument map](Manuscript-Argument.papergraph) describe the earlier residual-controlled draft. The [baseline workflow](../../wiki/RigidContactBackend.md#如何使用和更新四线程基线) documents how to reproduce and update the CPU controls.
 
 ## Build
 
