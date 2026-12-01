@@ -135,7 +135,7 @@ def model(case):
     return "!== RecurDyn 2023 commercial shuttle ==\n!\n" + "\n".join(parts)
 
 
-def native(exe, work, stem, rmd, duration, step):
+def native(exe, work, stem, rmd, duration, step, *, timeout=75):
     (work / (stem + ".rmd")).write_text(rmd, encoding="utf-8")
     (work / (stem + ".rss")).write_text(
         f"SIM/DYN, END={duration:.12g}, STEP={round(duration/step)}\nSTOP\n", encoding="ascii"
@@ -146,7 +146,7 @@ def native(exe, work, stem, rmd, duration, step):
         cwd=work,
         input=b"\n",
         capture_output=True,
-        timeout=75,
+        timeout=timeout,
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     message = work / (stem + ".msg")

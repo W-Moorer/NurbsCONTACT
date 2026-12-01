@@ -1,0 +1,423 @@
+{
+  "beam": {
+    "NurbsCONTACT": {
+      "unit": "us",
+      "rmse": 6.560304574739083,
+      "mae": 6.5009109409333306
+    },
+    "MuJoCo": {
+      "unit": "us",
+      "rmse": 7.129355591498231,
+      "mae": 6.035041247844443
+    },
+    "Drake": {
+      "unit": "us",
+      "rmse": 7.109298252329919,
+      "mae": 6.03275151857037
+    },
+    "RecurDyn": {
+      "unit": "us",
+      "rmse": 6.582010186799117,
+      "mae": 6.522830316474072
+    }
+  },
+  "panda": {
+    "NurbsCONTACT": {
+      "unit": "mm/s",
+      "rmse": 4.536978638441611,
+      "mae": 3.6481859992194776
+    },
+    "MuJoCo": {
+      "unit": "mm/s",
+      "rmse": 4.526301198866008,
+      "mae": 3.643215387072125
+    },
+    "Drake": {
+      "unit": "mm/s",
+      "rmse": 4.533757067021279,
+      "mae": 3.6466958239211253
+    },
+    "RecurDyn": {
+      "unit": "mm/s",
+      "rmse": 4.551145622256552,
+      "mae": 3.6509998679652798
+    }
+  },
+  "panda_controls": {
+    "RecurDyn_same_damper": 13.693003056620475,
+    "constant_e": 4.538837916262713
+  },
+  "gauge": {
+    "metal": {
+      "NurbsCONTACT": 4.400722151408853,
+      "MuJoCo": 4.367578172111757,
+      "Drake": 4.3363173462350035,
+      "RecurDyn": 4.400790254115582
+    },
+    "plastic": {
+      "NurbsCONTACT": 3.9697095582886432,
+      "MuJoCo": 3.9144526005723255,
+      "Drake": 3.888257877297393,
+      "RecurDyn": 3.96977786676189
+    },
+    "wood": {
+      "NurbsCONTACT": 3.7337607082948385,
+      "MuJoCo": 3.6815413492266043,
+      "Drake": 3.652904680846897,
+      "RecurDyn": 3.7338476895172885
+    },
+    "all": {
+      "NurbsCONTACT": 4.026412820874459,
+      "MuJoCo": 3.9792273558306492,
+      "Drake": 3.9505882095330547,
+      "RecurDyn": 4.026487429586496
+    }
+  },
+  "nasa": {
+    "a": {
+      "NurbsCONTACT": {
+        "unit": "N",
+        "rmse": 64.26118649996731,
+        "mae": 49.47692007226001
+      },
+      "MuJoCo": {
+        "unit": "N",
+        "rmse": 170.9135775542194,
+        "mae": 120.69556200128572
+      },
+      "Drake": {
+        "unit": "N",
+        "rmse": 251.23404293045485,
+        "mae": 188.95835132186133
+      },
+      "RecurDyn": {
+        "unit": "N",
+        "rmse": 58.266661731791274,
+        "mae": 47.36380069691114
+      }
+    },
+    "b": {
+      "NurbsCONTACT": {
+        "unit": "N",
+        "rmse": 207.23597447540334,
+        "mae": 165.65059538053998
+      },
+      "MuJoCo": {
+        "unit": "N",
+        "rmse": 271.4392928964572,
+        "mae": 184.84766263878328
+      },
+      "Drake": {
+        "unit": "N",
+        "rmse": 224.2955880947158,
+        "mae": 171.72619460157333
+      },
+      "RecurDyn": {
+        "unit": "N",
+        "rmse": 186.71905674662258,
+        "mae": 139.2052230651533
+      }
+    },
+    "c": {
+      "NurbsCONTACT": {
+        "unit": "N",
+        "rmse": 180.07891442916272,
+        "mae": 156.61426750462815
+      },
+      "MuJoCo": {
+        "unit": "N",
+        "rmse": 536.1741126515356,
+        "mae": 424.54555229294783
+      },
+      "Drake": {
+        "unit": "N",
+        "rmse": 532.2314806382105,
+        "mae": 384.8736806646326
+      },
+      "RecurDyn": {
+        "unit": "N",
+        "rmse": 174.1242733243242,
+        "mae": 152.87531047501562
+      }
+    },
+    "d": {
+      "NurbsCONTACT": {
+        "unit": "N",
+        "rmse": 83.47874360364811,
+        "mae": 68.83170648917776
+      },
+      "MuJoCo": {
+        "unit": "N",
+        "rmse": 595.4829543169628,
+        "mae": 491.0562914646777
+      },
+      "Drake": {
+        "unit": "N",
+        "rmse": 630.1055956289538,
+        "mae": 524.2960919023966
+      },
+      "RecurDyn": {
+        "unit": "N",
+        "rmse": 76.48752183460007,
+        "mae": 58.56559670919445
+      }
+    }
+  },
+  "nasa_b_half_step": {
+    "NurbsCONTACT": {
+      "unit": "N",
+      "rmse": 207.3175196145736,
+      "mae": 165.75976124449335
+    },
+    "MuJoCo": {
+      "unit": "N",
+      "rmse": 273.1158237748844,
+      "mae": 186.44562328370662
+    },
+    "Drake": {
+      "unit": "N",
+      "rmse": 265.13266487532167,
+      "mae": 193.148086908515
+    },
+    "RecurDyn": {
+      "unit": "N",
+      "rmse": 203.62104962623314,
+      "mae": 161.04109896269966
+    }
+  },
+  "nasa_b_waveform_change_N": {
+    "NurbsCONTACT": 0.30994868759228605,
+    "MuJoCo": 5.281757505070553,
+    "Drake": 80.34853494430928,
+    "RecurDyn": 70.44392001972089
+  },
+  "push": {
+    "normal": {
+      "NurbsCONTACT": {
+        "planar_rmse_mm": 1.9773243573906627,
+        "yaw_rmse_deg": 1.6944154528933886,
+        "force_rmse_N": 0.8696016663572721
+      },
+      "MuJoCo": {
+        "planar_rmse_mm": 5.255175028770999,
+        "yaw_rmse_deg": 16.821331686828685,
+        "force_rmse_N": 2.8079018952868484
+      },
+      "Drake": {
+        "planar_rmse_mm": 1.3623208107438762,
+        "yaw_rmse_deg": 5.939076821958726,
+        "force_rmse_N": 1.3600000927872293
+      },
+      "RecurDyn": {
+        "planar_rmse_mm": 5.239832568439756,
+        "yaw_rmse_deg": 17.2943185871035,
+        "force_rmse_N": 1.1868595701886173
+      }
+    },
+    "oblique": {
+      "NurbsCONTACT": {
+        "planar_rmse_mm": 0.5679839886445395,
+        "yaw_rmse_deg": 1.2824859603789485,
+        "force_rmse_N": 2.0977623335362408
+      },
+      "MuJoCo": {
+        "planar_rmse_mm": 0.7176272251621404,
+        "yaw_rmse_deg": 2.4232428289411017,
+        "force_rmse_N": 2.6637690242036296
+      },
+      "Drake": {
+        "planar_rmse_mm": 1.490126459816757,
+        "yaw_rmse_deg": 6.405376918408777,
+        "force_rmse_N": 3.3499433252912465
+      },
+      "RecurDyn": {
+        "planar_rmse_mm": 1.7808661858458976,
+        "yaw_rmse_deg": 3.90270848610901,
+        "force_rmse_N": 2.534812007336511
+      }
+    },
+    "grazing": {
+      "NurbsCONTACT": {
+        "planar_rmse_mm": 0.5742256228723287,
+        "yaw_rmse_deg": 1.302547070978021,
+        "force_rmse_N": 1.8748226396207424
+      },
+      "MuJoCo": {
+        "planar_rmse_mm": 2.693866413173632,
+        "yaw_rmse_deg": 8.419624006324115,
+        "force_rmse_N": 2.7785294642179004
+      },
+      "Drake": {
+        "planar_rmse_mm": 2.424755178991195,
+        "yaw_rmse_deg": 4.525816369050689,
+        "force_rmse_N": 2.713941395757511
+      },
+      "RecurDyn": {
+        "planar_rmse_mm": 3.072529846589293,
+        "yaw_rmse_deg": 9.707693504981986,
+        "force_rmse_N": 2.685235526989032
+      }
+    }
+  },
+  "push_equal_support": {
+    "normal": {
+      "NurbsCONTACT": {
+        "planar_rmse_mm": 1.9773243573906627,
+        "yaw_rmse_deg": 1.6944154528933886,
+        "force_rmse_N": 0.8696016663572721
+      },
+      "MuJoCo": {
+        "planar_rmse_mm": 0.792098265410916,
+        "yaw_rmse_deg": 1.0205114485835376,
+        "force_rmse_N": 1.5470547840045705
+      },
+      "Drake": {
+        "planar_rmse_mm": 1.979126049299668,
+        "yaw_rmse_deg": 1.7631402766401933,
+        "force_rmse_N": 0.7045509216772193
+      },
+      "RecurDyn": {
+        "planar_rmse_mm": 1.8553058282786399,
+        "yaw_rmse_deg": 1.4219891672842333,
+        "force_rmse_N": 1.7792576940496685
+      }
+    },
+    "oblique": {
+      "NurbsCONTACT": {
+        "planar_rmse_mm": 0.5679839886445395,
+        "yaw_rmse_deg": 1.2824859603789485,
+        "force_rmse_N": 2.0977623335362408
+      },
+      "MuJoCo": {
+        "planar_rmse_mm": 0.639500215555627,
+        "yaw_rmse_deg": 1.7599755253915763,
+        "force_rmse_N": 2.661724096500359
+      },
+      "Drake": {
+        "planar_rmse_mm": 0.529226311362533,
+        "yaw_rmse_deg": 1.2647111952534513,
+        "force_rmse_N": 1.9774945194496094
+      },
+      "RecurDyn": {
+        "planar_rmse_mm": 0.5623863313180515,
+        "yaw_rmse_deg": 1.2704651838328171,
+        "force_rmse_N": 2.011778979585649
+      }
+    },
+    "grazing": {
+      "NurbsCONTACT": {
+        "planar_rmse_mm": 0.5742256228723287,
+        "yaw_rmse_deg": 1.302547070978021,
+        "force_rmse_N": 1.8748226396207424
+      },
+      "MuJoCo": {
+        "planar_rmse_mm": 0.9022355304060297,
+        "yaw_rmse_deg": 0.3517892619643116,
+        "force_rmse_N": 1.9954950218521228
+      },
+      "Drake": {
+        "planar_rmse_mm": 0.5368192688583695,
+        "yaw_rmse_deg": 1.3297534230824486,
+        "force_rmse_N": 1.7853011627115452
+      },
+      "RecurDyn": {
+        "planar_rmse_mm": 0.5448288445718995,
+        "yaw_rmse_deg": 1.3126337793564553,
+        "force_rmse_N": 1.806868385641183
+      }
+    }
+  },
+  "gb2": {
+    "holdout": {
+      "gb2-0": {
+        "NurbsCONTACT": {
+          "unit": "percentage points",
+          "rmse": 1.8572092955848563,
+          "mae": 1.6837839519808322
+        },
+        "MuJoCo": {
+          "unit": "percentage points",
+          "rmse": 1.8571731569459944,
+          "mae": 1.683757675357499
+        },
+        "Drake": {
+          "unit": "percentage points",
+          "rmse": 1.834326538493777,
+          "mae": 1.6613090949095823
+        },
+        "RecurDyn": {
+          "unit": "percentage points",
+          "rmse": 1.8576455422576013,
+          "mae": 1.684214096580207
+        }
+      },
+      "gb2-2": {
+        "NurbsCONTACT": {
+          "unit": "percentage points",
+          "rmse": 0.21370756724232198,
+          "mae": 0.17037433423379097
+        },
+        "MuJoCo": {
+          "unit": "percentage points",
+          "rmse": 0.213672818521575,
+          "mae": 0.17033065264775052
+        },
+        "Drake": {
+          "unit": "percentage points",
+          "rmse": 0.2532246242225943,
+          "mae": 0.2069765763772707
+        },
+        "RecurDyn": {
+          "unit": "percentage points",
+          "rmse": 0.21388145109713594,
+          "mae": 0.17058243302535528
+        }
+      },
+      "gb2-3": {
+        "NurbsCONTACT": {
+          "unit": "percentage points",
+          "rmse": 0.3467969464475389,
+          "mae": 0.2844565404672072
+        },
+        "MuJoCo": {
+          "unit": "percentage points",
+          "rmse": 0.34672481896481055,
+          "mae": 0.28440421637297825
+        },
+        "Drake": {
+          "unit": "percentage points",
+          "rmse": 0.36338919188678864,
+          "mae": 0.2798581571658965
+        },
+        "RecurDyn": {
+          "unit": "percentage points",
+          "rmse": 0.34714247091213335,
+          "mae": 0.28457619412477086
+        }
+      }
+    },
+    "pooled": {
+      "NurbsCONTACT": {
+        "unit": "percentage points",
+        "rmse": 1.0977500343837792,
+        "mae": 0.7128716088939435
+      },
+      "MuJoCo": {
+        "unit": "percentage points",
+        "rmse": 1.0977198046165038,
+        "mae": 0.7128308481260759
+      },
+      "Drake": {
+        "unit": "percentage points",
+        "rmse": 1.0894843221933592,
+        "mae": 0.7160479428175832
+      },
+      "RecurDyn": {
+        "unit": "percentage points",
+        "rmse": 1.098043734846042,
+        "mae": 0.7131242412434444
+      }
+    },
+    "constant_fraction_rmse_pp": 6.699442508717893
+  }
+}

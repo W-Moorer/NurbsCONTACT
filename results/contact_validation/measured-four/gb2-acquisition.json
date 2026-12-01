@@ -1,0 +1,106 @@
+[
+  {
+    "file": "Static_NTL_7A_-300kNm_2014_11_12_09_54_53_100Hz.tdms",
+    "tdc_channels": {
+      "BU_Kb00_25": {
+        "dominant_pass_hz": 9.66796875,
+        "accepted_passages": 581
+      },
+      "BU_Kb00_75": {
+        "dominant_pass_hz": 9.66796875,
+        "accepted_passages": 581
+      },
+      "BD_Kb00_25": {
+        "dominant_pass_hz": 9.765625,
+        "accepted_passages": 583
+      },
+      "BD_Kb00_75": {
+        "dominant_pass_hz": 9.765625,
+        "accepted_passages": 583
+      }
+    },
+    "LSS_torque_kNm": 366.36753701043205,
+    "mean_speed_rpm": 22.19276236272805,
+    "dynamometer_torque_kNm": 356.2377154755145,
+    "electrical_power_over_speed_kNm": 329.57832953045687,
+    "middle_probe_metadata": "\"Motion, Planet gear B rim axial dir'n at 80\u00b0, wrt carrier\""
+  },
+  {
+    "file": "Static_NTL_7A_0kNm_2014_11_12_09_37_04_100Hz.tdms",
+    "tdc_channels": {
+      "BU_Kb00_25": {
+        "dominant_pass_hz": 9.765625,
+        "accepted_passages": 582
+      },
+      "BU_Kb00_75": {
+        "dominant_pass_hz": 9.765625,
+        "accepted_passages": 582
+      },
+      "BD_Kb00_25": {
+        "dominant_pass_hz": 9.765625,
+        "accepted_passages": 583
+      },
+      "BD_Kb00_75": {
+        "dominant_pass_hz": 9.765625,
+        "accepted_passages": 583
+      }
+    },
+    "LSS_torque_kNm": 362.9277565903294,
+    "mean_speed_rpm": 22.202000697270996,
+    "dynamometer_torque_kNm": 352.3666024242573,
+    "electrical_power_over_speed_kNm": 325.8568840511252,
+    "middle_probe_metadata": "\"Motion, Planet gear B rim axial dir'n at 80\u00b0, wrt carrier\""
+  },
+  {
+    "file": "Static_NTL_7A_0kNm_2014_11_12_09_49_07_100Hz.tdms",
+    "tdc_channels": {
+      "BU_Kb00_25": {
+        "dominant_pass_hz": 9.765625,
+        "accepted_passages": 582
+      },
+      "BU_Kb00_75": {
+        "dominant_pass_hz": 9.765625,
+        "accepted_passages": 582
+      },
+      "BD_Kb00_25": {
+        "dominant_pass_hz": 9.765625,
+        "accepted_passages": 582
+      },
+      "BD_Kb00_75": {
+        "dominant_pass_hz": 9.765625,
+        "accepted_passages": 582
+      }
+    },
+    "LSS_torque_kNm": 365.8909002136827,
+    "mean_speed_rpm": 22.194384721659443,
+    "dynamometer_torque_kNm": 353.46209468817557,
+    "electrical_power_over_speed_kNm": 329.07208820301133,
+    "middle_probe_metadata": "\"Motion, Planet gear B rim axial dir'n at 80\u00b0, wrt carrier\""
+  },
+  {
+    "file": "Static_NTL_7A_0kNm_2014_11_12_09_56_58_100Hz.tdms",
+    "tdc_channels": {
+      "BU_Kb00_25": {
+        "dominant_pass_hz": 9.66796875,
+        "accepted_passages": 582
+      },
+      "BU_Kb00_75": {
+        "dominant_pass_hz": 9.66796875,
+        "accepted_passages": 582
+      },
+      "BD_Kb00_25": {
+        "dominant_pass_hz": 9.765625,
+        "accepted_passages": 582
+      },
+      "BD_Kb00_75": {
+        "dominant_pass_hz": 9.765625,
+        "accepted_passages": 582
+      }
+    },
+    "LSS_torque_kNm": 366.98596741830295,
+    "mean_speed_rpm": 22.18449411603295,
+    "dynamometer_torque_kNm": 356.31296825244215,
+    "electrical_power_over_speed_kNm": 330.20968400084575,
+    "middle_probe_metadata": "\"Motion, Planet gear B rim axial dir'n at 80\u00b0, wrt carrier\""
+  }
+]
