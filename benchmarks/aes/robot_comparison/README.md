@@ -51,3 +51,9 @@ python benchmarks/aes/robot_comparison/split_trials.py --cases moveo nist openqd
 [计时程序](split_trials.py)在每个成功目录保存完整网格上的 trace.csv、启动参数、主机、脚本墙钟、原生计时和输出 SHA-256。默认的 Moveo MuJoCo 对照使用原生约束。额外的匹配弹簧对照使用 `--cases moveo --engines mujoco --wrist-contact matched`。相同试次在同一目录内可断点续算。历史试次开头的模型准备时钟另存于来源记录。
 
 [绘图程序](split_report.py)使用 Python 在 server2 读取交付目录中的压缩响应和来源清单，验证四套软件的共同采样时钟，生成矢量 PDF 及 PNG。随后用 [细化分析](split_refinement.py)读取细化算例的原始输出，用 [成本统计](split_costs.py)生成各主机的整次耗时表和工程门槛结果。图中的响应未经平滑、相位对齐或缺失值填充。
+
+[准备成本程序](split_prepare.py)可在 server2 的独立目录中从缓存源几何重建全部四个机构。使用获得原始输入时的目录结构，在独立目录中放置本项目算例代码、四个 M06 STEP 及齿轮规格表、三个公开机构的源压缩包，以及构建好的 OpenQDD 工具。安装 CadQuery 2.6.0、cadquery-ocp 7.8.1.1.post1、trimesh 4.8.3、NumPy 2.1.2 和 SciPy 1.16.0 后，在服务器运行下面的命令。`--compare-with` 指向实际计算响应所用的工作目录。核验程序报告原始字节差异以及工作顶点、截面半径与注册相位的数值变化。
+
+```sh
+taskset -c 6 python "$S/split_prepare.py" "$fresh_checkout" "$compile_part_exe" "$occt_lib_dir" "$output_record" --compare-with "$used_checkout"
+```
