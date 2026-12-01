@@ -90,6 +90,25 @@ def main(out,remote,verification):
         np.savez_compressed(data/"m06-balance.npz",brake_Nm=d["loads"][:,2],
                             shaft_constants=[d["coord"][2,0],d["coord"][2,2],d["bodies"][3,8]])
     manifest["m06_input_sha256"]=sha(assembly)
+    native_paths={
+        "moveo":(BUILD/"moveo/recurdyn-32-0.00005000/MoveoWrist.rplt","retained same-configuration repeat"),
+        "nist":(BUILD/"nist/timing/offset030/recurdyn-50us-r1/peg.rplt","primary"),
+        "openqdd":(BUILD/"openqdd/coarse/recurdyn-four1/model.rplt","primary"),
+        "m06":(local/"reducer.rplt","primary")}
+    commercial={}
+    for case,(raw,origin) in native_paths.items():
+        if "recurdyn" not in manifest["traces"].get(case,{}):continue
+        trace=manifest["traces"][case]["recurdyn"]
+        digest=sha(raw)
+        expected=trace["metadata"].get("source_RPLT_SHA256",trace["metadata"].get("raw_sha256"))
+        if expected and digest!=expected:raise ValueError(f"Commercial native output changed: {raw}")
+        if case=="moveo":
+            receipt=BUILD/"split-trials/moveo/recurdyn/3/measurement.json"
+            if not receipt.exists():continue
+            if json.loads(receipt.read_text())["trace_sha256"]!=trace["source_csv_sha256"]:
+                raise ValueError("Moveo retained repeat differs from primary trace")
+        commercial[case]=dict(origin=origin,filename=raw.name,sha256=digest,bytes=raw.stat().st_size)
+    manifest["commercial_native_files"]=commercial
     images={"moveo-overview":"moveo/mechanism.png","nist-overview":"nist/split-view/assembly.png",
             "nist-section":"nist/split-view/section.png","openqdd-overview":"openqdd/assembly.png",
             "openqdd-gearset":"openqdd/gearset.png","openqdd-teeth":"openqdd/tooth-detail.png",

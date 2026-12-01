@@ -1,0 +1,112 @@
+{
+  "base_revision": "87f96c8c5deccd900895e3aa0f627a47ff182242",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "cases": {
+    "moveo": {
+      "frames": 401,
+      "columns": 13,
+      "max_absolute_difference_per_column": [
+        5.0306980803327406e-17,
+        5.551115123125783e-17,
+        4.996003610813204e-16,
+        4.579669976578771e-16,
+        5.329070518200751e-15,
+        4.973799150320701e-14,
+        4.85722573273506e-17,
+        5.014435047745458e-19,
+        5.204170427930421e-18,
+        5.014435047745458e-19,
+        4.87890977618477e-19,
+        4.9873299934333204e-18,
+        4.440892098500626e-16
+      ],
+      "replay_csv_sha256": "682504b8596cc0fa4e2c359f65308f6cde70adff8b1bcdb60b0cd113d3b01767",
+      "executable_sha256": "e70ae5e54b959ae8fee2c2537c20a25242b39691de201c01ef64b13553ca5cca"
+    },
+    "nist": {
+      "frames": 281,
+      "columns": 21,
+      "max_absolute_difference_per_column": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay_csv_sha256": "c5f1f88921a7312ae6d4f27b122037913711ec68bae47aeb983e3ce71daf675f",
+      "executable_sha256": "88875ce665af27acea5810e7dca94ea9b80bbbf9e336e1e426b72688346f55c5"
+    },
+    "openqdd": {
+      "frames": 401,
+      "columns": 10,
+      "max_absolute_difference_per_column": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay_csv_sha256": "2e47b11b3f1359f2f136d5223c6077bcb65b6e0e5f9b3070bbccedb333429dfd",
+      "executable_sha256": "8c0745fcaec8490c1a1247827d6d359eb7b4c811ccdd8070d7e0f53de7952566"
+    },
+    "m06": {
+      "frames": 50001,
+      "columns": 3,
+      "max_absolute_difference_per_column": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay_csv_sha256": "a5875eb23d89d376f28b0512eab881c6159c94e76eff27b9368e6f1b19545c1a",
+      "executable_sha256": "55aa879ff418f7aa8b768b8749aff09ef081ce65118760fa78ff3df033102e09"
+    }
+  },
+  "unresolved_general_cad": {
+    "qdd-report.log": {
+      "sha256": "2a5ec6ccbe5ff52a43d933e2bfeeb2fd9fbb6c099c451b0f91a21555e30f6b44",
+      "failures": [
+        "unresolved pair 1,4 time 0.01089999999999999 q 0.069441836533827336 0 0 -0.0003341751006969442 reason CAD solid intersection failed or reported incomplete geometry: BOPAlgo_AlertTooSmallEdge"
+      ],
+      "kernel_alerts": [
+        "BOPAlgo_AlertAcquiredSelfIntersection",
+        "BOPAlgo_AlertTooSmallEdge"
+      ],
+      "elapsed_s": 277.42
+    },
+    "qdd-topology-substeps.log": {
+      "sha256": "cab5b9063c3211db49ce12948bcf861b47480cba7847a929f88196d44aab0314",
+      "failures": [
+        "unresolved pair 1,4 time 0.01089999999999999 q 0.069441836533827336 0 0 -0.0003341751006969442 reason CAD solid intersection failed or reported incomplete geometry: BOPAlgo_AlertTooSmallEdge",
+        "unresolved pair 1,4 time 0.01089999999999999 q 0.069441857754481473 0 0 -0.00033289300050586153 reason CAD solid intersection failed or reported incomplete geometry: BOPAlgo_AlertTooSmallEdge",
+        "unresolved pair 1,4 time 0.010874999999999991 q 0.06901475219302855 0 0 -0.0002452322873163618 reason CAD solid intersection failed or reported incomplete geometry: BOPAlgo_AlertTooSmallEdge",
+        "unresolved pair 1,4 time 0.01086249999999999 q 0.068801655525288954 0 0 -0.00020867710592145888 reason CAD solid intersection failed or reported incomplete geometry: BOPAlgo_AlertTooSmallEdge"
+      ],
+      "kernel_alerts": [
+        "BOPAlgo_AlertAcquiredSelfIntersection",
+        "BOPAlgo_AlertTooSmallEdge"
+      ],
+      "elapsed_s": 305.3
+    }
+  }
+}

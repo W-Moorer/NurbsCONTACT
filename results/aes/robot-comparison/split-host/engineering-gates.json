@@ -1,0 +1,53 @@
+{
+  "moveo": {
+    "cad": {
+      "error_um": 0.051488320357298556,
+      "max_change_um": 0.0399997826804957,
+      "both_bearings_reverse": true,
+      "passed": true
+    },
+    "mujoco": {
+      "error_um": 38.6736021788236,
+      "max_change_um": 0.9480512936087988,
+      "both_bearings_reverse": true,
+      "passed": false
+    },
+    "drake": {
+      "error_um": 92.79056234756662,
+      "max_change_um": 49.27552489983329,
+      "both_bearings_reverse": true,
+      "passed": false
+    },
+    "recurdyn": {
+      "error_um": 29.651234231264954,
+      "max_change_um": null,
+      "both_bearings_reverse": true,
+      "passed": false
+    },
+    "mujoco-matched": {
+      "error_um": 4.449236222448001,
+      "max_change_um": 1.1339600928805018,
+      "both_bearings_reverse": true,
+      "passed": true
+    }
+  },
+  "m06": {
+    "cad": {
+      "mean_balance_error_Nm": 0.004525726207987191,
+      "passed": true
+    },
+    "mujoco": {
+      "mean_balance_error_Nm": 0.0012622485896542912,
+      "passed": true
+    },
+    "drake": {
+      "mean_balance_error_Nm": 0.001687078119942953,
+      "passed": true
+    },
+    "recurdyn": {
+      "mean_balance_error_Nm": 0.2625909996761209,
+      "passed": true
+    }
+  },
+  "moveo_matched_to_cad_full_process_ratio": 13.821443045734677
+}

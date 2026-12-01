@@ -1,0 +1,759 @@
+{
+  "hosts": {
+    "server2": "1110server2, Intel Core i7-14700K, Linux",
+    "workstation": "AMD Ryzen 9 5900X, Windows, RecurDyn pinned to one logical CPU"
+  },
+  "traces": {
+    "moveo": {
+      "cad": {
+        "file": "data/moveo-cad.csv.gz",
+        "file_sha256": "4e73e2be73a3237e0b5102361498835468e287adad8c21430ce8c04270bd8fad",
+        "source_csv_sha256": "bed5be880a7952a25bc6feac2851c625afaccc46e868a00ed8f32363e34ca3ef",
+        "source_metadata_sha256": "2a06b6afe5358f6677b6509c7f5d7e5ad2ffe155613900eaa4826ebc1edef217",
+        "host": "server2",
+        "method": "analytic pin/bore CAD profile and HHT",
+        "metadata": {
+          "model_initialization_s": 1.6934e-05,
+          "integration_s": 0.006740743,
+          "export_s": 0.000840436,
+          "accepted_steps": 800,
+          "force_evaluations": 2472,
+          "csv_export_s": 0.0014735910226590931,
+          "worker_wall_s": 0.010858421010198072,
+          "engine": "native",
+          "dt_s": 5e-05,
+          "facet_count": 0,
+          "samples": 401,
+          "x_range_mm": [
+            -0.04963131666152476,
+            0.093418028945913
+          ],
+          "support_rx_range_N": [
+            [
+              -5.6487281754963865,
+              2.583311467569177
+            ],
+            [
+              -11.577810979622114,
+              12.599549532626604
+            ]
+          ]
+        }
+      },
+      "mujoco": {
+        "file": "data/moveo-mujoco.csv.gz",
+        "file_sha256": "1756f235027d5f550bfd1e31cdf0c5b5d3b1b3b20cd2dd59e59b1edc2223f6c7",
+        "source_csv_sha256": "368b6855a2a16a1dd3d4a6b3d47fb5309d4eecd928d1211fdb9d58eedf21e165",
+        "source_metadata_sha256": "f6beb1db02fd245018cd64a02e6d57c5a6277ff490198d35680ff5c708cfd808",
+        "host": "server2",
+        "method": "native MuJoCo unilateral mesh constraints and mj_contactForce, 32 facets",
+        "metadata": {
+          "preprocessing_s": 0.0062276850221678615,
+          "model_initialization_s": 0.0061047489871270955,
+          "integration_s": 0.3544509969651699,
+          "engine_version": "3.4.0",
+          "contact_law": "constraint",
+          "csv_export_s": 0.0021143879857845604,
+          "worker_wall_s": 0.4958068290143274,
+          "engine": "mujoco",
+          "dt_s": 5e-05,
+          "facet_count": 32,
+          "samples": 401,
+          "x_range_mm": [
+            -0.05166850245660881,
+            0.09714580590086674
+          ],
+          "support_rx_range_N": [
+            [
+              -6.030290831894921,
+              6.3410201549341
+            ],
+            [
+              -10.874527157011752,
+              11.808173838859398
+            ]
+          ]
+        }
+      },
+      "drake": {
+        "file": "data/moveo-drake.csv.gz",
+        "file_sha256": "b5b2ff9bc7e9b349d915e4b765a4ac7ae8cddde7e8dcd1fe7a9a5ab7b966565e",
+        "source_csv_sha256": "e64ac47b155fecf0858ce5819b43bc0813dab56679bd769afaa749d57b1f4e1d",
+        "source_metadata_sha256": "167305c23d762a1705cbc39ac871d94fc81a5278064c948a7aef38824a197310",
+        "host": "server2",
+        "method": "32-facet pin/bore model",
+        "metadata": {
+          "preprocessing_s": 0.007932255015475675,
+          "model_initialization_s": 0.010660832980647683,
+          "integration_s": 0.22430463501950726,
+          "engine_version": "1.58.0",
+          "csv_export_s": 0.0018063460011035204,
+          "worker_wall_s": 0.29455061099724844,
+          "engine": "drake",
+          "dt_s": 5e-05,
+          "facet_count": 32,
+          "samples": 401,
+          "x_range_mm": [
+            -0.021854733122855796,
+            0.06551081517208734
+          ],
+          "support_rx_range_N": [
+            [
+              -12.150159418407572,
+              5.8354603344990705
+            ],
+            [
+              -21.15011923742606,
+              30.574451450755173
+            ]
+          ]
+        }
+      },
+      "recurdyn": {
+        "file": "data/moveo-recurdyn.csv.gz",
+        "file_sha256": "f751530b3567e97c2d404493d682a9e721a925c4cc415c14d5214980f6275d05",
+        "source_csv_sha256": "775744d68598ae9aa6ebce0ef090c68ba614973d8de6871d112cf7c241a37e32",
+        "source_metadata_sha256": "23100b214ddfd4ba0da8dd3e6c1814fd0a18d6947e9730f1978e39f65443476f",
+        "host": "workstation",
+        "method": "32-facet pin/bore model",
+        "metadata": {
+          "preprocessing_s": 0.06611179999981687,
+          "model_initialization_s": 0.11445510000066861,
+          "integration_s": 20.32479239999975,
+          "integration_includes": "standalone engine startup, internal model initialization, dynamic integration and native solver output",
+          "native_channel_decode_s": 0.11438780000025872,
+          "attitude_choice": 3,
+          "attitude_omega_check_rad_s": [
+            6.618689059032537,
+            0.0002969814851225056,
+            6.588254497275079,
+            0.00011652584700545105
+          ],
+          "engine_version": "RecurDyn 2023 standalone MMKS",
+          "raw_output": "build\\robot-comparison\\moveo\\recurdyn-32-0.00005000",
+          "csv_export_s": 0.05408019999958924,
+          "worker_wall_s": 46.10157260000051,
+          "engine": "recurdyn",
+          "dt_s": 5e-05,
+          "facet_count": 32,
+          "samples": 401,
+          "x_range_mm": [
+            -0.05538580769534618,
+            0.09451388397441196
+          ],
+          "support_rx_range_N": [
+            [
+              -5.3857716975963745,
+              3.154185014151842
+            ],
+            [
+              -11.763022776145577,
+              12.12682093067205
+            ]
+          ]
+        }
+      }
+    },
+    "nist": {
+      "cad": {
+        "file": "data/nist-cad.csv.gz",
+        "file_sha256": "cf86af871e835c462366b87b6d6b9eb1d0119824b4f098d69ff95c8dcfa73be0",
+        "source_csv_sha256": "c5f1f88921a7312ae6d4f27b122037913711ec68bae47aeb983e3ce71daf675f",
+        "source_metadata_sha256": "673a35c72e30eff64c9b04cd03e99bcd27f664919f2e1ebc914ca6c6613dea6a",
+        "host": "server2",
+        "method": "planar STEP charts and HHT",
+        "metadata": {
+          "model_initialization_s": 0.000160507,
+          "dynamics_and_observation_s": 0.041724596,
+          "trace_export_s": 0.001136499,
+          "force_calls": 9746,
+          "newton_iterations": 6664,
+          "outcome": "inserted",
+          "first_target_time_s": 0.10999999999999605,
+          "final_depth_mm": 10.422018871640349,
+          "max_depth_mm": 10.422018871640349,
+          "last_20ms_depth_change_mm": 2.127374625786438,
+          "peak_axial_N": 3.0211679396817672,
+          "min_axial_N": 0.0,
+          "peak_bending_Nm": 0.22936926707266503,
+          "axial_impulse_Ns": 0.043385375567037185,
+          "max_tip_lateral_distance_m": 0.0002999999999999999,
+          "output_intervals": 280,
+          "engine": "NurbsCONTACT compiled planar STEP / HHT",
+          "case": "offset030",
+          "bias_mm": 0.3,
+          "initial_tilt_deg": 1.0,
+          "solver_dt_s": 5e-05,
+          "repeat": 1,
+          "phase": "development",
+          "host": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+          "implementation": "cad",
+          "launch_to_export_wall_s": 0.0437757839972619,
+          "output_sha256": "c5f1f88921a7312ae6d4f27b122037913711ec68bae47aeb983e3ce71daf675f",
+          "complete_wall_scope": "fresh subprocess launch including engine/library loading, dynamics, observations, trace writing"
+        }
+      },
+      "mujoco": {
+        "file": "data/nist-mujoco.csv.gz",
+        "file_sha256": "c3ed1533f861a60c4a2397321ff039aee3d700e05a95c5f9cc63b56b86114a7d",
+        "source_csv_sha256": "c2d1f10972a52b248af707d18e20c3cd34f528c0911156dd4849d76fa30eb7aa",
+        "source_metadata_sha256": "abc74b4ec2c3deece76c38a548c4c71d8b4bbdb9b81ea001cf707e0252b41010",
+        "host": "server2",
+        "method": "mesh insertion",
+        "metadata": {
+          "engine": "MuJoCo 3.4.0",
+          "model_initialization_s": 0.0012833020009566098,
+          "dynamics_and_observation_s": 0.13450855598784983,
+          "contact": "native mesh convex GJK / Newton constraint, multiccd enabled",
+          "steps": 2800,
+          "trace_export_s": 0.0021285849798005074,
+          "outcome": "inserted",
+          "first_target_time_s": 0.10149999999999698,
+          "final_depth_mm": 13.29722848360683,
+          "max_depth_mm": 13.29722848360683,
+          "last_20ms_depth_change_mm": 3.3980028443320807,
+          "peak_axial_N": 1.8553430834809461,
+          "min_axial_N": 0.0,
+          "peak_bending_Nm": 0.17115130828984704,
+          "axial_impulse_Ns": 0.019499224406496925,
+          "max_tip_lateral_distance_m": 0.0002999999999999999,
+          "output_intervals": 280,
+          "case": "offset030",
+          "bias_mm": 0.3,
+          "initial_tilt_deg": 1.0,
+          "solver_dt_s": 5e-05,
+          "repeat": 1,
+          "phase": "development",
+          "host": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+          "implementation": "mujoco",
+          "launch_to_export_wall_s": 0.232814226008486,
+          "output_sha256": "c2d1f10972a52b248af707d18e20c3cd34f528c0911156dd4849d76fa30eb7aa",
+          "complete_wall_scope": "fresh subprocess launch including engine/library loading, dynamics, observations, trace writing"
+        }
+      },
+      "drake": {
+        "file": "data/nist-drake.csv.gz",
+        "file_sha256": "926a25b6ddeba0f3315af9c27b8bd95eea4db222efb20fe39bae14213d32917c",
+        "source_csv_sha256": "4377ad4259c6b81544d2b4ac221a0b454d85e2d462772d7fdca2b4117592bfae",
+        "source_metadata_sha256": "18f931ac19167b1be08caa98d3ee8dff1018a0fd70032c910d87ffae532f5763",
+        "host": "server2",
+        "method": "mesh insertion",
+        "metadata": {
+          "engine": "Drake 1.58.0",
+          "model_initialization_s": 0.0019285620073787868,
+          "dynamics_and_observation_s": 0.2586284019926097,
+          "contact": "native kPoint, four convex meshes for the holed board, RK2",
+          "steps": 2980,
+          "trace_export_s": 0.0019150369917042553,
+          "outcome": "inserted",
+          "first_target_time_s": 0.1115,
+          "final_depth_mm": 10.333826489372845,
+          "max_depth_mm": 10.333826489372845,
+          "last_20ms_depth_change_mm": 2.2024069078686592,
+          "peak_axial_N": 4.225753919105522,
+          "min_axial_N": 0.0,
+          "peak_bending_Nm": 0.19451760817964958,
+          "axial_impulse_Ns": 0.0428311167704217,
+          "max_tip_lateral_distance_m": 0.0002999999999999999,
+          "output_intervals": 280,
+          "case": "offset030",
+          "bias_mm": 0.3,
+          "initial_tilt_deg": 1.0,
+          "solver_dt_s": 5e-05,
+          "repeat": 1,
+          "phase": "development",
+          "host": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+          "implementation": "drake",
+          "launch_to_export_wall_s": 0.3750141960044857,
+          "output_sha256": "4377ad4259c6b81544d2b4ac221a0b454d85e2d462772d7fdca2b4117592bfae",
+          "complete_wall_scope": "fresh subprocess launch including engine/library loading, dynamics, observations, trace writing"
+        }
+      },
+      "recurdyn": {
+        "file": "data/nist-recurdyn.csv.gz",
+        "file_sha256": "8b732441556dbaf6631d0dfa3a3560735ffd4a80e815f812afb8cfdc5fd610bd",
+        "source_csv_sha256": "ba8d2f3ad0801459dcb19d805b58c1054e4a7013ac46a5d4b7a50ee5a59575f4",
+        "source_metadata_sha256": "1ca78d3392864434c77bad8d8c5e45697cf86180c7af3aa965b73807b69caef2",
+        "host": "workstation",
+        "method": "mesh insertion",
+        "metadata": {
+          "engine": "RecurDyn 2023 standalone",
+          "deck_setup_s": 0.029792499999530264,
+          "solver_and_native_output_s": 11.433854599999904,
+          "wrist_force_law_discrepancy_N": 3.3354103484706243e-06,
+          "linear_impulse_balance_Ns": [
+            1.825356183206067e-05,
+            3.690689616461887e-07,
+            3.0810024725762275e-05
+          ],
+          "angular_impulse_balance_Nms": [
+            -4.028605389788301e-08,
+            9.87629520700677e-06,
+            5.668835600778585e-10
+          ],
+          "component_origin": "moving action IFLOAT at wrist CM; ground-aligned reporting axes",
+          "trace_export_s": 0.055694900000162306,
+          "outcome": "inserted",
+          "first_target_time_s": 0.1095,
+          "final_depth_mm": 11.463064231166525,
+          "max_depth_mm": 11.463064231166525,
+          "last_20ms_depth_change_mm": 2.8801214883419703,
+          "peak_axial_N": 2.7526586454747064,
+          "min_axial_N": 0.0,
+          "peak_bending_Nm": 0.2007293135956387,
+          "axial_impulse_Ns": 0.03031498987990347,
+          "max_tip_lateral_distance_m": 0.0002999999999999999,
+          "output_intervals": 280,
+          "case": "offset030",
+          "bias_mm": 0.3,
+          "initial_tilt_deg": 1.0,
+          "solver_dt_s": 5e-05,
+          "repeat": 1,
+          "phase": "timing",
+          "host": "Windows-11-10.0.22631-SP0",
+          "implementation": "recurdyn",
+          "launch_to_export_wall_s": 24.642122399999607,
+          "output_sha256": "ba8d2f3ad0801459dcb19d805b58c1054e4a7013ac46a5d4b7a50ee5a59575f4",
+          "complete_wall_scope": "fresh subprocess launch including engine/library loading, dynamics, observations, trace writing"
+        }
+      }
+    },
+    "m06": {
+      "mujoco": {
+        "file": "data/m06-mujoco.csv.gz",
+        "file_sha256": "d8eb9d3a015240fde0330e266475cb2969a8a517373a076b3cc91963b6268d46",
+        "source_csv_sha256": "a236477cecc3a73be9e1c5949d13f5eb608396ae31bae005dd0c4a6d9c58aa27",
+        "source_metadata_sha256": "85b4cddab208e06969006e3d69050ca15c74bbbc3c0dc3ff093de2816c6265a5",
+        "host": "server2",
+        "method": "convex tooth meshes",
+        "metadata": {
+          "engine": "mujoco",
+          "version": "3.4.0",
+          "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+          "duration_s": 5.0,
+          "dt_s": 0.0001,
+          "output_dt_s": 0.0001,
+          "initialization_s": 0.02013308700406924,
+          "solver_wall_s": 4.608332361996872,
+          "export_s": 0.1271953799878247,
+          "in_process_s": 4.801589450013125,
+          "samples": 50001,
+          "assembly_sha256": "d20b595d6ceeddc75814abd91f0edaddb420944d598da91fb8d217bb083273cc",
+          "geometry_options": [
+            8,
+            6
+          ],
+          "preprocessing_s": 48.96884479999994,
+          "threads": {
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1"
+          },
+          "native": {
+            "mesh_geoms": 468,
+            "wrench_vs_generalized_max_Nm": 5.684341886080802e-14,
+            "contact": "each convex STEP tooth / helix segment; native frictionless normal constraint",
+            "collision_detector": "native",
+            "ccd_tolerance_m": 1e-10,
+            "ccd_iterations": 100,
+            "solref": [
+              0.00025,
+              1.0
+            ],
+            "solimp": [
+              0.95,
+              0.95,
+              0.001
+            ],
+            "integrator": "Euler",
+            "solver": "PGS",
+            "last_clock_s": 5.000000000001686
+          },
+          "mean_torque_Nm": 137.80711216162072,
+          "peak_abs_torque_Nm": 567.4400537869192
+        }
+      },
+      "drake": {
+        "file": "data/m06-drake.csv.gz",
+        "file_sha256": "f9664f2e16fd4675ec10619418c3146a6164ed2162887aa69cff860c252017a2",
+        "source_csv_sha256": "7b501f8f21b6f4f883b3936035c042c390b72845cceedfcf74f0d5082704ab5f",
+        "source_metadata_sha256": "1de8e9ad9680acb5486c4cd8be997278c14e0fa582896c33d88e5de548ac3a8b",
+        "host": "server2",
+        "method": "convex tooth meshes",
+        "metadata": {
+          "engine": "drake",
+          "version": "1.58.0",
+          "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+          "duration_s": 5.0,
+          "dt_s": 0.0001,
+          "output_dt_s": 0.0001,
+          "initialization_s": 0.07538136802031659,
+          "solver_wall_s": 16.57181187698734,
+          "export_s": 0.11839041899656877,
+          "in_process_s": 16.825037417002022,
+          "samples": 50001,
+          "assembly_sha256": "d20b595d6ceeddc75814abd91f0edaddb420944d598da91fb8d217bb083273cc",
+          "geometry_options": [
+            8,
+            6
+          ],
+          "preprocessing_s": 48.96884479999994,
+          "threads": {
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1"
+          },
+          "native": {
+            "contact": "native kPoint SAP, independent convex tooth meshes with corresponding axial intervals",
+            "modulus_Pa": null,
+            "point_pair_stiffness_N_m": 160000000.0,
+            "dissipation_s_m": 0.0,
+            "integrator": "discrete SAP",
+            "wrench_vs_generalized_max_Nm": 2.2737367544323206e-12,
+            "discrete_output_balance_residual_Nm": 0.0018784742395254739,
+            "sampled_pair_counts": [
+              728,
+              3104
+            ],
+            "last_clock_s": 5.000100000000001,
+            "checkpoint_restarts": 0
+          },
+          "mean_torque_Nm": 137.80661831152318,
+          "peak_abs_torque_Nm": 613.6127296287184
+        }
+      },
+      "cad": {
+        "file": "data/m06-cad.csv.gz",
+        "file_sha256": "b1938d02db2a23a89c8eb3231b752695e85df9dbfb4939a88eaea82b27ae84c5",
+        "source_csv_sha256": "a5875eb23d89d376f28b0512eab881c6159c94e76eff27b9368e6f1b19545c1a",
+        "source_metadata_sha256": "1e16868f319faa4cde94bcfd854689f0aac60d8fbd3dde32a490a3b6396df25b",
+        "host": "server2",
+        "method": "compiled CAD region contact",
+        "metadata": {
+          "engine": "NurbsCONTACT CAD",
+          "initialization_s": 0.381121674,
+          "solver_wall_s": 80.517564996,
+          "solver_process_wall_s": 81.32877963600913,
+          "raw_sha256": "dc5d79e6d5b0b419629caecf4ce902f37f760c5839c90e94b5e20dee171cc635",
+          "source_sha256": "9ba08262bffca40d7405a8ca1790bea1dcc4328dd7b506bd3d34cdfd5fd632c1",
+          "executable_sha256": "9ed71baba42844e2349330cb4eee6033c94b2f3e9c64c83c2d53699ac9b58c50",
+          "requested_workers": "1",
+          "raw_channel": "generalized_force2 minus binding, braking and applied shaft terms (N m)",
+          "export_and_extraction_s": 0.48084378498606384,
+          "max_difference_vs_archived_same_engine_Nm": 47.721720132104934,
+          "samples": 50001,
+          "physical_s": 5.000000000001679,
+          "output_dt_s": 0.0001
+        }
+      },
+      "recurdyn": {
+        "file": "data/m06-recurdyn.csv.gz",
+        "file_sha256": "b741a803b13fd8cf12307f872cadb17f39e424165b78ad3bb0bc772d4db1351a",
+        "source_csv_sha256": "2a7654bff2d1c655af8882f170131fa4a8af235a2923aeb658a0d70e55b984d0",
+        "source_metadata_sha256": "bf7596ea9d6979e672b731a47bdfdd0ab5521dfead5cec59d9710fb37bf49fb5",
+        "host": "workstation",
+        "method": "matched native commercial gear deck",
+        "metadata": {
+          "engine": "RecurDyn 2023",
+          "initialization_s": 0.24196410000058677,
+          "solver_process_wall_s": 2102.5600895,
+          "solver_cpu_s": 2058.4,
+          "source_sha256": "d9bad21693dfd8e920212bedb6a57571801821b6f030565882d9e9df5057fb17",
+          "raw_sha256": "edb9ad3a3fd430a111599711045c67e0f7fdacdcc7fee80f7b03092b091cafa0",
+          "executable_sha256": "53d39dc8c27358005d15e8aa6210a95aca87eea5535db22615b30e3129bbe78d",
+          "phase_scope": "Deck copy and command generation, then standalone solver from launch to exit including initialization and native RPLT writing.",
+          "raw_channel": "Contact/Solid Contact/Mesh1/TZ_SolidContact (N mm), /1000",
+          "export_and_extraction_s": 2.9547048000003997,
+          "max_difference_vs_archived_same_engine_Nm": 5.684341886080802e-14,
+          "samples": 50001,
+          "physical_s": 5.0,
+          "output_dt_s": 0.0001
+        }
+      }
+    },
+    "openqdd": {
+      "mujoco": {
+        "file": "data/openqdd-mujoco.csv.gz",
+        "file_sha256": "fae12e2666dbb63503e64390e62edd553bc9a16b69311dee2ce8872c084ea8d4",
+        "source_csv_sha256": "6aa16b3820bd476519ccac4102a9c67b783eb95c187d9a745402d2db9dd8ad0a",
+        "source_metadata_sha256": "314280fb946b1de92379fda3987f6a92d8d5af9bd6033dfe8117739e1ba3598e",
+        "host": "server2",
+        "method": "rigid flex triangle meshes on massless pitch-radius frames",
+        "metadata": {
+          "engine": "MuJoCo",
+          "version": "3.4.0",
+          "model_setup_s": 0.06953254697145894,
+          "integrate_s": 3.4499253749963827,
+          "sample_and_contact_eval_s": 3.608473912347108,
+          "peak_contact_points": 106,
+          "solver": "Newton",
+          "integrator": "implicitfast",
+          "native_contact": "flex",
+          "geometry_audit": {},
+          "contact_frame": "pitch",
+          "translation_inverse_weights": [
+            0.0,
+            0.2381213379473185,
+            72.92465974608741,
+            72.92465974608739,
+            72.92465974608741
+          ],
+          "contact_time_constant_s": 0.0005,
+          "surface_contact_envelope_m": 4e-06,
+          "step_s": 0.0001,
+          "duration_s": 0.04,
+          "carrier_range_Nm": [
+            -16.199099643057572,
+            13.836576084770195
+          ]
+        }
+      },
+      "drake": {
+        "file": "data/openqdd-drake.csv.gz",
+        "file_sha256": "8e57fb59f324967eec29a84a2ec3bd7a903e531981c6ab4a9d96401d65c2adba",
+        "source_csv_sha256": "e6bc0a4ceaccec889155aa42fb9a4adbe1a859c8c1c63ed6359295b34a292fb3",
+        "source_metadata_sha256": "fa7f35f8119cfe0b478093e5d8d3dd102ca9b07b85504043b44a911d5e42ec72",
+        "host": "server2",
+        "method": "hydroelastic mesh contact and discrete SAP",
+        "metadata": {
+          "engine": "Drake",
+          "version": "1.58.0",
+          "model_setup_s": 0.5506124570092652,
+          "integrate_s": 0.0026236618286930025,
+          "sample_and_contact_eval_s": 6.761110683117295,
+          "peak_hydroelastic_surfaces": 6,
+          "native_contact": "SAP hydroelastic, rigid OBJ sun/ring; compliant planet tetrahedra, 100 MPa, relaxation time 0.5 ms.",
+          "step_s": 0.0001,
+          "duration_s": 0.04,
+          "carrier_range_Nm": [
+            -8.036356296791482,
+            5.223333486890775
+          ]
+        }
+      },
+      "recurdyn": {
+        "file": "data/openqdd-recurdyn.csv.gz",
+        "file_sha256": "95a378beb90e7191e711c32b04220a7f9ffba8f47bf2b8dc2557f98cd551e087",
+        "source_csv_sha256": "763547dff80ed5a0fe7c9fb80496eed5862854937d760a7375c1c80ab68021b9",
+        "source_metadata_sha256": "1036ac0effd21dcf1fa03106c83f4353a6a93204e7f9123435e3674f8981e59c",
+        "host": "workstation",
+        "method": "action-side forces verified against three pin reactions",
+        "metadata": {
+          "engine": "RecurDyn Solver 2023 10.1.11516.0",
+          "model_setup_s": 1.3107261000004655,
+          "solver_process_s": 559.7211014999993,
+          "parse_s": 0.7985668000001169,
+          "dt_s": 0.0001,
+          "duration_s": 0.04,
+          "source_RPLT_SHA256": "908956e63cf6a0c1f4a6980badf3d0864db1182a58f34408b171a10d4692b0d0",
+          "carrier_range_Nm": [
+            -8.986665140327966,
+            5.163059119175616
+          ],
+          "wrench_sign_on_planet": 1,
+          "max_planar_pin_force_residual_N": [
+            2.842170943040401e-14,
+            2.0097183471152322e-14,
+            2.8435583831733384e-14
+          ],
+          "sun_balance_RMS_Nm_both_signs": [
+            0.025738169419540775,
+            0.7060180541469382
+          ],
+          "input_channel_global_sign": 1.0
+        }
+      },
+      "cad": {
+        "file": "data/openqdd-cad.csv.gz",
+        "file_sha256": "cbfe235b19124cc21d9e368c2d9e7e3e6d9c0af4abde06edc5ea3a56a0f7052d",
+        "source_csv_sha256": "2e47b11b3f1359f2f136d5223c6077bcb65b6e0e5f9b3070bbccedb333429dfd",
+        "source_metadata_sha256": "66eb5f2e220d7e84cb9e70688fe34ad73e1922a7f5a411d53de27e7745c97761",
+        "host": "server2",
+        "method": "parallel-axis STEP section approximation, 32 rays/tooth, 9 heights, one normal spring per connected footprint, project HHT",
+        "metadata": {
+          "case": "openqdd",
+          "engine": "cad",
+          "trial": 1,
+          "started_utc": "2026-12-01T14:34:51.101909+00:00",
+          "hostname": "1110server2",
+          "os": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+          "cpu": "x86_64",
+          "argv": [
+            "/home/wsir/NurbsCONTACT/runs/robot-20261201/worktree/build/robot-comparison/openqdd/native-build/openqdd_cad",
+            "/home/wsir/NurbsCONTACT/runs/robot-20261201/worktree/build/robot-comparison/openqdd/sections-32-9/native.txt",
+            "/home/wsir/NurbsCONTACT/runs/robot-20261201/worktree/build/robot-comparison/split-trials/openqdd/cad/1/native.csv",
+            "sections"
+          ],
+          "process_wall_s": 0.20567776099778712,
+          "frames": 401,
+          "output_period_s": 0.0001,
+          "trace_sha256": "2e47b11b3f1359f2f136d5223c6077bcb65b6e0e5f9b3070bbccedb333429dfd",
+          "native": {
+            "prepare_s": 0.005673842,
+            "simulation_s": 0.18342923,
+            "force_evaluations": 1491,
+            "cad_queries": 8946,
+            "out_of_range_chord_queries": 0,
+            "empty_solid_intersections": 0,
+            "hht_subdivisions": 15
+          }
+        }
+      }
+    }
+  },
+  "pending": [],
+  "moveo_matched_supplement": {
+    "file": "data/supplement-moveo-mujoco-matched.csv.gz",
+    "source_csv_sha256": "35f5b7b11cd193511aa12fc88de5767b580d2a3ce9efee17ed0de34256633781",
+    "method": "MuJoCo mesh collision, one shared penalty spring per bearing"
+  },
+  "openqdd_section_preprocessing": [
+    {
+      "body": "Ring",
+      "source_sha256": "85a1738b0a69f221c4a981e284752c3f83d468b71dd2dbd109ae4f04473c60d2",
+      "profile_sha256": "90122d3b73dcd7a6fed28a298201273d43989e95d90afec636b90432018c28cd",
+      "wall_s": 24.625030634982977
+    },
+    {
+      "body": "Sun",
+      "source_sha256": "64183a3e664e35778b6344b43dd49fd67e49c3eec58476bb2bbfe9f8161a1128",
+      "profile_sha256": "9bd4741a64d02ca93275d777419756c25469376029a8ee0ce7c8c93a267888f3",
+      "wall_s": 6.495069268974476
+    },
+    {
+      "body": "Planet1",
+      "source_sha256": "939e564eeff1f8a4f5db035f28e00afac76c98704664b16cf8b1507bdffe1a4d",
+      "profile_sha256": "ab79f3cf2775c0ab53097348bef262c1703d45d2c2ea4d8ab79ce0720db64335",
+      "wall_s": 20.88824335701065
+    },
+    {
+      "body": "Planet2",
+      "source_sha256": "eadce1e2953c12af4a9b324d6dd625d8a4d85dd6ed097cb710fac1604226f922",
+      "profile_sha256": "102b206c35827113c0a9795956744bad3f2a30b2041f225034f68618c5053eac",
+      "wall_s": 20.875588737952057
+    },
+    {
+      "body": "Planet3",
+      "source_sha256": "ce5c410ce3287fb03685fdf4ff557468f7ebe0c18ea7836dc0b2f9bae2ecea29",
+      "profile_sha256": "91f421bf015713cfb3f21a4f79718aac863f5fd49e007113e6aa4f90fa46bf51",
+      "wall_s": 20.896993839996867
+    }
+  ],
+  "openqdd_general_partial": {
+    "status": "unresolved",
+    "file": "diagnostics/openqdd-general-partial.csv.gz",
+    "accepted_samples": 109,
+    "expected_samples": 401,
+    "last_accepted_s": 0.01079999999999999,
+    "source_sha256": "d63450fa6e711849334e40b27af5048577fc8818a11a003c0c2b08136b43ee4b"
+  },
+  "moveo_reference": {
+    "source": "server2-reference-reference-0-0.00010000.csv",
+    "sha256": "ea24a19cfd42e01858c608f358532bb8b80100d545faa6a3e41c08c6a319b663"
+  },
+  "m06_input_sha256": "d20b595d6ceeddc75814abd91f0edaddb420944d598da91fb8d217bb083273cc",
+  "commercial_native_files": {
+    "moveo": {
+      "origin": "retained same-configuration repeat",
+      "filename": "MoveoWrist.rplt",
+      "sha256": "3285a2c0a404c1a4253d548997d89b8f95f1d86e38d11ebea547d8c4778a7817",
+      "bytes": 269852
+    },
+    "nist": {
+      "origin": "primary",
+      "filename": "peg.rplt",
+      "sha256": "ae911c1595948f128346ac95d0dfa6b67859fbbe699d39f591bdf578a06c9388",
+      "bytes": 441450
+    },
+    "openqdd": {
+      "origin": "primary",
+      "filename": "model.rplt",
+      "sha256": "908956e63cf6a0c1f4a6980badf3d0864db1182a58f34408b171a10d4692b0d0",
+      "bytes": 1126880
+    },
+    "m06": {
+      "origin": "primary",
+      "filename": "reducer.rplt",
+      "sha256": "edb9ad3a3fd430a111599711045c67e0f7fdacdcc7fee80f7b03092b091cafa0",
+      "bytes": 139215362
+    }
+  },
+  "input_records": {
+    "moveo": {
+      "upstream_commit": "0866a92501277636f76000a195d8a16d44b5b476",
+      "archive_sha256": "dc47ca9af32bf733faed299e9e672ef25954604f241d611537ddc9ec5fcff160",
+      "manual": "User Manual BCN3D Moveo pp. 23\u201324, steps 3 and 5",
+      "bom": "rows 14 and 15, 80 mm chrome rod and 608ZZ 8 \u00d7 22 \u00d7 7 mm",
+      "span_m": 0.07299999978393318
+    },
+    "nist": {
+      "source_url": "https://www.nist.gov/document/taskboard1stlzip",
+      "source_parts": {
+        "KET4_Square_4mm.STL": "c36d7df967ab5db74f23928b4683605d05a8eca936f5204f2cab207156da5002",
+        "GMC_Laser_Plate_Virtual.STL": "5ecfce4b78fccdbd5430a8a8fc3d4d7673ab9bede91f6134ee83cd2b77af4a0e"
+      },
+      "source_sha256": "09f24f40e8f8f30b06e1d96df101a0a6c0852e03697a3ca5a28ed2a00af26e15",
+      "sources_cad_url": "https://www.nist.gov/document/task-board-1-cad-zip"
+    },
+    "openqdd": {
+      "source": "https://github.com/aaedmusa/OpenQDD-V1",
+      "commit": "276814f67ca6acf711460575916eab09e7a21519",
+      "step_sha256": "43fe9fe4d5bae1efe24772232024cd861df7afd8a9d0037e0220d67b87664e6a",
+      "zip_sha256": "fffa2e1346ff984f3675970c85f5d180885d22f2c79ee471ea84b736d5837f23"
+    },
+    "m06": {
+      "parts": [
+        {
+          "source": "reducer-1a.step",
+          "source_sha256": "90a5180ba1d3cd2b6e603de00a80c94cded07bfdccdf13f26e8a693845920035",
+          "part": "reducer-1a.ncpart",
+          "sha256": "da49161ea7cd13eb0bb003b4c24a6459a21aff0a1b87bff7c112d69318b460dc",
+          "bytes": 12414664,
+          "compile_s": 21.454306700004963,
+          "geometry": "faces 147 patches 9795 trims 147"
+        },
+        {
+          "source": "reducer-1b.step",
+          "source_sha256": "f0b5c19d140b2817f00ba29a3cadcd042141df5e2700e860dff7b9aedd37bf7b",
+          "part": "reducer-1b.ncpart",
+          "sha256": "67d74054f362f0b7b0d8d6f1bffb66ef565a4e2cb90fd28625150cda52210b48",
+          "bytes": 24826696,
+          "compile_s": 41.72235460000229,
+          "geometry": "faces 291 patches 19587 trims 291"
+        },
+        {
+          "source": "reducer-2a.step",
+          "source_sha256": "9037e0d52ca2550e2251621d46a6781b9b698722842b4178b9758858ee8f14a9",
+          "part": "reducer-2a.ncpart",
+          "sha256": "c3c292c1a22baa70ceecf542be54486d252b61b0284d56e68253e59c1d6e0e31",
+          "bytes": 11380328,
+          "compile_s": 6.473968899983447,
+          "geometry": "faces 135 patches 8979 trims 135"
+        },
+        {
+          "source": "reducer-2b.step",
+          "source_sha256": "93b72d60ebd26f3e94faedd22be00aa5d80dda5936605541ae3646ace82aee01",
+          "part": "reducer-2b.ncpart",
+          "sha256": "ec870e7dccfa05a08176039ec056000c2fb7063b3b295cd41e15469bead56f4f",
+          "bytes": 22758664,
+          "compile_s": 13.154542000003858,
+          "geometry": "faces 267 patches 17955 trims 267"
+        }
+      ],
+      "commercial_deck_sha256": "d9bad21693dfd8e920212bedb6a57571801821b6f030565882d9e9df5057fb17"
+    }
+  },
+  "preparation": {
+    "nist_prior_preparation_s": {
+      "source_read_and_extract_s": 0.15287980000016432,
+      "mesh_export_s": 0.21372739999992518,
+      "cad_face_merge_and_step_export_s": 86.08752049999998,
+      "native_step_to_ncpart_s": 7.335759000000053,
+      "all_offline_wall_s": 99.73368449999998
+    },
+    "openqdd_prior_mesh_preparation_s": 16.153611300000193,
+    "openqdd_prior_source_extraction_s": 293.8211370000063,
+    "m06_prior_mesh_preparation_s": 48.96884479999994,
+    "m06_prior_four_part_compilation_s": 82.80517219999456
+  }
+}

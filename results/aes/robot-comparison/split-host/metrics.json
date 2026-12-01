@@ -1,0 +1,166 @@
+{
+  "moveo": {
+    "cad": {
+      "mean": 0.021454384954657676,
+      "minimum": -0.0496313166615248,
+      "maximum": 0.093418028945913,
+      "peak_abs": 0.093418028945913,
+      "peak_abs_time_s": 0.00739999999999998,
+      "rms_difference_vs_recurdyn": 0.014194170365535124,
+      "max_displacement_difference_vs_reference_um": 0.051488320357298556,
+      "both_bearings_reverse": true
+    },
+    "mujoco": {
+      "mean": 0.02254486858680739,
+      "minimum": -0.0516685024566088,
+      "maximum": 0.0971458059008667,
+      "peak_abs": 0.0971458059008667,
+      "peak_abs_time_s": 0.0166,
+      "rms_difference_vs_recurdyn": 0.016603941299053765,
+      "max_displacement_difference_vs_reference_um": 38.6736021788236,
+      "both_bearings_reverse": true
+    },
+    "drake": {
+      "mean": 0.022407785927331322,
+      "minimum": -0.0218547331228558,
+      "maximum": 0.0655108151720873,
+      "peak_abs": 0.0655108151720873,
+      "peak_abs_time_s": 0.0062,
+      "rms_difference_vs_recurdyn": 0.04234436623607853,
+      "max_displacement_difference_vs_reference_um": 92.79056234756662,
+      "both_bearings_reverse": true
+    },
+    "recurdyn": {
+      "mean": 0.019290167107935203,
+      "minimum": -0.0553858076953462,
+      "maximum": 0.094513883974412,
+      "peak_abs": 0.094513883974412,
+      "peak_abs_time_s": 0.0075,
+      "rms_difference_vs_recurdyn": 0.0,
+      "max_displacement_difference_vs_reference_um": 29.651234231264954,
+      "both_bearings_reverse": true
+    }
+  },
+  "nist": {
+    "cad": {
+      "mean": 0.3098955397645674,
+      "minimum": 0.0,
+      "maximum": 3.0211679396817672,
+      "peak_abs": 3.0211679396817672,
+      "peak_abs_time_s": 0.030000000000000346,
+      "rms_difference_vs_recurdyn": 0.22035227508098487,
+      "final_depth_mm": 10.422018871640349,
+      "peak_bending_Nm": 0.22936926707266503,
+      "first_7mm_s": 0.10999999999999605
+    },
+    "mujoco": {
+      "mean": 0.13928017433212808,
+      "minimum": 0.0,
+      "maximum": 1.855343083480946,
+      "peak_abs": 1.855343083480946,
+      "peak_abs_time_s": 0.03050000000000036,
+      "rms_difference_vs_recurdyn": 0.28751237747826186,
+      "final_depth_mm": 13.29722848360683,
+      "peak_bending_Nm": 0.171151308289847,
+      "first_7mm_s": 0.101499999999997
+    },
+    "drake": {
+      "mean": 0.305936548360155,
+      "minimum": 0.0,
+      "maximum": 4.225753919105522,
+      "peak_abs": 4.225753919105522,
+      "peak_abs_time_s": 0.1315,
+      "rms_difference_vs_recurdyn": 0.2958880221750101,
+      "final_depth_mm": 10.33382648937285,
+      "peak_bending_Nm": 0.1945176081796496,
+      "first_7mm_s": 0.1115
+    },
+    "recurdyn": {
+      "mean": 0.21653564199931047,
+      "minimum": 0.0,
+      "maximum": 2.752658645474706,
+      "peak_abs": 2.752658645474706,
+      "peak_abs_time_s": 0.0295,
+      "rms_difference_vs_recurdyn": 0.0,
+      "final_depth_mm": 11.46306423116653,
+      "peak_bending_Nm": 0.2007293135956387,
+      "first_7mm_s": 0.1095
+    }
+  },
+  "openqdd": {
+    "cad": {
+      "mean": -0.05997811892306584,
+      "minimum": -21.810594313014512,
+      "maximum": 19.059539315584004,
+      "peak_abs": 21.810594313014512,
+      "peak_abs_time_s": 0.027699999999999895,
+      "rms_difference_vs_recurdyn": 4.940231391331659
+    },
+    "mujoco": {
+      "mean": -0.10044267069489743,
+      "minimum": -16.19909964305757,
+      "maximum": 13.8365760847702,
+      "peak_abs": 16.19909964305757,
+      "peak_abs_time_s": 0.0357,
+      "rms_difference_vs_recurdyn": 3.708620705696113
+    },
+    "drake": {
+      "mean": -0.14200452424994206,
+      "minimum": -8.036356296791482,
+      "maximum": 5.223333486890775,
+      "peak_abs": 8.036356296791482,
+      "peak_abs_time_s": 0.035,
+      "rms_difference_vs_recurdyn": 2.4818574642986926
+    },
+    "recurdyn": {
+      "mean": -0.43202705604422853,
+      "minimum": -8.986665140327966,
+      "maximum": 5.163059119175616,
+      "peak_abs": 8.986665140327966,
+      "peak_abs_time_s": 0.0332,
+      "rms_difference_vs_recurdyn": 0.0
+    }
+  },
+  "m06": {
+    "cad": {
+      "mean": 137.80132679320124,
+      "minimum": 0.0,
+      "maximum": 432.6308436748814,
+      "peak_abs": 432.6308436748814,
+      "peak_abs_time_s": 0.0005,
+      "rms_difference_vs_recurdyn": 42.21083984645623,
+      "mean_from_shaft_balance_Nm": 137.80585251940923,
+      "mean_balance_error_Nm": 0.004525726207987191
+    },
+    "mujoco": {
+      "mean": 137.80872521141524,
+      "minimum": 0.0,
+      "maximum": 567.4400537869192,
+      "peak_abs": 567.4400537869192,
+      "peak_abs_time_s": 0.0003,
+      "rms_difference_vs_recurdyn": 98.16481035514484,
+      "mean_from_shaft_balance_Nm": 137.80746296282558,
+      "mean_balance_error_Nm": 0.0012622485896542912
+    },
+    "drake": {
+      "mean": 137.80780625979486,
+      "minimum": -62.89451607604745,
+      "maximum": 613.6127296287184,
+      "peak_abs": 613.6127296287184,
+      "peak_abs_time_s": 0.0003,
+      "rms_difference_vs_recurdyn": 97.90283638577787,
+      "mean_from_shaft_balance_Nm": 137.80611918167492,
+      "mean_balance_error_Nm": 0.001687078119942953
+    },
+    "recurdyn": {
+      "mean": 138.0681879296357,
+      "minimum": 0.0,
+      "maximum": 509.3249492278023,
+      "peak_abs": 509.3249492278023,
+      "peak_abs_time_s": 0.0017,
+      "rms_difference_vs_recurdyn": 0.0,
+      "mean_from_shaft_balance_Nm": 137.8055969299596,
+      "mean_balance_error_Nm": 0.2625909996761209
+    }
+  }
+}
