@@ -2,6 +2,10 @@
 
 [四页机构图和响应曲线](mechanisms-and-responses.pdf)每页展示一套机构、影响响应的接触细节，以及四套程序独立积分得到的响应。[完整计时表](timing.md)列出每个机构与软件的整次运行中位数、范围和次数。
 
+九张[机构视图](models)使用 server2 上的 Blender 5.2.2 LTS 渲染。Moveo 同时显示整臂、腕部和轴承剖视。NIST 放大入口倒角。OpenQDD 移去外壳显示三条行星支路。M06 采用 0.112 s 的轴角，分别放大第一级直齿和第二级斜齿啮合处。
+
+要自行挑选曲线，可直接打开每个机构的四软件并排 CSV。首列是采样时间，随后四列为同一个工程输出，字段名包含单位。[Moveo](comparison-csv/moveo.csv) · [NIST](comparison-csv/nist.csv) · [OpenQDD](comparison-csv/openqdd.csv) · [M06](comparison-csv/m06.csv)
+
 | 工程输出 | NurbsCONTACT | MuJoCo | Drake | RecurDyn |
 | --- | ---: | ---: | ---: | ---: |
 | Moveo 工具点最大位移误差，µm | 0.0515 | 38.67 | 92.79 | 29.65 |

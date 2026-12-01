@@ -23,6 +23,9 @@ def measure(root,compiler,kernel_lib,destination):
     work=root/"build/robot-comparison"
     results=root/"results/aes/robot-comparison"
     geo=root/"results/gears/models"
+    products=(results/"moveo/geometry.json",work/"m06/point-mesh/geometry.json",results/"nist/geometry.json",
+              work/"openqdd/parts_progress.json",work/"openqdd/sections-32-9/inputs.json")
+    if any(p.exists() for p in products):raise FileExistsError("Use a fresh output checkout for source preparation timing")
     logs=destination.parent/"geometry-preparation-logs"
     logs.mkdir(exist_ok=True)
     clocks=[]

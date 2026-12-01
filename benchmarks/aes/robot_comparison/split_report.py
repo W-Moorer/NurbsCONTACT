@@ -6,6 +6,11 @@ import hashlib
 import json
 from pathlib import Path
 
+from execution_site import require_site
+
+if __name__=="__main__":
+    require_site("render")
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -48,6 +53,7 @@ def append_plate(pdf,fig,axes,folder,case):
 
 
 def make(out):
+    require_site("render")
     manifest=json.loads((out/"provenance.json").read_text())
     if any(set(manifest["traces"].get(case,{}))!=set(ENGINES) for case in CASES):
         raise ValueError("Four complete trajectories are required for each mechanism")
@@ -73,6 +79,17 @@ def write_figures(out,plates):
                 raise ValueError(f"Incomplete or nonfinite trace: {path}")
             np.testing.assert_allclose(x["time_s"],np.arange(count)*dt,rtol=0,atol=1e-9)
             series[engine]=x
+        csv_folder=out/"comparison-csv"
+        csv_folder.mkdir(exist_ok=True)
+        channels=[main] if other==main else [main,other]
+        columns=[series["cad"]["time_s"]]
+        labels=["time_s"]
+        for col in channels:
+            for engine,x in series.items():
+                columns.append(x[col])
+                labels.append(f"{engine}_{col}")
+        np.savetxt(csv_folder/(case+".csv"),np.column_stack(columns),delimiter=",",fmt="%.17g",
+                   header=",".join(labels),comments="")
         fig,axes=plt.subplots(1,2,figsize=(8.2,2.85),layout="constrained")
         fig.suptitle(title,fontsize=12,fontweight="bold")
         if case=="moveo":
