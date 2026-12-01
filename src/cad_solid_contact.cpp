@@ -21,6 +21,7 @@
 #include <TopoDS.hxx>
 #include <math_Function.hxx>
 #include <math_KronrodSingleIntegration.hxx>
+#include <sstream>
 
 namespace nc {
 namespace {
@@ -225,8 +226,12 @@ std::vector<dynamics::ContactRegion> solid_regions(const TopoDS_Shape& first,con
         op.Build();
     }
     RegionTimer extraction{work.cad_region_extract_s};
-    if (!op.IsDone() || op.HasErrors() || op.HasWarnings())
-        throw UnresolvedContact("CAD solid intersection failed or reported incomplete geometry");
+    if (!op.IsDone() || op.HasErrors() || op.HasWarnings()) {
+        std::ostringstream report;
+        op.DumpErrors(report);
+        op.DumpWarnings(report);
+        throw UnresolvedContact("CAD solid intersection failed or reported incomplete geometry: "+report.str());
+    }
     TopExp_Explorer solids(op.Shape(),TopAbs_SOLID);
     if (!solids.More()) return {};
     const auto one=source_faces(first,op),two=source_faces(second,op);

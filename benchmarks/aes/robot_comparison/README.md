@@ -4,6 +4,8 @@ MuJoCo 和 Drake 使用网格接触。NurbsCONTACT 使用 CAD 几何。RecurDyn 
 
 ## 运行位置
 
+本轮交付目标是四个机构各一组四引擎响应。server2 负责 MuJoCo、Drake 和 NurbsCONTACT，本机 Windows 负责 RecurDyn。每组保存来自求解器的全时程、实际运行地点、耗时口径、输入来源和误差统计。相同采样时刻的原始差异保留在结果中。完整运行和达到工程精度标准分别核验。
+
 本机 Windows 只启动 RecurDyn。四个机构共用同一把用户级运行锁。若已有独立求解器进程，新任务会退出。工作进程在单个逻辑 CPU 上启动商业求解器。指定多种引擎时，入口会先核对整个列表，再开始第一项计算。
 
 MuJoCo、Drake、CAD 对照和 Blender 在 server2 运行。准备好算例输入后，从服务器工作目录运行 `bash benchmarks/aes/robot_comparison/server2_run.sh` 可串行构建并验证 Moveo 和 NIST 两个机构。此入口使用同级目录 `env/` 中的 Python、MuJoCo、Drake 和 CMake，以及 Linux 用户服务的 CPU、内存和进程数上限。两台机器的实测耗时分别报告，各自注明硬件。
@@ -24,3 +26,28 @@ MuJoCo、Drake、CAD 对照和 Blender 在 server2 运行。准备好算例输�
 5. **同精度收益**按工程输出逐项判定。在同一采样网格上保留原始值；同时核对周期均值、峰值与时序。使用各例有出处的参考或独立力学检验，并做离散化收敛检查。跨引擎差异描述模型间的一致程度。只有两种方法都达到同一项精度标准时，该项的完整运行时间之比才列为同精度加速。超时或状态重置须保留已完成的物理时长。
 
 计时入口见 [timing.py](timing.py)。其输入规定每套程序的命令、应有的全程时间网格、响应列和原始计时字段，运行时另外核验输入与结果散列。各机构的专用运行脚本保留原生求解器可提供的详细阶段。
+
+## 四引擎结果与复算
+
+[研究结果](../../../results/aes/robot-comparison/split-host/README.md)给出 16 条响应、九张 Blender 机构视图、逐引擎的准备与运行耗时，以及步长和几何加密差异。[四页图集](../../../results/aes/robot-comparison/split-host/mechanisms-and-responses.pdf)把整体机构、接触位置与响应放在同一页。
+
+所有命令均从仓库根目录执行。已有本轮准备输入时，server2 上的私有 Python 环境、三个算例可执行程序和 M06 运行时均可继续复用。OCCT 7.9.3 的私有库目录需包含在服务器的动态链接路径中。下列命令按一个逻辑 CPU、单线程数学库逐次启动三个引擎。将示例中的 CPU 6 替换为服务器分配的可用核。
+
+```sh
+S=benchmarks/aes/robot_comparison
+B=build/robot-comparison
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+taskset -c 6 python "$S/split_trials.py" --cases moveo nist openqdd m06 --engines cad mujoco drake --trials 1 2 3
+```
+
+新准备 OpenQDD 时，按顺序执行 `openqdd/prepare.py`、`openqdd/register.py` 和 `openqdd/tooth_mesh.py --level coarse`。以 `openqdd/CMakeLists.txt` 配置构建目录 `build/robot-comparison/openqdd/native-build` 并构建 `openqdd_sections`、`openqdd_cad` 和 `openqdd_band`。然后用 `python "$S/openqdd/section_inputs.py" 32 9` 生成主算例的五个 STEP 截面表。加密对照使用 `64 17`。若要复现通用裁剪曲面遇到的失效姿态，先运行 `openqdd/band_inputs.py`，再运行 `openqdd/run.py --engines native --cad-method bezier --tag=-general`。成功的截面轨迹可用 `--cad-method sections` 复算。M06 的源输入恢复和网格生成步骤见 [M06 方法说明](m06/README.md)。
+
+商业求解在已安装 RecurDyn 2023 的本地 Windows 执行。将准备好的网格、注册数据和商业输入模型复制到同名算例目录，设置已有安装目录 `PATH_RECURDYN`，各机构依次获取同一把进程锁。
+
+```powershell
+python benchmarks/aes/robot_comparison/split_trials.py --cases moveo nist openqdd m06 --engines recurdyn --trials 1 2 3
+```
+
+[计时程序](split_trials.py)在每个成功目录保存完整网格上的 trace.csv、启动参数、主机、脚本墙钟、原生计时和输出 SHA-256。默认的 Moveo MuJoCo 对照使用原生约束。额外的匹配弹簧对照使用 `--cases moveo --engines mujoco --wrist-contact matched`。相同试次在同一目录内可断点续算。历史试次开头的模型准备时钟另存于来源记录。
+
+[绘图程序](split_report.py)使用 Python 在 server2 读取交付目录中的压缩响应和来源清单，验证四套软件的共同采样时钟，生成矢量 PDF 及 PNG。随后用 [细化分析](split_refinement.py)读取细化算例的原始输出，用 [成本统计](split_costs.py)生成各主机的整次耗时表和工程门槛结果。图中的响应未经平滑、相位对齐或缺失值填充。

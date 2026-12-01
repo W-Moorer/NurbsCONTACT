@@ -10,7 +10,7 @@ import numpy as np
 from model import *
 
 
-def mujoco_run(dt,n):
+def mujoco_run(dt,n,contact="matched"):
     require_site("mujoco")
     import mujoco as mj
     from scipy.spatial.transform import Rotation
@@ -20,8 +20,10 @@ def mujoco_run(dt,n):
         for i,cell in enumerate(ring):
             name=f"r{b}_{i}";names.append(name);assets[name+".obj"]=obj(cell)
             ground.append(f'<geom name="{name}" type="mesh" mesh="{name}"/>')
+    material=('margin=".000002" gap=".01"' if contact=="matched" else
+              f'margin="0" solref="{-K/MASS} -1" solimp=".99 .99 .001 .5 2"')
     xml=f'''<mujoco><compiler angle="radian"/><option gravity="0 0 0" timestep="{dt}" integrator="RK4"/>
-    <default><geom friction="0 0 0" condim="1" margin=".000002" gap=".01"/></default>
+    <default><geom friction="0 0 0" condim="1" {material}/></default>
     <asset>{''.join(f'<mesh name="{Path(a).stem}" file="{a}"/>' for a in assets)}</asset>
     <worldbody>{''.join(ground)}<body name="wrist"><freejoint/><inertial pos="{vec(COM)}" mass="{MASS}" diaginertia="{vec(INERTIA)}"/>
     <geom type="mesh" mesh="pin" name="pin"/></body></worldbody></mujoco>'''
@@ -31,6 +33,9 @@ def mujoco_run(dt,n):
     def forces(model,data):
         A=data.xmat[bid].reshape(3,3);com=data.xipos[bid];F,p=loading(data.time,com,A)
         T=np.cross(p-com,F);deep=[None,None];last[:]=0
+        if contact=="constraint":
+            data.xfrc_applied[bid]=np.r_[F,T]
+            return
         for c in data.contact:
             if c.dist>=0 or pin_id not in c.geom:continue
             i,j=c.geom
@@ -41,18 +46,31 @@ def mujoco_run(dt,n):
             if hit is None:continue
             dist,normal,pos=hit;f=-K*dist*normal;F+=f;T+=np.cross(pos-com,f);last[b]=f[0]
         data.xfrc_applied[bid]=np.r_[F,T]
+    old=mj.get_mjcb_control()
     mj.set_mjcb_control(forces);setup=perf_counter();rows=[]
     try:
         steps=round(DURATION/dt);stride=round(OUTPUT/dt)
         for i in range(steps+1):
             if i%stride==0:
                 mj.mj_forward(m,d)
+                if abs(d.time-i*dt)>1e-10: raise ValueError("MuJoCo clock reset")
+                if contact=="constraint":
+                    last.fill(0.)
+                    wrench=np.zeros(6)
+                    for j,c in enumerate(d.contact):
+                        if c.efc_address<0 or pin_id not in c.geom: continue
+                        ia,ib=c.geom
+                        mj.mj_contactForce(m,d,j,wrench)
+                        f=c.frame.reshape(3,3).T@wrench[:3]
+                        bearing=id_to_b[ia if ib==pin_id else ib]
+                        last[bearing]+=f[0] if ib==pin_id else -f[0]
                 rot=Rotation.from_matrix(d.xmat[bid].reshape(3,3))
                 rows.append(record(d.time,d.xipos[bid],rot,last))
             if i<steps:mj.mj_step(m,d)
-    finally:mj.set_mjcb_control(None)
+    finally:mj.set_mjcb_control(old)
+    if any(w.number for w in d.warning): raise ValueError("MuJoCo reported integration warnings")
     return np.array(rows),{"preprocessing_s":endprep-tick,"model_initialization_s":setup-endprep,
-        "integration_s":perf_counter()-setup,"engine_version":mj.__version__,"model_xml":xml}
+        "integration_s":perf_counter()-setup,"engine_version":mj.__version__,"model_xml":xml,"contact_law":contact}
 
 
 def vec(p):return " ".join(str(float(x)) for x in p)

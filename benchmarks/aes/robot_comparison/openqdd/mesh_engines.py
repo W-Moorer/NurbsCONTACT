@@ -30,44 +30,88 @@ def common(cfg):
     return round(cfg["duration_s"]/cfg["dt_s"]),np.array([b["center_m"] for b in cfg["bodies"]])
 
 
-def mujoco(path,cfg):
+def mujoco(path,cfg,solver="Newton",integrator="implicitfast",collision="flex",timeconst=.0005,frame="pitch"):
     require_site("mujoco")
     import mujoco as mj
     start=perf_counter()
     steps,ctr=common(cfg)
     root=ET.Element("mujoco")
-    ET.SubElement(root,"option",timestep=str(cfg["dt_s"]),gravity="0 0 0",integrator="implicitfast",
-                  solver="Newton",iterations="80",tolerance="1e-10")
+    ET.SubElement(root,"compiler",fusestatic="false")
+    ET.SubElement(root,"size",memory="256M")
+    ET.SubElement(root,"option",timestep=str(cfg["dt_s"]),gravity="0 0 0",integrator=integrator,
+                  solver=solver,iterations="80",tolerance="1e-10")
     world=ET.SubElement(root,"worldbody")
-    flexes=ET.SubElement(root,"deformable")
+    flexes=ET.SubElement(root,"deformable") if collision=="flex" else None
+    assets=ET.SubElement(root,"asset") if collision=="convex-cells" else None
+    geometry_audit={}
+    body_for_gear=[]
+    expected_vertices=[]
+    center_distance=np.linalg.norm(ctr[2]-ctr[1])
+    pitch_scale=center_distance/(cfg["bodies"][1]["teeth"]+cfg["bodies"][2]["teeth"])
     for i,b in enumerate(cfg["bodies"]):
         name=b["name"]
         bodyname="world" if i==0 else name
+        body=world
+        offset=np.zeros(3)
         if i:
             body=ET.SubElement(world,"body",name=name,pos=numbers(ctr[i]))
             I=b["inertia_kg_m2"]
             ET.SubElement(body,"inertial",mass=str(b["mass_kg"]),pos="0 0 0",diaginertia=numbers([I]*3))
             ET.SubElement(body,"joint",name=name,type="hinge",axis="0 0 1",damping=str(cfg["shaft_damping_Nms_per_rad"]))
+            if frame=="pitch":
+                offset[0]=pitch_scale*b["teeth"]
+                bodyname=name+"ContactFrame"
+                body=ET.SubElement(body,"body",name=bodyname,pos=numbers(offset))
+                ET.SubElement(body,"inertial",mass="0",pos="0 0 0",diaginertia="0 0 0")
+        body_for_gear.append(bodyname)
+        contact=dict(contype=str(1 if i<2 else 2),conaffinity=str(2 if i<2 else 1),
+                     condim="1",solref=f"{timeconst:.12g} 1")
+        if collision=="convex-cells":
+            from convex_cells import convex_cells
+            cells,geometry_audit[name]=convex_cells(path/(name+".vtk"),cfg["axial_levels"]-1)
+            for j,vertices in enumerate(cells):
+                mesh=f"{name}_{j}"
+                ET.SubElement(assets,"mesh",name=mesh,vertex=numbers((vertices-offset).ravel()))
+                ET.SubElement(body,"geom",type="mesh",mesh=mesh,margin=".000004",**contact)
+            continue
         with np.load(path/(name+".npz")) as triangles:
             v=triangles["vertices"];f=triangles["faces"]
+            expected_vertices.append(v.copy())
             flex=ET.SubElement(flexes,"flex",name=name,dim="2",radius="0.000002",body=bodyname,
-                               vertex=numbers(v),element=" ".join(map(str,f.ravel())))
-        ET.SubElement(flex,"contact",contype=str(1 if i<2 else 2),conaffinity=str(2 if i<2 else 1),
-                      internal="false",selfcollide="none",condim="1",solref=".0005 1")
+                               vertex=numbers(v-offset),element=" ".join(map(str,f.ravel())))
+        ET.SubElement(flex,"contact",internal="false",selfcollide="none",**contact)
     m=mj.MjModel.from_xml_string(ET.tostring(root,encoding="unicode"))
     if not np.all(m.flex_rigid) or m.nv!=4:raise RuntimeError("Expected five rigid triangle flexes and four independent hinges")
     d=mj.MjData(m);wrench=np.zeros(6); result=[]
+    ids=[mj.mj_name2id(m,mj.mjtObj.mjOBJ_BODY,name) for name in body_for_gear]
+    gear_by_body={bid:i for i,bid in enumerate(ids)}
+    # Verify assembled inertia and rigid placement at nonzero joint angles.
+    d.qpos[:]=[.031,-.017,.023,-.011]
+    mj.mj_forward(m,d)
+    mass=np.empty((4,4))
+    mj.mj_fullM(m,mass,d.qM)
+    np.testing.assert_allclose(mass,np.diag([b["inertia_kg_m2"] for b in cfg["bodies"][1:]]),rtol=1e-9,atol=1e-13)
+    if collision=="flex":
+        for i,vertices in enumerate(expected_vertices):
+            angle=d.qpos[i-1] if i else 0.
+            c,s=np.cos(angle),np.sin(angle)
+            rotation=np.array([[c,-s,0],[s,c,0],[0,0,1]])
+            start_vertex=m.flex_vertadr[i]
+            np.testing.assert_allclose(d.flexvert_xpos[start_vertex:start_vertex+len(vertices)],vertices@rotation.T+ctr[i],atol=2e-11,rtol=0)
+    mj.mj_resetData(m,d)
     setup=perf_counter()-start
     integrate=extract=0.; peak_contacts=0
     for k in range(steps+1):
         tic=perf_counter();t=k*cfg["dt_s"]
-        if abs(d.time-t)>3e-11:raise RuntimeError("MuJoCo output time mismatch")
+        if abs(d.time-t)>3e-11:
+            raise RuntimeError(f"MuJoCo clock reset: expected {t:.12g} s, got {d.time:.12g} s; "
+                               f"last sample {result[-1] if result else None}; peak contacts {peak_contacts}")
         d.qfrc_applied[:]=[drive(cfg,t),0,0,0]
         mj.mj_forward(m,d)
         branch=np.zeros(3)
         for j,c in enumerate(d.contact):
             if c.efc_address<0:continue
-            ia,ib=map(int,c.flex)
+            ia,ib=(c.flex if collision=="flex" else [gear_by_body[bid] for bid in m.geom_bodyid[c.geom]])
             p=ia if ia>=2 else ib
             if p<2 or (ia>=2 and ib>=2):
                 raise RuntimeError("Invalid contact between material surfaces")
@@ -82,9 +126,15 @@ def mujoco(path,cfg):
             tic=perf_counter()
             mj.mj_step(m,d)
             integrate+=perf_counter()-tic
+    warnings=[int(w.number) for w in d.warning]
+    if any(warnings):
+        raise RuntimeError(f"MuJoCo reported warnings {warnings}")
     return np.array(result),{"engine":"MuJoCo","version":mj.__version__,"model_setup_s":setup,"integrate_s":integrate,
                              "sample_and_contact_eval_s":extract,"peak_contact_points":peak_contacts,
-                             "native_contact":"Rigid flex triangle meshes, 2 um shell; solref 0.5 ms, damping ratio 1."}
+                             "solver":solver,"integrator":integrator,
+                             "native_contact":collision,"geometry_audit":geometry_audit,
+                             "contact_frame":frame,"translation_inverse_weights":m.body_invweight0[ids,0].tolist(),
+                             "contact_time_constant_s":timeconst,"surface_contact_envelope_m":.000004}
 
 
 def drake(path,cfg):
@@ -171,10 +221,15 @@ HEADER="time_s,motor_Nm,carrier_Nm,branch1_Nm,branch2_Nm,branch3_Nm,sun_rad,plan
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("engine",choices=["mujoco","drake"]);p.add_argument("deck",type=Path)
     p.add_argument("--step",type=float);p.add_argument("--duration",type=float);p.add_argument("--tag",default="")
+    p.add_argument("--mj-solver",choices=("PGS","Newton","CG"),default="Newton")
+    p.add_argument("--mj-integrator",choices=("Euler","implicitfast"),default="implicitfast")
+    p.add_argument("--mj-collision",choices=("flex","convex-cells"),default="flex")
+    p.add_argument("--mj-timeconst",type=float,default=.0005)
+    p.add_argument("--mj-frame",choices=("axis","pitch"),default="pitch")
     a=p.parse_args();cfg=json.loads((a.deck/"fixture.json").read_text())
     if a.step:cfg["dt_s"]=a.step
     if a.duration:cfg["duration_s"]=a.duration
-    data,info=(mujoco if a.engine=="mujoco" else drake)(a.deck,cfg)
+    data,info=(mujoco(a.deck,cfg,a.mj_solver,a.mj_integrator,a.mj_collision,a.mj_timeconst,a.mj_frame) if a.engine=="mujoco" else drake(a.deck,cfg))
     name=a.engine+a.tag
     np.savetxt(a.deck/(name+".csv"),data,delimiter=",",header=HEADER,comments="",fmt="%.16g")
     info.update(step_s=cfg["dt_s"],duration_s=cfg["duration_s"],carrier_range_Nm=[float(min(data[:,2])),float(max(data[:,2]))])

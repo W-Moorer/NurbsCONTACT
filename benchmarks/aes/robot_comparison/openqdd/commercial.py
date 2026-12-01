@@ -65,16 +65,38 @@ def run(folder,cfg,tag):
     solved=time.perf_counter()
     if run.returncode or not (result/"model.msg").is_file() or "Analysis is accomplished successfully" not in (result/"model.msg").read_text(errors="replace"):
         raise RuntimeError("RecurDyn failed, see "+str(result/"console.log"))
+    return extract(folder,cfg,tag,ready-start,solved-ready)
+
+def extract(folder,cfg,tag,setup_s,solver_s):
+    result=folder/("recurdyn"+tag)
+    if "Analysis is accomplished successfully" not in (result/"model.msg").read_text(errors="replace"):
+        raise ValueError("RecurDyn reported an incomplete run.")
+    solved=time.perf_counter()
+    count=round(cfg["duration_s"]/cfg["dt_s"])
     a=plot_channels(result/"model.rplt"); t=a["TIME"]
     np.testing.assert_allclose(t,np.arange(count+1)*cfg["dt_s"],atol=1e-12,rtol=0)
     ctr=np.array([b["center_m"] for b in cfg["bodies"]])
     torque=np.zeros((len(t),3));sun_force=np.zeros(len(t))
+    balance=[]
     for i in [2,3,4]:
+        net=np.zeros((len(t),3))
         for o in [1,0]:
             src="Contact/Solid Contact/"+f"M{i-1}{o}/"
             force=np.array([a[src+n+"_SolidContact"] for n in ("FX","FY","FZ")]).T
             torque[:,i-2]+=np.cross(ctr[i],force)[:,2]
-            if o==1:sun_force-=a[src+"TZ_SolidContact"]*.001
+            net+=force
+            if o==1:
+                sun_force-=a[src+"TZ_SolidContact"]*.001+np.cross(ctr[i]-ctr[1],force)[:,2]
+        # Check the action-side force against the independently exported pin reaction.
+        n=cfg["bodies"][i]["name"]
+        joint="Joints/"+n+"Pin/"
+        planar=(a[joint+"FX_Reaction_Force"]+1j*a[joint+"FY_Reaction_Force"])
+        yaw=np.deg2rad(a["Bodies/"+n+"/Pos_YAW"])
+        residual=net[:,0]+1j*net[:,1]+planar*np.exp(-1j*yaw)
+        err=float(np.max(abs(residual)))
+        if err>max(1e-6,1e-6*float(np.max(abs(planar)))):
+            raise ValueError(f"Contact and pin forces disagree on {n}: {err} N")
+        balance.append(err)
     ang=np.array([a["Joints/"+b["name"]+"Pin/Pos1_Relative"] for b in cfg["bodies"][1:]]).T*np.pi/180
     # Resolve the reporting convention from native joint balance rather than interpreting a contact magnitude as torque.
     motor=a["Force/Rotational Single(Axial) Force/Motor/TZ_Rotat_Axial"]*.001
@@ -83,14 +105,14 @@ def run(folder,cfg,tag):
     omega=a["Bodies/Sun/Vel_RZ"];alpha=a["Bodies/Sun/Acc_RZ"]
     accelres=cfg["bodies"][1]["inertia_kg_m2"]*alpha +cfg["shaft_damping_Nms_per_rad"]*omega-want
     choices=[float(np.sqrt(np.mean((accelres-s*sun_force)**2))) for s in [1,-1]]
-    sign=1 if choices[0]<=choices[1] else -1
-    torque*=sign
+    if choices[0]>=choices[1]:
+        raise ValueError("Action-side moment convention failed the sun balance check")
     full=np.c_[t,want,torque.sum(axis=1),torque,ang]
     np.savetxt(folder/("recurdyn"+tag+".csv"),full,header=HEADER,delimiter=",",comments="",fmt="%.16g")
-    meta={"engine":"RecurDyn Solver 2023 10.1.11516.0","model_setup_s":ready-start,"solver_process_s":solved-ready,
+    meta={"engine":"RecurDyn Solver 2023 10.1.11516.0","model_setup_s":setup_s,"solver_process_s":solver_s,
           "parse_s":time.perf_counter()-solved,"dt_s":cfg["dt_s"],"duration_s":cfg["duration_s"],
           "source_RPLT_SHA256":hashlib.sha256((result/"model.rplt").read_bytes()).hexdigest(),
-          "carrier_range_Nm":[float(full[:,2].min()),float(full[:,2].max())],"wrench_sign_on_planet":sign,
+          "carrier_range_Nm":[float(full[:,2].min()),float(full[:,2].max())],"wrench_sign_on_planet":1,"max_planar_pin_force_residual_N":balance,
           "sun_balance_RMS_Nm_both_signs":choices,"input_channel_global_sign":float(np.sign(motor@want))}
     (folder/("recurdyn"+tag+".json")).write_text(json.dumps(meta,indent=2)+"\n")
     print(json.dumps(meta),flush=True)
@@ -98,8 +120,15 @@ def run(folder,cfg,tag):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("deck",type=Path);p.add_argument("--duration",type=float)
-    p.add_argument("--step",type=float);p.add_argument("--tag",default="");a=p.parse_args()
+    p.add_argument("--step",type=float);p.add_argument("--tag",default="");p.add_argument("--extract-existing",action="store_true");a=p.parse_args()
     cfg=json.loads((a.deck/"fixture.json").read_text())
     if a.duration:cfg["duration_s"]=a.duration
     if a.step:cfg["dt_s"]=a.step
-    run(a.deck,cfg,a.tag)
+    if a.extract_existing:
+        old=json.loads((a.deck/("recurdyn"+a.tag+".json")).read_text())
+        source=a.deck/("recurdyn"+a.tag)/"model.rplt"
+        if hashlib.sha256(source.read_bytes()).hexdigest()!=old["source_RPLT_SHA256"]:
+            raise ValueError("The native output differs from the recorded RecurDyn run")
+        extract(a.deck,cfg,a.tag,old["model_setup_s"],old["solver_process_s"])
+    else:
+        run(a.deck,cfg,a.tag)

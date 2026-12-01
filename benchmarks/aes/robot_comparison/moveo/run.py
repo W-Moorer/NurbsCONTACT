@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--dt",type=float,default=.00005)
     parser.add_argument("--facets",type=int,default=48)
     parser.add_argument("--label",default="calibration")
+    parser.add_argument("--mj-contact",choices=["matched","constraint"],default="matched")
     args=parser.parse_args();dt=args.dt;n=args.facets;engine=args.engine
     require_site(engine)
     from model import BUILD, NAMES, OUT, OUTPUT, SPAN, TOOL, np, reference
@@ -38,7 +39,7 @@ def main():
         rows,meta=run(dt,n)
     else:
         from mesh_engines import mujoco_run,drake_run
-        rows,meta=(mujoco_run if engine=="mujoco" else drake_run)(dt,n)
+        rows,meta=mujoco_run(dt,n,args.mj_contact) if engine=="mujoco" else drake_run(dt,n)
     if "model_xml" in meta:(BUILD/(stem+".xml")).write_text(meta.pop("model_xml"),encoding="utf8")
     tic=perf_counter();np.savetxt(folder/(stem+".csv"),rows,delimiter=",",header=",".join(NAMES),comments="",fmt="%.15g")
     meta.update({"csv_export_s":perf_counter()-tic,"worker_wall_s":perf_counter()-start,"engine":engine,

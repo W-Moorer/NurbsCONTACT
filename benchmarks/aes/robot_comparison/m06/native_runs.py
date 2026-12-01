@@ -63,11 +63,11 @@ def commercial(work, exe, source):
     return values, details, tic
 
 
-def project(work, exe, scene):
+def project(work, exe, scene, substeps):
     require_site("cad")
     from cpu_cad_pressure_report import history
     env = os.environ.copy()
-    args = [exe, scene, "0", ".0001", "5", "1", work / "response", "--method", "cad-compiled",
+    args = [exe, scene, "0", str(.0001/substeps), "5", str(substeps), work / "response", "--method", "cad-compiled",
             "--solver", "penalty", "--penalty-stiffness", "shared", "--geometry-update", "predictor",
             "--spectral-radius", "0", "--progress", work / "progress.csv"]
     with (work / "cad.log").open("wb") as log:
@@ -77,11 +77,11 @@ def project(work, exe, scene):
     tic = time.perf_counter()
     with (work / "response.stats.csv").open(newline="") as stream:
         stats = next(csv.DictReader(stream))
-    if int(stats["steps"]) != 50000:
+    if int(stats["steps"]) != 50000*substeps:
         raise ValueError("incomplete CAD solve")
     trace = history(work / "response.csv", scene)
     values = np.column_stack((trace["time_s"], trace["speed"][:, 2], trace["output_torque_Nm"]))
-    details = dict(engine="NurbsCONTACT CAD", initialization_s=float(stats["setup_s"]),
+    details = dict(engine="NurbsCONTACT CAD", internal_step_s=.0001/substeps, initialization_s=float(stats["setup_s"]),
                    solver_wall_s=float(stats["wall_s"]), solver_process_wall_s=process_wall,
                    raw_sha256=digest(work / "response.csv"), source_sha256=digest(scene),
                    executable_sha256=digest(exe), requested_workers=env.get("OMP_NUM_THREADS"),
@@ -95,6 +95,7 @@ def main():
     parser.add_argument("work", type=Path)
     parser.add_argument("--source", type=Path)
     parser.add_argument("--exe", type=Path)
+    parser.add_argument("--cad-substeps",type=int,choices=[1,2,4],default=1)
     a = parser.parse_args()
     require_site(a.engine)
     work = a.work.resolve()
@@ -107,7 +108,9 @@ def main():
         baseline = "recurdyn"
     else:
         exe = a.exe or ROOT / "build/server2-core/nc_contact_runtime"
-        values, details, export_start = project(work, exe.resolve(), a.source or CAD_INPUT / "inputs/scene/common-200.scene")
+        published = RD_INPUT.parent / "scene/common-200.scene"
+        scene = a.source or (published if published.is_file() else CAD_INPUT / "inputs/scene/common-200.scene")
+        values, details, export_start = project(work, exe.resolve(), scene, a.cad_substeps)
         baseline = "compiled"
     if not np.isfinite(values).all():
         raise ValueError("nonfinite native response")
