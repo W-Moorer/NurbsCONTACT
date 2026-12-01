@@ -1,0 +1,29 @@
+{
+  "status": "Fresh standalone RecurDyn 2023 dynamics",
+  "solver": "RecurDyn Solver 2023 Windows x64 10.1.11516.0",
+  "raw_force_channel": "Contact/Sphere To Box Contact/Stop/ContactPoints/ContactPoint1/NormalForce1",
+  "raw_spring_torque_channel": "Force/Rotational Spring Damper/Torsion/TZ_RSDA",
+  "samples": 601,
+  "measured": "normal_N",
+  "maximum_internal_step_s": 0.000125,
+  "output_step_s": 0.0005,
+  "peak_force_N": 18.63790336114141,
+  "maximum_contact_law_residual_N": 3.517186542012496e-13,
+  "maximum_torsion_law_residual_Nm": 1.1102230246251565e-16,
+  "maximum_torque_balance_residual_Nm": 0.06734734108269169,
+  "configuration": "The native hinge is initialized at the prescribed world pose; the relative angle is shifted by 0.08 rad. A 12 mm sphere hits the upper face of a 10 mm ground box.",
+  "step_refinement": {
+    "fine_maximum_internal_step_s": 3.125e-05,
+    "coarse_force_RMS_vs_catalog_N": 0.0021525462672735097,
+    "fine_force_RMS_vs_catalog_N": 0.00010118524488415777,
+    "fine_torque_balance_max_abs_Nm": 0.01695904067595394
+  },
+  "solver_sha256": "53d39dc8c27358005d15e8aa6210a95aca87eea5535db22615b30e3129bbe78d",
+  "artifact_sha256": {
+    "P01.rmd": "a670ec6362dda1ac7321842cd7a17be99f755664d2efcf2d75b5889ece2f4562",
+    "P01.rss": "b5b204896bce68e2867add006107c8a4896a4a1750d30f689459dd142b686b30",
+    "P01.rplt": "2a37e1556c977870bab50e6537e03262fbc4c6eedec7cfceac74cd3bc215ac0d",
+    "P01.msg": "2b760005f70383db7047233f0e95ff965ee6aac3784db55fb297367814e48c33",
+    "P01.csv": "efbe293900b45b1f12dc71f643d36730496185c506259eff1712342cb2f2c95b"
+  }
+}

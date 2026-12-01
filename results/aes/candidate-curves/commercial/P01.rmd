@@ -1,0 +1,102 @@
+!== RecurDyn tip-stop mechanism ==
+!
+PART / 1, GROUND
+, NAME = 'Ground'
+, TYPEENTITY = GENERAL
+MARKER / 1
+, NAME = 'Ground.Pivot'
+, PART = 1
+, QP = 0, 115, 0
+, REULER = 0, 0, 0
+
+MARKER / 2
+, NAME = 'Ground.Stop'
+, PART = 1
+, QP = -200, 80, -100
+, REULER = 0, 0, 0
+
+PART / 3
+, NAME = 'Arm'
+, TYPEENTITY = GENERAL
+, MASS = 1.0
+, CM = 4
+, IP = 4000.0, 4000.0, 4000.0, 0, 0, 0
+, QG = 0, 0, 0
+, REULER = 0, 0, 0
+, WZ = 3.5
+MARKER / 4
+, NAME = 'Arm.CM'
+, PART = 3
+, QP = 0, 115, 0
+, REULER = 0, 0, 0
+
+MARKER / 5
+, NAME = 'Arm.Pivot'
+, PART = 3
+, QP = 0, 115, 0
+, REULER = 0, 0, 0
+
+MARKER / 6
+, NAME = 'Arm.Tip'
+, PART = 3
+, QP = -104.66417916177504, 106.60895713323687, 0
+, REULER = 0, 0, 0
+
+JOINT / 1
+, NAME = 'Guide'
+, I = 5
+, J = 1
+, Revolute
+SPRINGDAMPER / 1
+, NAME = 'Torsion'
+, I = 5
+, J = 1
+, ROTATION
+, KT = 2000.0
+, CT = 45.0
+, TORQUE = 0
+, ANGLE = -0.08
+STOBOCONTACT / 1
+, NAME = 'Stop'
+, I = 6
+, J = 2
+, IRADIUS = 12.0
+, EPARAMETER = 1.2
+, HPARAMETER = 1
+, K = 24.0
+, KORDER = 1
+, C = 0
+, D_F_C = 0
+, S_F_C = 0
+, S_T_V = 100
+, D_T_V = 150
+, LENGTH = 400, 10, 200
+UNITS /
+, FORCE = Newton
+, FORCE_SYMBOL = 'N'
+, MASS = Kilogram
+, MASS_SYMBOL = 'kg'
+, LENGTH = Millimeter
+, LENGTH_SYMBOL = 'mm'
+, TIME = Second
+, TIME_SYMBOL = 's'
+ACCGRAV / IGRAV = 0, JGRAV = 0, KGRAV = 0
+OUTPUT/GRSAVE
+, RPLTSAVE = TRUE
+, MSGSAVE = TRUE
+, STEP_PLOT_FACTOR = 1
+, MATCH_ENDTIME = TRUE
+INTPAR / ADVHYBRID
+, KMAX = 2
+, HMAX = 0.000125
+, INITIAL_H = 1e-7
+, ERROR = 1e-5
+, NDAMPING = 1
+, INTERPOLATE_H
+SOLVEROPTION /
+, INITIALVELOCITY = RELATIVE
+INFO /
+, MODEL_NAME = 'P01'
+, CURRENT_SYSTEM_NAME = 'P01'
+END
+END

@@ -1,0 +1,1 @@
+{"engine": "drake", "version": "1.58.0", "coarse_dt_s": 0.004999986735731179, "fine_dt_s": 0.0024999933678655894, "integrator": "RK2"}

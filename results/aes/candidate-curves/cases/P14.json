@@ -1,0 +1,114 @@
+{
+  "id": "P14",
+  "title": "Heavy stroke",
+  "family": "Plunger and two sliding jaws",
+  "kind": "dynamics",
+  "x_label": "Time (s)",
+  "y_label": "Normal force (N)",
+  "reference_name": "DOP853 reference",
+  "methods": [
+    "NurbsCONTACT HHT",
+    "Drake point contact",
+    "MuJoCo matched law"
+  ],
+  "samples": 801,
+  "reference_range": [
+    0.0,
+    81.33812604211244
+  ],
+  "configuration": "A central punch drives two spring-return jaws on opposed slides. The measured load acts on the right jaw. Heavy stroke. Initial joint speeds (punch 0.25, left jaw 0, right jaw 0) in rad/s for hinges and m/s for slides. Normal stiffness 18000 N/m. All joints and drive values are specified in mechanisms.json.",
+  "evidence": "Independent generalized-coordinate equations with explicit gap gradients; two DOP853 tolerances and step caps. All three other engines are repeated at 125 and 62.5 microseconds. Curves use the finer step.",
+  "note": "Drake uses its native point-contact solver. MuJoCo advances its own joints and uses its signed-distance queries with a linear spring applied at the witnesses. NurbsCONTACT uses the analytic plane/spherical region query and its regional force assembly. Springs are frictionless; gravity is disabled.",
+  "sources": [
+    "results/aes/candidate-curves/mechanisms.json",
+    "benchmarks/aes/candidate_curves/mechanisms.cpp",
+    "benchmarks/aes/candidate_curves/external.py",
+    "benchmarks/aes/candidate_curves/planar.py"
+  ],
+  "metrics": {
+    "NurbsCONTACT HHT": {
+      "rms": 0.004073120927441752,
+      "max_abs": 0.026143385019827825,
+      "sampled_max": 81.33673204978449,
+      "sampled_min": 0.0
+    },
+    "Drake point contact": {
+      "rms": 0.004119240409694331,
+      "max_abs": 0.02736821262260669,
+      "sampled_max": 81.33762495864778,
+      "sampled_min": 0.0
+    },
+    "MuJoCo matched law": {
+      "rms": 0.00012608727159405534,
+      "max_abs": 0.0007527794120498754,
+      "sampled_max": 81.33850481193694,
+      "sampled_min": 0.0
+    }
+  },
+  "csv_sha256": "c0c0830faa54a86611bf0d3871eee9fca3bff0a7d4da8f18db2948e321c987c1",
+  "extra": {
+    "model": "split-jaw-press",
+    "time_step_displayed_s": 6.25e-05,
+    "sample_grid_s": 0.0005,
+    "reference": {
+      "peak_N": 81.33812604211244,
+      "peak_time_s": 0.13,
+      "impulse_Ns": 2.0465854514432884,
+      "loaded_windows": 3,
+      "ref_refinement_max_N": 8.598524642300376e-06,
+      "snapshots": {
+        "initial": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "peak": [
+          0.04244803650992406,
+          0.002874860905684378,
+          0.00045165473917344176
+        ],
+        "terminal": [
+          0.0001799394504061768,
+          0.008599257780514527,
+          0.015383775053420326
+        ]
+      }
+    },
+    "engines": {
+      "native": {
+        "refinement_max_N": 0.11988309673784125,
+        "fine_reference_max_q_error_by_joint": [
+          1.921813814628314e-06,
+          2.5563175335462443e-06,
+          1.6387490127769185e-06
+        ],
+        "fine_peak_N": 81.33673204978449,
+        "fine_impulse_Ns": 2.046563638733966
+      },
+      "drake": {
+        "refinement_max_N": 0.04693049095776125,
+        "fine_reference_max_q_error_by_joint": [
+          1.5410710417803188e-06,
+          2.4722659259755753e-06,
+          1.5404990149963868e-06
+        ],
+        "fine_peak_N": 81.33762495864778,
+        "fine_impulse_Ns": 2.046546790202152
+      },
+      "mujoco": {
+        "refinement_max_N": 0.01361763005008898,
+        "fine_reference_max_q_error_by_joint": [
+          7.99126705156028e-08,
+          1.996340236124633e-07,
+          1.0257303044436394e-07
+        ],
+        "fine_peak_N": 81.33850481193694,
+        "fine_impulse_Ns": 2.046591672142478
+      }
+    },
+    "versions": {
+      "drake": "1.58.0",
+      "mujoco": "3.4.0"
+    }
+  }
+}

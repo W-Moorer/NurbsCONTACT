@@ -1,0 +1,147 @@
+!== RecurDyn 2023 commercial shuttle ==
+!
+PART / 1, GROUND
+, NAME = 'Ground'
+, TYPEENTITY = GENERAL
+
+MARKER / 1
+, NAME = 'Ground.CM'
+, PART = 1
+, QP = 0, 0, 0
+, REULER = 0, 0, 0
+
+MARKER / 2
+, NAME = 'Ground.Slider'
+, PART = 1
+, QP = 0, 0, 0
+, REULER = 0, 0, 0
+
+PART / 3
+, NAME = 'Shuttle'
+, TYPEENTITY = GENERAL
+, MASS = 0.65
+, CM = 4
+, IP = 2000.0, 2000.0, 2000.0, 0, 0, 0
+, QG = 0, 0, 0
+, REULER = 0, 0, 0
+, VZ = -850.0
+
+MARKER / 4
+, NAME = 'Shuttle.CM'
+, PART = 3
+, QP = 0, 0, 0
+, REULER = 0, 0, 0
+
+MARKER / 5
+, NAME = 'Shuttle.Slider'
+, PART = 3
+, QP = 0, 0, 0
+, REULER = 0, 0, 0
+
+JOINT / 1
+, NAME = 'Guide'
+, I = 5
+, J = 2
+, Translational
+
+MARKER / 6
+, NAME = 'Shuttle.LeftContact'
+, PART = 3
+, QP = 0, 0, 0
+, REULER = 0, 0, 0
+
+MARKER / 7
+, NAME = 'Ground.LeftContact'
+, PART = 1
+, QP = -100, -100, -57
+, REULER = 0, 0, 0
+
+STOBOCONTACT / 1
+, NAME = 'Left'
+, I = 6
+, J = 7
+, IRADIUS = 20.0
+, EPARAMETER = 1.2
+, HPARAMETER = 1
+, K = 17.5
+, KORDER = 1
+, C = 0
+, D_F_C = 0
+, S_F_C = 0
+, S_T_V = 100
+, D_T_V = 150
+, LENGTH = 200, 200, 10
+
+MARKER / 8
+, NAME = 'Shuttle.RightContact'
+, PART = 3
+, QP = 0, 0, 0
+, REULER = 0, 0, 0
+
+MARKER / 9
+, NAME = 'Ground.RightContact'
+, PART = 1
+, QP = -100, -100, 47
+, REULER = 0, 0, 0
+
+STOBOCONTACT / 2
+, NAME = 'Right'
+, I = 8
+, J = 9
+, IRADIUS = 20.0
+, EPARAMETER = 1.2
+, HPARAMETER = 1
+, K = 17.5
+, KORDER = 1
+, C = 0
+, D_F_C = 0
+, S_F_C = 0
+, S_T_V = 100
+, D_T_V = 150
+, LENGTH = 200, 200, 10
+
+MARKER / 10
+, NAME = 'Ground.Anchor'
+, PART = 1
+, QP = 0, 0, -150
+, REULER = 0, 0, 0
+
+SPRINGDAMPER / 1
+, NAME = 'Centering'
+, I = 5
+, J = 10
+, TRANSLATION
+, K = 0.036
+, C = 0.00020999999999999998
+, LENGTH = 150
+, FORCE = 0
+
+UNITS /
+, FORCE = Newton
+, FORCE_SYMBOL = 'N'
+, MASS = Kilogram
+, MASS_SYMBOL = 'kg'
+, LENGTH = Millimeter
+, LENGTH_SYMBOL = 'mm'
+, TIME = Second
+, TIME_SYMBOL = 's'
+ACCGRAV / IGRAV = 0, JGRAV = 0, KGRAV = 0
+OUTPUT/GRSAVE
+, RPLTSAVE = TRUE
+, MSGSAVE = TRUE
+, STEP_PLOT_FACTOR = 1
+, MATCH_ENDTIME = TRUE
+INTPAR / ADVHYBRID
+, KMAX = 2
+, HMAX = 0.000125
+, INITIAL_H = 1e-7
+, ERROR = 1e-5
+, NDAMPING = 1
+, INTERPOLATE_H
+SOLVEROPTION /
+, INITIALVELOCITY = RELATIVE
+INFO /
+, MODEL_NAME = 'P06'
+, CURRENT_SYSTEM_NAME = 'P06'
+END
+END

@@ -1,0 +1,158 @@
+{
+  "id": "P05",
+  "title": "Rightward launch",
+  "family": "Shuttle between two stops",
+  "kind": "dynamics",
+  "x_label": "Time (s)",
+  "y_label": "Normal force (N)",
+  "reference_name": "DOP853 reference",
+  "methods": [
+    "NurbsCONTACT HHT",
+    "Drake point contact",
+    "MuJoCo matched law",
+    "RecurDyn native"
+  ],
+  "samples": 641,
+  "reference_range": [
+    0.0,
+    85.8898675569129
+  ],
+  "configuration": "A spring-centred carriage rebounds between fixed end stops. The measured load acts at the right stop. Rightward launch. Initial joint speeds (shuttle 0.85) in rad/s for hinges and m/s for slides. Normal stiffness 17500 N/m. All joints and drive values are specified in mechanisms.json.",
+  "evidence": "Independent generalized-coordinate equations with explicit gap gradients; two DOP853 tolerances and step caps. All three other engines are repeated at 125 and 62.5 microseconds. Curves use the finer step.",
+  "note": "Drake uses its native point-contact solver. MuJoCo advances its own joints and uses its signed-distance queries with a linear spring applied at the witnesses. NurbsCONTACT uses the analytic plane/spherical region query and its regional force assembly. Springs are frictionless; gravity is disabled.",
+  "sources": [
+    "results/aes/candidate-curves/mechanisms.json",
+    "benchmarks/aes/candidate_curves/mechanisms.cpp",
+    "benchmarks/aes/candidate_curves/external.py",
+    "benchmarks/aes/candidate_curves/planar.py",
+    "results/aes/candidate-curves/commercial/P05.csv",
+    "results/aes/candidate-curves/commercial/P05.json"
+  ],
+  "metrics": {
+    "NurbsCONTACT HHT": {
+      "rms": 0.0006633065677342745,
+      "max_abs": 0.004574096726644328,
+      "sampled_max": 85.88915568915941,
+      "sampled_min": 0.0
+    },
+    "Drake point contact": {
+      "rms": 0.0037262831164038292,
+      "max_abs": 0.023556963163794187,
+      "sampled_max": 85.88929783153856,
+      "sampled_min": 0.0
+    },
+    "MuJoCo matched law": {
+      "rms": 0.0010559471801332247,
+      "max_abs": 0.006160993513623314,
+      "sampled_max": 85.8897414459022,
+      "sampled_min": 0.0
+    },
+    "RecurDyn native": {
+      "rms": 0.025902825085009674,
+      "max_abs": 0.16946215448801372,
+      "sampled_max": 85.8732457365917,
+      "sampled_min": 0.0
+    }
+  },
+  "csv_sha256": "3ee4bc8bcde1bc39135c201bc5840ee797994f844b79383dcfce35beda871074",
+  "extra": {
+    "model": "double-stop-shuttle",
+    "time_step_displayed_s": 6.25e-05,
+    "sample_grid_s": 0.0005,
+    "reference": {
+      "peak_N": 85.8898675569129,
+      "peak_time_s": 0.0415,
+      "impulse_Ns": 2.0278699761300034,
+      "loaded_windows": 2,
+      "ref_refinement_max_N": 2.943695693469195e-05,
+      "snapshots": {
+        "initial": [
+          0.0
+        ],
+        "peak": [
+          0.031907992431823594
+        ],
+        "terminal": [
+          -0.019557971987073004
+        ]
+      }
+    },
+    "engines": {
+      "native": {
+        "refinement_max_N": 0.016299129602737494,
+        "fine_reference_max_q_error_by_joint": [
+          3.7041388004782627e-07
+        ],
+        "fine_peak_N": 85.88915568915941,
+        "fine_impulse_Ns": 2.0278732048700867
+      },
+      "drake": {
+        "refinement_max_N": 0.05281271158294798,
+        "fine_reference_max_q_error_by_joint": [
+          1.834201444533834e-06
+        ],
+        "fine_peak_N": 85.88929783153856,
+        "fine_impulse_Ns": 2.0278189899882895
+      },
+      "mujoco": {
+        "refinement_max_N": 0.013878655455660027,
+        "fine_reference_max_q_error_by_joint": [
+          4.918296429047564e-07
+        ],
+        "fine_peak_N": 85.8897414459022,
+        "fine_impulse_Ns": 2.0278654223288943
+      }
+    },
+    "versions": {
+      "drake": "1.58.0",
+      "mujoco": "3.4.0"
+    },
+    "commercial": {
+      "status": "Fresh standalone RecurDyn 2023 dynamics",
+      "raw_force_channels": [
+        "Contact/Sphere To Box Contact/Left/ContactPoints/ContactPoint1/NormalForce1",
+        "Contact/Sphere To Box Contact/Right/ContactPoints/ContactPoint1/NormalForce1"
+      ],
+      "configuration": "A rigid rotation maps catalog +x onto solver +z. The ground spring is anchored at z=-150 mm and has free length 150 mm.",
+      "springs": "Translational spring-damper, 36 N/m and 0.21 N s/m; the pair springs are 17,500 N/m with linear exponent and zero damping.",
+      "samples": 641,
+      "maximum_internal_step_s": 0.000125,
+      "output_step_s": 0.0005,
+      "maximum_normal_law_residual_N": [
+        5.684341886080802e-14,
+        5.684341886080802e-14
+      ],
+      "maximum_force_balance_residual_N": 1.7788695220247774,
+      "maximum_centering_law_residual_N": 6.661338147750939e-16,
+      "raw_centering_channel": "Force/Translational Spring Damper/Centering/FZ_TSDA",
+      "native_force_peaks_N": [
+        83.76590076563615,
+        85.8732457365917
+      ],
+      "measured": "right_normal_N",
+      "frames": "All 641 original outputs from 0 to 0.32 s. Force is the native normal-force channel.",
+      "step_refinement": {
+        "fine_maximum_internal_step_s": 3.125e-05,
+        "fine_balance_max_abs_N": 0.44574043118868456,
+        "right_load_change_max_abs_N": 0.15101707984359614,
+        "coarse_right_load_RMS_vs_catalog_N": 0.025902825085009674,
+        "fine_right_load_RMS_vs_catalog_N": 0.0030256672629021056
+      },
+      "channel_reader_validation": {
+        "fresh_control": "M01 commercial 55 mm sphere / plane",
+        "frames": 321,
+        "RPLT_vs_ProcessNet_max_force_N": 0.0,
+        "RPLT_vs_ProcessNet_max_position_m": 1.3877787807814457e-17
+      },
+      "solver_sha256": "53d39dc8c27358005d15e8aa6210a95aca87eea5535db22615b30e3129bbe78d",
+      "solver": "RecurDyn Solver 2023 Windows x64 10.1.11516.0",
+      "artifact_sha256": {
+        "P05.rmd": "3031b1a61ca1d8cc600f3626bf02f0a2acdef18b5da78e9faafc2ac5261da23e",
+        "P05.rss": "819f1bea018b2a856ecb7d0af1af5aef31d41f23496d38565bb7cba9cf8709dc",
+        "P05.rplt": "49e0140864482542f348ed8c9d06f4c7e444a28e17e7a3a330d15a9f81efd245",
+        "P05.msg": "bfba482225848b5b1059caef06c7f4bb314fd84f1506cfcad61d20ba46d4c3b0",
+        "P05.csv": "8240d0bc4131315b2826b378f0be1be14d5578b59001081590232c29853ea0dd"
+      }
+    }
+  }
+}

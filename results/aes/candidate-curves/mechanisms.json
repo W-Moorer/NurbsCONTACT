@@ -1,0 +1,1346 @@
+[
+  {
+    "key": "tip-stop-rocker",
+    "family": "Hinged arm and hard stop",
+    "bodies": [
+      {
+        "name": "arm",
+        "joint": "hinge",
+        "anchor": [
+          0.0,
+          0.115
+        ],
+        "axis": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "inertia": 0.004,
+        "spring": 2.0,
+        "damping": 0.045,
+        "q0": 0.08,
+        "v0": 3.5,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      }
+    ],
+    "features": [
+      {
+        "name": "stop",
+        "body": -1,
+        "kind": "plane",
+        "centre": [
+          0.105,
+          0.09
+        ],
+        "radius": 0.0,
+        "normal": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "name": "tip",
+        "body": 0,
+        "kind": "sphere",
+        "centre": [
+          0.105,
+          0.0
+        ],
+        "radius": 0.012,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pairs": [
+      [
+        0,
+        1
+      ]
+    ],
+    "watch": 0,
+    "k": 24000.0,
+    "duration": 0.3,
+    "description": "A hinged arm strikes a fixed horizontal stop with its spherical tip.",
+    "dt": 0.000125,
+    "output_dt": 0.0005,
+    "id": "P01",
+    "title": "Moderate entry"
+  },
+  {
+    "key": "tip-stop-rocker",
+    "family": "Hinged arm and hard stop",
+    "bodies": [
+      {
+        "name": "arm",
+        "joint": "hinge",
+        "anchor": [
+          0.0,
+          0.115
+        ],
+        "axis": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "inertia": 0.004,
+        "spring": 2.0,
+        "damping": 0.045,
+        "q0": 0.08,
+        "v0": 5.25,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      }
+    ],
+    "features": [
+      {
+        "name": "stop",
+        "body": -1,
+        "kind": "plane",
+        "centre": [
+          0.105,
+          0.09
+        ],
+        "radius": 0.0,
+        "normal": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "name": "tip",
+        "body": 0,
+        "kind": "sphere",
+        "centre": [
+          0.105,
+          0.0
+        ],
+        "radius": 0.012,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pairs": [
+      [
+        0,
+        1
+      ]
+    ],
+    "watch": 0,
+    "k": 24000.0,
+    "duration": 0.3,
+    "description": "A hinged arm strikes a fixed horizontal stop with its spherical tip.",
+    "dt": 0.000125,
+    "output_dt": 0.0005,
+    "id": "P02",
+    "title": "Fast entry"
+  },
+  {
+    "key": "opposed-rockers",
+    "family": "Opposed hinged arms",
+    "bodies": [
+      {
+        "name": "left arm",
+        "joint": "hinge",
+        "anchor": [
+          -0.048,
+          0.14
+        ],
+        "axis": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "inertia": 0.0035,
+        "spring": 1.25,
+        "damping": 0.021,
+        "q0": -0.25,
+        "v0": -3.2,
+        "rest": -0.2,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      },
+      {
+        "name": "right arm",
+        "joint": "hinge",
+        "anchor": [
+          0.048,
+          0.14
+        ],
+        "axis": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "inertia": 0.0052,
+        "spring": 1.65,
+        "damping": 0.03,
+        "q0": 0.25,
+        "v0": 1.5,
+        "rest": 0.2,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      }
+    ],
+    "features": [
+      {
+        "name": "left tip",
+        "body": 0,
+        "kind": "sphere",
+        "centre": [
+          0.0,
+          -0.1
+        ],
+        "radius": 0.021,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "right tip",
+        "body": 1,
+        "kind": "sphere",
+        "centre": [
+          0.0,
+          -0.1
+        ],
+        "radius": 0.021,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pairs": [
+      [
+        0,
+        1
+      ]
+    ],
+    "watch": 0,
+    "k": 21000.0,
+    "duration": 0.3,
+    "description": "Two independently hinged arms exchange momentum through their rounded tips.",
+    "dt": 0.000125,
+    "output_dt": 0.0005,
+    "id": "P03",
+    "title": "Closing arms"
+  },
+  {
+    "key": "opposed-rockers",
+    "family": "Opposed hinged arms",
+    "bodies": [
+      {
+        "name": "left arm",
+        "joint": "hinge",
+        "anchor": [
+          -0.048,
+          0.14
+        ],
+        "axis": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "inertia": 0.0035,
+        "spring": 1.25,
+        "damping": 0.021,
+        "q0": -0.25,
+        "v0": -3.2,
+        "rest": -0.2,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      },
+      {
+        "name": "right arm",
+        "joint": "hinge",
+        "anchor": [
+          0.048,
+          0.14
+        ],
+        "axis": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "inertia": 0.0052,
+        "spring": 1.65,
+        "damping": 0.03,
+        "q0": 0.25,
+        "v0": 0.0,
+        "rest": 0.2,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      }
+    ],
+    "features": [
+      {
+        "name": "left tip",
+        "body": 0,
+        "kind": "sphere",
+        "centre": [
+          0.0,
+          -0.1
+        ],
+        "radius": 0.021,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "right tip",
+        "body": 1,
+        "kind": "sphere",
+        "centre": [
+          0.0,
+          -0.1
+        ],
+        "radius": 0.021,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pairs": [
+      [
+        0,
+        1
+      ]
+    ],
+    "watch": 0,
+    "k": 21000.0,
+    "duration": 0.3,
+    "description": "Two independently hinged arms exchange momentum through their rounded tips.",
+    "dt": 0.000125,
+    "output_dt": 0.0005,
+    "id": "P04",
+    "title": "Single moving arm"
+  },
+  {
+    "key": "double-stop-shuttle",
+    "family": "Shuttle between two stops",
+    "bodies": [
+      {
+        "name": "shuttle",
+        "joint": "slide",
+        "anchor": [
+          0.0,
+          0.055
+        ],
+        "axis": [
+          1.0,
+          0.0
+        ],
+        "mass": 0.65,
+        "inertia": 0.002,
+        "spring": 36.0,
+        "damping": 0.21,
+        "q0": 0.0,
+        "v0": 0.85,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      }
+    ],
+    "features": [
+      {
+        "name": "left stop",
+        "body": -1,
+        "kind": "plane",
+        "centre": [
+          -0.047,
+          0.055
+        ],
+        "radius": 0.0,
+        "normal": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "name": "right stop",
+        "body": -1,
+        "kind": "plane",
+        "centre": [
+          0.047,
+          0.055
+        ],
+        "radius": 0.0,
+        "normal": [
+          -1.0,
+          0.0
+        ]
+      },
+      {
+        "name": "shuttle nose",
+        "body": 0,
+        "kind": "sphere",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.02,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pairs": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "watch": 1,
+    "k": 17500.0,
+    "duration": 0.32,
+    "description": "A spring-centred carriage rebounds between fixed end stops. The measured load acts at the right stop.",
+    "dt": 0.000125,
+    "output_dt": 0.0005,
+    "id": "P05",
+    "title": "Rightward launch"
+  },
+  {
+    "key": "double-stop-shuttle",
+    "family": "Shuttle between two stops",
+    "bodies": [
+      {
+        "name": "shuttle",
+        "joint": "slide",
+        "anchor": [
+          0.0,
+          0.055
+        ],
+        "axis": [
+          1.0,
+          0.0
+        ],
+        "mass": 0.65,
+        "inertia": 0.002,
+        "spring": 36.0,
+        "damping": 0.21,
+        "q0": 0.0,
+        "v0": -0.85,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      }
+    ],
+    "features": [
+      {
+        "name": "left stop",
+        "body": -1,
+        "kind": "plane",
+        "centre": [
+          -0.047,
+          0.055
+        ],
+        "radius": 0.0,
+        "normal": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "name": "right stop",
+        "body": -1,
+        "kind": "plane",
+        "centre": [
+          0.047,
+          0.055
+        ],
+        "radius": 0.0,
+        "normal": [
+          -1.0,
+          0.0
+        ]
+      },
+      {
+        "name": "shuttle nose",
+        "body": 0,
+        "kind": "sphere",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.02,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pairs": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "watch": 1,
+    "k": 17500.0,
+    "duration": 0.32,
+    "description": "A spring-centred carriage rebounds between fixed end stops. The measured load acts at the right stop.",
+    "dt": 0.000125,
+    "output_dt": 0.0005,
+    "id": "P06",
+    "title": "Leftward launch"
+  },
+  {
+    "key": "two-shoe-beam",
+    "family": "Pivoted beam on two shoes",
+    "bodies": [
+      {
+        "name": "beam",
+        "joint": "hinge",
+        "anchor": [
+          0.0,
+          0.042
+        ],
+        "axis": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "inertia": 0.006,
+        "spring": 0.72,
+        "damping": 0.018,
+        "q0": 0.0,
+        "v0": 2.15,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      }
+    ],
+    "features": [
+      {
+        "name": "bed",
+        "body": -1,
+        "kind": "plane",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.0,
+        "normal": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "name": "left shoe",
+        "body": 0,
+        "kind": "sphere",
+        "centre": [
+          -0.092,
+          -0.023
+        ],
+        "radius": 0.012,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "right shoe",
+        "body": 0,
+        "kind": "sphere",
+        "centre": [
+          0.092,
+          -0.023
+        ],
+        "radius": 0.012,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "watch": 1,
+    "k": 26000.0,
+    "duration": 0.28,
+    "description": "The central pivot fixes the beam height. Opposite shoes seat in turn on the bed; the right shoe is observed.",
+    "dt": 0.000125,
+    "output_dt": 0.0005,
+    "id": "P07",
+    "title": "Right shoe first"
+  },
+  {
+    "key": "two-shoe-beam",
+    "family": "Pivoted beam on two shoes",
+    "bodies": [
+      {
+        "name": "beam",
+        "joint": "hinge",
+        "anchor": [
+          0.0,
+          0.042
+        ],
+        "axis": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "inertia": 0.006,
+        "spring": 0.72,
+        "damping": 0.018,
+        "q0": 0.0,
+        "v0": -2.15,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      }
+    ],
+    "features": [
+      {
+        "name": "bed",
+        "body": -1,
+        "kind": "plane",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.0,
+        "normal": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "name": "left shoe",
+        "body": 0,
+        "kind": "sphere",
+        "centre": [
+          -0.092,
+          -0.023
+        ],
+        "radius": 0.012,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "right shoe",
+        "body": 0,
+        "kind": "sphere",
+        "centre": [
+          0.092,
+          -0.023
+        ],
+        "radius": 0.012,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "watch": 1,
+    "k": 26000.0,
+    "duration": 0.28,
+    "description": "The central pivot fixes the beam height. Opposite shoes seat in turn on the bed; the right shoe is observed.",
+    "dt": 0.000125,
+    "output_dt": 0.0005,
+    "id": "P08",
+    "title": "Left shoe first"
+  },
+  {
+    "key": "cam-rocker",
+    "family": "Eccentric cam and pivoted follower",
+    "bodies": [
+      {
+        "name": "rotor",
+        "joint": "hinge",
+        "anchor": [
+          0.0,
+          0.09
+        ],
+        "axis": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "inertia": 0.0014,
+        "spring": 0.0,
+        "damping": 0.0009,
+        "q0": 0.6,
+        "v0": 23.0,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      },
+      {
+        "name": "follower",
+        "joint": "hinge",
+        "anchor": [
+          0.108,
+          0.125
+        ],
+        "axis": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "inertia": 0.003,
+        "spring": 1.8,
+        "damping": 0.022,
+        "q0": 0.0,
+        "v0": 0.0,
+        "rest": -0.035,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      }
+    ],
+    "features": [
+      {
+        "name": "cam profile",
+        "body": 0,
+        "kind": "sphere",
+        "centre": [
+          0.011,
+          0.0
+        ],
+        "radius": 0.037,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "follower tip",
+        "body": 1,
+        "kind": "sphere",
+        "centre": [
+          -0.102,
+          0.016
+        ],
+        "radius": 0.012,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pairs": [
+      [
+        0,
+        1
+      ]
+    ],
+    "watch": 0,
+    "k": 19000.0,
+    "duration": 0.32,
+    "description": "An eccentric spherical cam drives a sprung articulated follower. Both angular motions respond to the contact torque.",
+    "dt": 0.000125,
+    "output_dt": 0.0005,
+    "id": "P09",
+    "title": "Nominal rotation"
+  },
+  {
+    "key": "cam-rocker",
+    "family": "Eccentric cam and pivoted follower",
+    "bodies": [
+      {
+        "name": "rotor",
+        "joint": "hinge",
+        "anchor": [
+          0.0,
+          0.09
+        ],
+        "axis": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "inertia": 0.0014,
+        "spring": 0.0,
+        "damping": 0.0009,
+        "q0": 0.6,
+        "v0": 33.0,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      },
+      {
+        "name": "follower",
+        "joint": "hinge",
+        "anchor": [
+          0.108,
+          0.125
+        ],
+        "axis": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "inertia": 0.003,
+        "spring": 1.8,
+        "damping": 0.022,
+        "q0": 0.0,
+        "v0": 0.0,
+        "rest": -0.035,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      }
+    ],
+    "features": [
+      {
+        "name": "cam profile",
+        "body": 0,
+        "kind": "sphere",
+        "centre": [
+          0.011,
+          0.0
+        ],
+        "radius": 0.037,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "follower tip",
+        "body": 1,
+        "kind": "sphere",
+        "centre": [
+          -0.102,
+          0.016
+        ],
+        "radius": 0.012,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pairs": [
+      [
+        0,
+        1
+      ]
+    ],
+    "watch": 0,
+    "k": 19000.0,
+    "duration": 0.32,
+    "description": "An eccentric spherical cam drives a sprung articulated follower. Both angular motions respond to the contact torque.",
+    "dt": 0.000125,
+    "output_dt": 0.0005,
+    "id": "P10",
+    "title": "Faster rotation"
+  },
+  {
+    "key": "wedge-plunger",
+    "family": "Translating wedge and plunger",
+    "bodies": [
+      {
+        "name": "wedge",
+        "joint": "slide",
+        "anchor": [
+          -0.01,
+          0.058
+        ],
+        "axis": [
+          1.0,
+          0.0
+        ],
+        "mass": 0.8,
+        "inertia": 0.002,
+        "spring": 380.0,
+        "damping": 1.2,
+        "q0": 0.0,
+        "v0": 0.32,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 15.0,
+        "pulse_s": 0.09
+      },
+      {
+        "name": "plunger",
+        "joint": "slide",
+        "anchor": [
+          0.0,
+          0.08
+        ],
+        "axis": [
+          0.0,
+          1.0
+        ],
+        "mass": 0.32,
+        "inertia": 0.002,
+        "spring": 650.0,
+        "damping": 0.55,
+        "q0": 0.0,
+        "v0": 0.0,
+        "rest": 0.0,
+        "bias": -1.8,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      }
+    ],
+    "features": [
+      {
+        "name": "inclined face",
+        "body": 0,
+        "kind": "plane",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.0,
+        "normal": [
+          0.33035042472810605,
+          0.9438583563660174
+        ]
+      },
+      {
+        "name": "plunger tip",
+        "body": 1,
+        "kind": "sphere",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.013,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pairs": [
+      [
+        0,
+        1
+      ]
+    ],
+    "watch": 0,
+    "k": 14500.0,
+    "duration": 0.28,
+    "description": "An inclined working face pushes the spherical end of a vertically guided plunger.",
+    "dt": 0.000125,
+    "output_dt": 0.0005,
+    "id": "P11",
+    "title": "Light actuation"
+  },
+  {
+    "key": "wedge-plunger",
+    "family": "Translating wedge and plunger",
+    "bodies": [
+      {
+        "name": "wedge",
+        "joint": "slide",
+        "anchor": [
+          -0.01,
+          0.058
+        ],
+        "axis": [
+          1.0,
+          0.0
+        ],
+        "mass": 0.8,
+        "inertia": 0.002,
+        "spring": 380.0,
+        "damping": 1.2,
+        "q0": 0.0,
+        "v0": 0.32,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 26.0,
+        "pulse_s": 0.09
+      },
+      {
+        "name": "plunger",
+        "joint": "slide",
+        "anchor": [
+          0.0,
+          0.08
+        ],
+        "axis": [
+          0.0,
+          1.0
+        ],
+        "mass": 0.32,
+        "inertia": 0.002,
+        "spring": 650.0,
+        "damping": 0.55,
+        "q0": 0.0,
+        "v0": 0.0,
+        "rest": 0.0,
+        "bias": -1.8,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      }
+    ],
+    "features": [
+      {
+        "name": "inclined face",
+        "body": 0,
+        "kind": "plane",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.0,
+        "normal": [
+          0.33035042472810605,
+          0.9438583563660174
+        ]
+      },
+      {
+        "name": "plunger tip",
+        "body": 1,
+        "kind": "sphere",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.013,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pairs": [
+      [
+        0,
+        1
+      ]
+    ],
+    "watch": 0,
+    "k": 14500.0,
+    "duration": 0.28,
+    "description": "An inclined working face pushes the spherical end of a vertically guided plunger.",
+    "dt": 0.000125,
+    "output_dt": 0.0005,
+    "id": "P12",
+    "title": "Heavy actuation"
+  },
+  {
+    "key": "split-jaw-press",
+    "family": "Plunger and two sliding jaws",
+    "bodies": [
+      {
+        "name": "punch",
+        "joint": "slide",
+        "anchor": [
+          0.0,
+          0.138
+        ],
+        "axis": [
+          0.0,
+          -1.0
+        ],
+        "mass": 0.84,
+        "inertia": 0.002,
+        "spring": 620.0,
+        "damping": 1.45,
+        "q0": 0.0,
+        "v0": 0.25,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 24.0,
+        "pulse_s": 0.09
+      },
+      {
+        "name": "left jaw",
+        "joint": "slide",
+        "anchor": [
+          -0.035,
+          0.097
+        ],
+        "axis": [
+          -1.0,
+          0.0
+        ],
+        "mass": 0.42,
+        "inertia": 0.002,
+        "spring": 850.0,
+        "damping": 0.75,
+        "q0": 0.0,
+        "v0": 0.0,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      },
+      {
+        "name": "right jaw",
+        "joint": "slide",
+        "anchor": [
+          0.035,
+          0.097
+        ],
+        "axis": [
+          1.0,
+          0.0
+        ],
+        "mass": 0.6,
+        "inertia": 0.002,
+        "spring": 1050.0,
+        "damping": 0.83,
+        "q0": 0.0,
+        "v0": 0.0,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      }
+    ],
+    "features": [
+      {
+        "name": "punch",
+        "body": 0,
+        "kind": "sphere",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.023,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "left jaw",
+        "body": 1,
+        "kind": "sphere",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.017,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "right jaw",
+        "body": 2,
+        "kind": "sphere",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.017,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "watch": 1,
+    "k": 18000.0,
+    "duration": 0.4,
+    "description": "A central punch drives two spring-return jaws on opposed slides. The measured load acts on the right jaw.",
+    "dt": 0.000125,
+    "output_dt": 0.0005,
+    "id": "P13",
+    "title": "Light stroke"
+  },
+  {
+    "key": "split-jaw-press",
+    "family": "Plunger and two sliding jaws",
+    "bodies": [
+      {
+        "name": "punch",
+        "joint": "slide",
+        "anchor": [
+          0.0,
+          0.138
+        ],
+        "axis": [
+          0.0,
+          -1.0
+        ],
+        "mass": 0.84,
+        "inertia": 0.002,
+        "spring": 620.0,
+        "damping": 1.45,
+        "q0": 0.0,
+        "v0": 0.25,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 42.0,
+        "pulse_s": 0.09
+      },
+      {
+        "name": "left jaw",
+        "joint": "slide",
+        "anchor": [
+          -0.035,
+          0.097
+        ],
+        "axis": [
+          -1.0,
+          0.0
+        ],
+        "mass": 0.42,
+        "inertia": 0.002,
+        "spring": 850.0,
+        "damping": 0.75,
+        "q0": 0.0,
+        "v0": 0.0,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      },
+      {
+        "name": "right jaw",
+        "joint": "slide",
+        "anchor": [
+          0.035,
+          0.097
+        ],
+        "axis": [
+          1.0,
+          0.0
+        ],
+        "mass": 0.6,
+        "inertia": 0.002,
+        "spring": 1050.0,
+        "damping": 0.83,
+        "q0": 0.0,
+        "v0": 0.0,
+        "rest": 0.0,
+        "bias": 0.0,
+        "amplitude": 0.0,
+        "pulse_s": 0.09
+      }
+    ],
+    "features": [
+      {
+        "name": "punch",
+        "body": 0,
+        "kind": "sphere",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.023,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "left jaw",
+        "body": 1,
+        "kind": "sphere",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.017,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "right jaw",
+        "body": 2,
+        "kind": "sphere",
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.017,
+        "normal": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "watch": 1,
+    "k": 18000.0,
+    "duration": 0.4,
+    "description": "A central punch drives two spring-return jaws on opposed slides. The measured load acts on the right jaw.",
+    "dt": 0.000125,
+    "output_dt": 0.0005,
+    "id": "P14",
+    "title": "Heavy stroke"
+  }
+]

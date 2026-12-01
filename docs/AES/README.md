@@ -4,6 +4,8 @@
 
 The source follows the Elsevier CAS single-column layout of the ICRL `CoFlexSim-AES` manuscript. Add the confirmed author order, affiliations, and corresponding author before preparing the submission metadata.
 
+For case selection, the [mechanism and response atlas](../../results/aes/candidate-curves/atlas.pdf) shows 25 operating cases and their Blender assembly, motion and contact views. The [Chinese selection guide](../../results/aes/candidate-curves/README.md) links each figure to its synchronized solver histories and validation record.
+
 ## Research status
 
 The paper develops a conservative test for changes in overlap topology on trimmed CAD solids. For convex paraboloidal pads against a covering plane, a second result eliminates the surface coordinates from the support decision. The free-body experiment measures the angular impulse lost when a support appears and disappears within a step. The single-axis rotor compares the cost of the scalar reduction, a general CAD search and localized patch CCD at the same peak-moment error threshold. [Proof, controls and reproduction commands](../../results/aes/contact-research/rotating-events/README.md)

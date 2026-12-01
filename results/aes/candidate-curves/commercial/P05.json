@@ -1,0 +1,47 @@
+{
+  "status": "Fresh standalone RecurDyn 2023 dynamics",
+  "raw_force_channels": [
+    "Contact/Sphere To Box Contact/Left/ContactPoints/ContactPoint1/NormalForce1",
+    "Contact/Sphere To Box Contact/Right/ContactPoints/ContactPoint1/NormalForce1"
+  ],
+  "configuration": "A rigid rotation maps catalog +x onto solver +z. The ground spring is anchored at z=-150 mm and has free length 150 mm.",
+  "springs": "Translational spring-damper, 36 N/m and 0.21 N s/m; the pair springs are 17,500 N/m with linear exponent and zero damping.",
+  "samples": 641,
+  "maximum_internal_step_s": 0.000125,
+  "output_step_s": 0.0005,
+  "maximum_normal_law_residual_N": [
+    5.684341886080802e-14,
+    5.684341886080802e-14
+  ],
+  "maximum_force_balance_residual_N": 1.7788695220247774,
+  "maximum_centering_law_residual_N": 6.661338147750939e-16,
+  "raw_centering_channel": "Force/Translational Spring Damper/Centering/FZ_TSDA",
+  "native_force_peaks_N": [
+    83.76590076563615,
+    85.8732457365917
+  ],
+  "measured": "right_normal_N",
+  "frames": "All 641 original outputs from 0 to 0.32 s. Force is the native normal-force channel.",
+  "step_refinement": {
+    "fine_maximum_internal_step_s": 3.125e-05,
+    "fine_balance_max_abs_N": 0.44574043118868456,
+    "right_load_change_max_abs_N": 0.15101707984359614,
+    "coarse_right_load_RMS_vs_catalog_N": 0.025902825085009674,
+    "fine_right_load_RMS_vs_catalog_N": 0.0030256672629021056
+  },
+  "channel_reader_validation": {
+    "fresh_control": "M01 commercial 55 mm sphere / plane",
+    "frames": 321,
+    "RPLT_vs_ProcessNet_max_force_N": 0.0,
+    "RPLT_vs_ProcessNet_max_position_m": 1.3877787807814457e-17
+  },
+  "solver_sha256": "53d39dc8c27358005d15e8aa6210a95aca87eea5535db22615b30e3129bbe78d",
+  "solver": "RecurDyn Solver 2023 Windows x64 10.1.11516.0",
+  "artifact_sha256": {
+    "P05.rmd": "3031b1a61ca1d8cc600f3626bf02f0a2acdef18b5da78e9faafc2ac5261da23e",
+    "P05.rss": "819f1bea018b2a856ecb7d0af1af5aef31d41f23496d38565bb7cba9cf8709dc",
+    "P05.rplt": "49e0140864482542f348ed8c9d06f4c7e444a28e17e7a3a330d15a9f81efd245",
+    "P05.msg": "bfba482225848b5b1059caef06c7f4bb314fd84f1506cfcad61d20ba46d4c3b0",
+    "P05.csv": "8240d0bc4131315b2826b378f0be1be14d5578b59001081590232c29853ea0dd"
+  }
+}

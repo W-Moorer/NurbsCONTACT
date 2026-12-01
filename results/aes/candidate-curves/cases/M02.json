@@ -1,0 +1,83 @@
+{
+  "id": "M02",
+  "title": "Head-on impact of two guided spheres",
+  "family": "Guided sphere impact",
+  "kind": "dynamics",
+  "x_label": "Time (ms)",
+  "y_label": "Normal force (N)",
+  "reference_name": "Closed-form force",
+  "methods": [
+    "STEP / HHT",
+    "MuJoCo RK4",
+    "Drake RK3",
+    "RecurDyn"
+  ],
+  "samples": 321,
+  "reference_range": [
+    0.0,
+    22.495134694260535
+  ],
+  "configuration": "Two 1 kg sliders, 55 mm nominal radii, 140 mm initial centre spacing and 61 mm encounter radii. Initial velocities +0.225 and −0.225 m/s. Zero gravity, 5 kN/m unilateral spring, 0.5 ms solver steps.",
+  "evidence": "Fresh STEP/HHT and MuJoCo runs plus recorded Drake 1.58.0 and RecurDyn 2023 normal forces. Each force is checked against its own pose. Archived records match their published RMS errors.",
+  "note": "The 12 mm contact layer is represented by the encounter geometry.",
+  "sources": [
+    "benchmarks/engines/rigid.py",
+    "benchmarks/engines/recurdyn.py",
+    "benchmarks/aes/candidate_curves/legacy.py",
+    "results/aes/drake-analytic-linux.json",
+    "results/aes/candidate-curves/cases/M02-sources/drake.csv",
+    "results/aes/recurdyn-analytic-windows.json",
+    "results/aes/candidate-curves/cases/M02-sources/recurdyn.csv"
+  ],
+  "metrics": {
+    "STEP / HHT": {
+      "rms": 0.003431765917918917,
+      "max_abs": 0.018099257249933776,
+      "sampled_max": 22.493707668323065,
+      "sampled_min": 0.0
+    },
+    "MuJoCo RK4": {
+      "rms": 6.910638038930734e-07,
+      "max_abs": 3.6201385464895708e-06,
+      "sampled_max": 22.495134580878677,
+      "sampled_min": 0.0
+    },
+    "Drake RK3": {
+      "rms": 6.260978500935443e-05,
+      "max_abs": 0.00021742547302494586,
+      "sampled_max": 22.49495339597153,
+      "sampled_min": 0.0
+    },
+    "RecurDyn": {
+      "rms": 0.014310576791119934,
+      "max_abs": 0.07548817754101755,
+      "sampled_max": 22.471432980415216,
+      "sampled_min": 0.0
+    }
+  },
+  "csv_sha256": "92523ef6cf2895f33fe0854e9533faa436d2a10136e67fc8099ed76e1c9102e8",
+  "extra": {
+    "native": {
+      "program": "nc_contact.exe",
+      "sha256": "985184cbd88bfc789edb013560960d7c1aed569aec13e5b47a1b1d40bb2ff013"
+    },
+    "mujoco": "3.4.0",
+    "sample_grid": "includes t=0 and t=160 ms; no interpolation",
+    "activation_ms": 40.0,
+    "effective_mass_kg": 0.5,
+    "archived_engines": {
+      "drake": {
+        "original_path": "build/aes-benchmark/linux-drake/spheres-runge_kutta3-500us.csv",
+        "version": "1.58.0",
+        "source_sha256": "27747d54560b4e1d2cc956ed0cdebe08d065e3e591e084689663f63d2285d2c8",
+        "maximum_force_law_residual_N": 8.704148513061227e-14
+      },
+      "recurdyn": {
+        "original_path": "build/aes-benchmark/recurdyn-analytic/spheres-500us.csv",
+        "version": "10.1.40231.2023 x64",
+        "source_sha256": "835f67bbc6bdc77dd8302a417dc7050fdcd91501ed016e638296564701316170",
+        "maximum_force_law_residual_N": 1.5631940186722204e-13
+      }
+    }
+  }
+}

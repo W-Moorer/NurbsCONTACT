@@ -1,0 +1,140 @@
+{
+  "id": "P01",
+  "title": "Moderate entry",
+  "family": "Hinged arm and hard stop",
+  "kind": "dynamics",
+  "x_label": "Time (s)",
+  "y_label": "Normal force (N)",
+  "reference_name": "DOP853 reference",
+  "methods": [
+    "NurbsCONTACT HHT",
+    "Drake point contact",
+    "MuJoCo matched law",
+    "RecurDyn native"
+  ],
+  "samples": 601,
+  "reference_range": [
+    0.0,
+    18.648113822866545
+  ],
+  "configuration": "A hinged arm strikes a fixed horizontal stop with its spherical tip. Moderate entry. Initial joint speeds (arm 3.5) in rad/s for hinges and m/s for slides. Normal stiffness 24000 N/m. All joints and drive values are specified in mechanisms.json.",
+  "evidence": "Independent generalized-coordinate equations with explicit gap gradients; two DOP853 tolerances and step caps. All three other engines are repeated at 125 and 62.5 microseconds. Curves use the finer step.",
+  "note": "Drake uses its native point-contact solver. MuJoCo advances its own joints and uses its signed-distance queries with a linear spring applied at the witnesses. NurbsCONTACT uses the analytic plane/spherical region query and its regional force assembly. Springs are frictionless; gravity is disabled.",
+  "sources": [
+    "results/aes/candidate-curves/mechanisms.json",
+    "benchmarks/aes/candidate_curves/mechanisms.cpp",
+    "benchmarks/aes/candidate_curves/external.py",
+    "benchmarks/aes/candidate_curves/planar.py",
+    "results/aes/candidate-curves/commercial/P01.csv",
+    "results/aes/candidate-curves/commercial/P01.json"
+  ],
+  "metrics": {
+    "NurbsCONTACT HHT": {
+      "rms": 0.00010158717752676208,
+      "max_abs": 0.0010798855596405588,
+      "sampled_max": 18.647640042187525,
+      "sampled_min": 0.0
+    },
+    "Drake point contact": {
+      "rms": 0.0002502325697209599,
+      "max_abs": 0.002593337875777868,
+      "sampled_max": 18.64758514109618,
+      "sampled_min": 0.0
+    },
+    "MuJoCo matched law": {
+      "rms": 7.628243275502757e-06,
+      "max_abs": 5.344241103699687e-05,
+      "sampled_max": 18.64806083150504,
+      "sampled_min": 0.0
+    },
+    "RecurDyn native": {
+      "rms": 0.0021525462672735097,
+      "max_abs": 0.023190323163496673,
+      "sampled_max": 18.63790336114141,
+      "sampled_min": 0.0
+    }
+  },
+  "csv_sha256": "278cb9b75b26c74f884f74db444876bdb09cf45a9e6c0cd4c6bbeb1d6f4c0eb9",
+  "extra": {
+    "model": "tip-stop-rocker",
+    "time_step_displayed_s": 6.25e-05,
+    "sample_grid_s": 0.0005,
+    "reference": {
+      "peak_N": 18.648113822866545,
+      "peak_time_s": 0.021,
+      "impulse_Ns": 0.13621927131760564,
+      "loaded_windows": 1,
+      "ref_refinement_max_N": 4.0947578483496727e-07,
+      "snapshots": {
+        "initial": [
+          0.08
+        ],
+        "peak": [
+          0.1315889988193037
+        ],
+        "terminal": [
+          0.029845587457138566
+        ]
+      }
+    },
+    "engines": {
+      "native": {
+        "refinement_max_N": 0.0030886358723947183,
+        "fine_reference_max_q_error_by_joint": [
+          1.8639553813894032e-06
+        ],
+        "fine_peak_N": 18.647640042187525,
+        "fine_impulse_Ns": 0.13621847170017104
+      },
+      "drake": {
+        "refinement_max_N": 0.007914546279019996,
+        "fine_reference_max_q_error_by_joint": [
+          1.0493930507476934e-06
+        ],
+        "fine_peak_N": 18.64758514109618,
+        "fine_impulse_Ns": 0.1362094036541288
+      },
+      "mujoco": {
+        "refinement_max_N": 0.00021066713706829887,
+        "fine_reference_max_q_error_by_joint": [
+          1.56267485684064e-07
+        ],
+        "fine_peak_N": 18.64806083150504,
+        "fine_impulse_Ns": 0.136218859904276
+      }
+    },
+    "versions": {
+      "drake": "1.58.0",
+      "mujoco": "3.4.0"
+    },
+    "commercial": {
+      "status": "Fresh standalone RecurDyn 2023 dynamics",
+      "solver": "RecurDyn Solver 2023 Windows x64 10.1.11516.0",
+      "raw_force_channel": "Contact/Sphere To Box Contact/Stop/ContactPoints/ContactPoint1/NormalForce1",
+      "raw_spring_torque_channel": "Force/Rotational Spring Damper/Torsion/TZ_RSDA",
+      "samples": 601,
+      "measured": "normal_N",
+      "maximum_internal_step_s": 0.000125,
+      "output_step_s": 0.0005,
+      "peak_force_N": 18.63790336114141,
+      "maximum_contact_law_residual_N": 3.517186542012496e-13,
+      "maximum_torsion_law_residual_Nm": 1.1102230246251565e-16,
+      "maximum_torque_balance_residual_Nm": 0.06734734108269169,
+      "configuration": "The native hinge is initialized at the prescribed world pose; the relative angle is shifted by 0.08 rad. A 12 mm sphere hits the upper face of a 10 mm ground box.",
+      "step_refinement": {
+        "fine_maximum_internal_step_s": 3.125e-05,
+        "coarse_force_RMS_vs_catalog_N": 0.0021525462672735097,
+        "fine_force_RMS_vs_catalog_N": 0.00010118524488415777,
+        "fine_torque_balance_max_abs_Nm": 0.01695904067595394
+      },
+      "solver_sha256": "53d39dc8c27358005d15e8aa6210a95aca87eea5535db22615b30e3129bbe78d",
+      "artifact_sha256": {
+        "P01.rmd": "a670ec6362dda1ac7321842cd7a17be99f755664d2efcf2d75b5889ece2f4562",
+        "P01.rss": "b5b204896bce68e2867add006107c8a4896a4a1750d30f689459dd142b686b30",
+        "P01.rplt": "2a37e1556c977870bab50e6537e03262fbc4c6eedec7cfceac74cd3bc215ac0d",
+        "P01.msg": "2b760005f70383db7047233f0e95ff965ee6aac3784db55fb297367814e48c33",
+        "P01.csv": "efbe293900b45b1f12dc71f643d36730496185c506259eff1712342cb2f2c95b"
+      }
+    }
+  }
+}

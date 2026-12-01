@@ -1,0 +1,37 @@
+{
+  "audit": "Exact row-by-row comparison of the native RecurDyn time and normal-force channels with the plotted 125 microsecond histories and reported force metrics.",
+  "cases": {
+    "P01": {
+      "frames": 601,
+      "native_rplt_sha256": "2a37e1556c977870bab50e6537e03262fbc4c6eedec7cfceac74cd3bc215ac0d",
+      "plotted_csv_sha256": "278cb9b75b26c74f884f74db444876bdb09cf45a9e6c0cd4c6bbeb1d6f4c0eb9",
+      "time_max_abs_difference_s": 0.0,
+      "force_max_abs_difference_N": 0.0,
+      "rms_vs_catalog_reference_N": 0.0021525462672735097
+    },
+    "P02": {
+      "frames": 601,
+      "native_rplt_sha256": "05b43e5449f51c9e2acc293f5076dfee640b3d7e8fcf4cf54ae58125265d5ce7",
+      "plotted_csv_sha256": "174d13f9c1eb275e7f56cfd81b9890bddd08a8af7a0507b3bccd3c293e0bacac",
+      "time_max_abs_difference_s": 0.0,
+      "force_max_abs_difference_N": 0.0,
+      "rms_vs_catalog_reference_N": 0.004688265191497553
+    },
+    "P05": {
+      "frames": 641,
+      "native_rplt_sha256": "49e0140864482542f348ed8c9d06f4c7e444a28e17e7a3a330d15a9f81efd245",
+      "plotted_csv_sha256": "3ee4bc8bcde1bc39135c201bc5840ee797994f844b79383dcfce35beda871074",
+      "time_max_abs_difference_s": 0.0,
+      "force_max_abs_difference_N": 0.0,
+      "rms_vs_catalog_reference_N": 0.025902825085009674
+    },
+    "P06": {
+      "frames": 641,
+      "native_rplt_sha256": "283155a2833c79f84d5193fea5f21cdda7f815f96d7b236b136b57545e522668",
+      "plotted_csv_sha256": "6980d68b1dd2a1a41fb23c5bf405207beb6808f06a729ea4fb47b85e87c97b05",
+      "time_max_abs_difference_s": 0.0,
+      "force_max_abs_difference_N": 0.0,
+      "rms_vs_catalog_reference_N": 0.038630219568105605
+    }
+  }
+}

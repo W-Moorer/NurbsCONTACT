@@ -1,0 +1,13 @@
+{
+  "fresh_control": "M01 commercial 55 mm sphere / plane",
+  "frames": 321,
+  "RPLT_vs_ProcessNet_max_force_N": 0.0,
+  "RPLT_vs_ProcessNet_max_position_m": 1.3877787807814457e-17,
+  "raw_artifacts": {
+    "M01-control.rmd": "8d6bab68ffcf653e8f75eaf1efc8abb351dea8f7d093876e126833d43ab4fe52",
+    "M01-control.rss": "b469aaf7d9074b7ba33006c871d06d0f1fa79c753507413582f46ac27fd5af1b",
+    "M01-control.rplt": "3eaa932c5a928e5bbf6215e32e4fc47082b477b3a86deaba07b280c0f0fb854c",
+    "M01-control.msg": "302a67cbcfe9103ca290ddadec474c34930ded518e7aebbe71b375a1d250b948"
+  },
+  "source": "results/aes/candidate-curves/cases/M01-sources/recurdyn.csv"
+}

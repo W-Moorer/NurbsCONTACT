@@ -1,0 +1,82 @@
+{
+  "id": "L01",
+  "title": "Fifty periods of unilateral spring contact",
+  "family": "Single-sided spring oscillator",
+  "kind": "dynamics",
+  "x_label": "Time (s)",
+  "y_label": "Unilateral spring force (N)",
+  "reference_name": "Piecewise analytic",
+  "methods": [
+    "NurbsCONTACT HHT",
+    "MuJoCo RK4",
+    "Drake RK2"
+  ],
+  "samples": 6138,
+  "reference_range": [
+    0.0,
+    0.1
+  ],
+  "configuration": "Unit mass and amplitude, unit bilateral stiffness, unilateral stiffness 0.1. Release from rest in compression.",
+  "evidence": "All three engines traverse all 100 contact transitions in 50 periods. The native HHT maximum transition-time error is 0.2093 ms.",
+  "note": "The paper specifies a scalar equation and free parameters. All integrators use that same law. The Blender model illustrates its two springs and slider.",
+  "sources": [
+    "https://doi.org/10.1007/978-3-540-89105-5_15",
+    "https://doi.org/10.1093/imamat/hxq045",
+    "benchmarks/aes/literature_validation.py",
+    "benchmarks/aes/candidate_curves/oscillator.py",
+    "benchmarks/hht/main.cpp",
+    "results/aes/literature-validation.json",
+    "results/aes/candidate-curves/cases/L01-sources"
+  ],
+  "metrics": {
+    "NurbsCONTACT HHT": {
+      "rms": 6.290175045668741e-06,
+      "max_abs": 2.192592447797237e-05,
+      "sampled_max": 0.1,
+      "sampled_min": 0.0
+    },
+    "MuJoCo RK4": {
+      "rms": 9.888481081428147e-10,
+      "max_abs": 3.1609048989356126e-09,
+      "sampled_max": 0.10000000000001437,
+      "sampled_min": 0.0
+    },
+    "Drake RK2": {
+      "rms": 1.0024437097680053e-05,
+      "max_abs": 3.494434913118086e-05,
+      "sampled_max": 0.10000005640874421,
+      "sampled_min": 0.0
+    }
+  },
+  "csv_sha256": "e48ee8f7680d59d012f1eaefa12fb663855a4f5a791b6bde5e6ba33ff06a2dd0",
+  "extra": {
+    "native": {
+      "program": "nc_hht.exe",
+      "sha256": "4d6bd2dbd31196e7438e5a66b02b596a60124faf6bba358730cb5ff471ecced9"
+    },
+    "period_s": 6.136983719436448,
+    "cycles": 50,
+    "events": 100,
+    "max_native_event_error_s": 0.00020928220578753098,
+    "engines": {
+      "mujoco": {
+        "engine": "mujoco",
+        "version": "3.4.0",
+        "coarse_dt_s": 0.004999986735731179,
+        "fine_dt_s": 0.0024999933678655894,
+        "integrator": "RK4",
+        "max_refinement_N": 1.4164609332678602e-08
+      },
+      "drake": {
+        "engine": "drake",
+        "version": "1.58.0",
+        "coarse_dt_s": 0.004999986735731179,
+        "fine_dt_s": 0.0024999933678655894,
+        "integrator": "RK2",
+        "max_refinement_N": 0.00010484364455866282
+      }
+    },
+    "reference_step": "closed-form piecewise harmonic branches",
+    "native_dt_s": 0.0024999933678655894
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "P09",
+  "title": "Nominal rotation",
+  "family": "Eccentric cam and pivoted follower",
+  "kind": "dynamics",
+  "x_label": "Time (s)",
+  "y_label": "Normal force (N)",
+  "reference_name": "DOP853 reference",
+  "methods": [
+    "NurbsCONTACT HHT",
+    "Drake point contact",
+    "MuJoCo matched law"
+  ],
+  "samples": 641,
+  "reference_range": [
+    0.0,
+    18.1089527510629
+  ],
+  "configuration": "An eccentric spherical cam drives a sprung articulated follower. Both angular motions respond to the contact torque. Nominal rotation. Initial joint speeds (rotor 23, follower 0) in rad/s for hinges and m/s for slides. Normal stiffness 19000 N/m. All joints and drive values are specified in mechanisms.json.",
+  "evidence": "Independent generalized-coordinate equations with explicit gap gradients; two DOP853 tolerances and step caps. All three other engines are repeated at 125 and 62.5 microseconds. Curves use the finer step.",
+  "note": "Drake uses its native point-contact solver. MuJoCo advances its own joints and uses its signed-distance queries with a linear spring applied at the witnesses. NurbsCONTACT uses the analytic plane/spherical region query and its regional force assembly. Springs are frictionless; gravity is disabled.",
+  "sources": [
+    "results/aes/candidate-curves/mechanisms.json",
+    "benchmarks/aes/candidate_curves/mechanisms.cpp",
+    "benchmarks/aes/candidate_curves/external.py",
+    "benchmarks/aes/candidate_curves/planar.py"
+  ],
+  "metrics": {
+    "NurbsCONTACT HHT": {
+      "rms": 0.0002724055909255123,
+      "max_abs": 0.0020907029815027123,
+      "sampled_max": 18.108441200845327,
+      "sampled_min": 0.0
+    },
+    "Drake point contact": {
+      "rms": 0.0009162303716114368,
+      "max_abs": 0.006765440188297833,
+      "sampled_max": 18.10832740780339,
+      "sampled_min": 0.0
+    },
+    "MuJoCo matched law": {
+      "rms": 9.329943757300432e-05,
+      "max_abs": 0.0006640107062803047,
+      "sampled_max": 18.10904135623046,
+      "sampled_min": 0.0
+    }
+  },
+  "csv_sha256": "9c9bbe8713846536a7b307a634b9551497caa7371cb94939c93e5281422deff4",
+  "extra": {
+    "model": "cam-rocker",
+    "time_step_displayed_s": 6.25e-05,
+    "sample_grid_s": 0.0005,
+    "reference": {
+      "peak_N": 18.1089527510629,
+      "peak_time_s": 0.11750000000000001,
+      "impulse_Ns": 0.24800604817032718,
+      "loaded_windows": 2,
+      "ref_refinement_max_N": 4.424843798034317e-06,
+      "snapshots": {
+        "initial": [
+          0.6,
+          0.0
+        ],
+        "peak": [
+          3.2017243125698047,
+          -0.05024799128892058
+        ],
+        "terminal": [
+          7.073367811431165,
+          -0.0696953936510992
+        ]
+      }
+    },
+    "engines": {
+      "native": {
+        "refinement_max_N": 0.0047653744660314246,
+        "fine_reference_max_q_error_by_joint": [
+          1.2909881794698208e-06,
+          1.8721394610260456e-06
+        ],
+        "fine_peak_N": 18.108441200845327,
+        "fine_impulse_Ns": 0.24800205197992642
+      },
+      "drake": {
+        "refinement_max_N": 0.017410586189627097,
+        "fine_reference_max_q_error_by_joint": [
+          1.986771477113791e-06,
+          3.8205015340797566e-06
+        ],
+        "fine_peak_N": 18.10832740780339,
+        "fine_impulse_Ns": 0.24798577710732442
+      },
+      "mujoco": {
+        "refinement_max_N": 0.0012551096179309607,
+        "fine_reference_max_q_error_by_joint": [
+          3.152915519777366e-07,
+          5.765817505005988e-07
+        ],
+        "fine_peak_N": 18.10904135623046,
+        "fine_impulse_Ns": 0.2480072325926497
+      }
+    },
+    "versions": {
+      "drake": "1.58.0",
+      "mujoco": "3.4.0"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "M04",
+  "title": "Eccentric cam and flat follower",
+  "family": "Cam and follower",
+  "kind": "dynamics",
+  "x_label": "Time (s)",
+  "y_label": "Normal force (N)",
+  "reference_name": "Analytic gap / DOP853",
+  "methods": [
+    "STEP / HHT",
+    "MuJoCo spring",
+    "MuJoCo constraint",
+    "Drake point contact"
+  ],
+  "samples": 2001,
+  "reference_range": [
+    0.0,
+    10.273841512195405
+  ],
+  "configuration": "A 105 mm radius cam with 24 mm eccentricity turns about a compliant driven hinge. A preloaded spring and damper act on the 0.48 kg follower.",
+  "evidence": "Fresh STEP/HHT, Drake native point contact and two MuJoCo RK4 runs. The reference integrates the analytic gap and generalized normal forces with independent adaptive DOP853.",
+  "note": "Drake uses native point contact with a matched 5 kN/m spring. MuJoCo spring uses MuJoCo narrow-phase distances and the same spring. MuJoCo constraint uses its native regularized contact with pairwise isolated-mass calibration. A padded circular-section proxy reproduces the cylinder support on the finite flat face.",
+  "sources": [
+    "benchmarks/hht/scene.cpp",
+    "benchmarks/hht/contact.cpp",
+    "results/hht/models",
+    "benchmarks/aes/candidate_curves/legacy_coupled.py",
+    "benchmarks/aes/candidate_curves/legacy_drake.py",
+    "results/aes/candidate-curves/cases/M04-sources/drake.csv"
+  ],
+  "metrics": {
+    "STEP / HHT": {
+      "rms": 0.0564771302357614,
+      "max_abs": 0.10496095977179798,
+      "sampled_max": 10.27345433915779,
+      "sampled_min": 0.0
+    },
+    "MuJoCo spring": {
+      "rms": 0.0024898675002154474,
+      "max_abs": 0.005102541359644608,
+      "sampled_max": 10.274067336482062,
+      "sampled_min": 0.0
+    },
+    "MuJoCo constraint": {
+      "rms": 4.90950878692124,
+      "max_abs": 14.163804718624755,
+      "sampled_max": 14.163804718624755,
+      "sampled_min": 0.0
+    },
+    "Drake point contact": {
+      "rms": 0.01444205151129452,
+      "max_abs": 0.025286252777114493,
+      "sampled_max": 10.273833965686805,
+      "sampled_min": 0.0
+    }
+  },
+  "csv_sha256": "a26c152bbed9d4a03a6acb2222c6807bd414d4d0746d8ed8405a1f622c7d9c3d",
+  "extra": {
+    "duration_s": 2.0,
+    "output_dt_s": 0.001,
+    "solver_dt_s": 0.0005,
+    "native": {
+      "program": "nc_hht.exe",
+      "sha256": "4d6bd2dbd31196e7438e5a66b02b596a60124faf6bba358730cb5ff471ecced9"
+    },
+    "scipy": "1.16.0",
+    "mujoco": "3.4.0",
+    "reference_max_abs_refinement": 8.69840779182951e-07,
+    "reference_rtol": 1e-11,
+    "reference_atol": 1e-13,
+    "reference_max_step_s": 0.005,
+    "mu_spring_collision_force_max_residual_N": 2.0961010704922955e-13,
+    "mu_native_constraint_force_max_difference_from_spring_at_own_poses_N": 4.785984571223125,
+    "output_grid": "0 to 2 s inclusive at 1 ms. No external/native trace interpolation.",
+    "native_contact_channel": "Single-pair native solver peak.",
+    "drake": {
+      "version": "1.58.0",
+      "native_contact": "Drake kPoint",
+      "integrator": "fixed-step RK2",
+      "fine_step_s": 0.00025,
+      "coarse_step_s": 0.0005,
+      "max_force_law_error_N": 1.474376176702208e-13,
+      "max_output_change_on_refinement": 0.06657937745728493
+    }
+  }
+}

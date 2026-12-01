@@ -1,0 +1,86 @@
+{
+  "id": "M03",
+  "title": "Driven ball train between end stops",
+  "family": "Guided ball train",
+  "kind": "dynamics",
+  "x_label": "Time (s)",
+  "y_label": "Right-stop force (N)",
+  "reference_name": "Analytic gap / DOP853",
+  "methods": [
+    "STEP / HHT",
+    "MuJoCo spring",
+    "MuJoCo constraint",
+    "Drake point contact"
+  ],
+  "samples": 2001,
+  "reference_range": [
+    5.082254675524544,
+    16.436799447666726
+  ],
+  "configuration": "Twelve guided balls, 55 mm nominal radius, 120 mm pitch. A two-frequency force acts on the first ball. Both ends encounter fixed stops.",
+  "evidence": "Fresh STEP/HHT, Drake native point contact and two MuJoCo RK4 runs. The reference integrates the analytic gap and generalized normal forces with independent adaptive DOP853.",
+  "note": "Drake uses native point contact with a matched 5 kN/m spring. MuJoCo spring uses MuJoCo narrow-phase distances and the same spring. MuJoCo constraint uses its native regularized contact with pairwise isolated-mass calibration.",
+  "sources": [
+    "benchmarks/hht/scene.cpp",
+    "benchmarks/hht/contact.cpp",
+    "results/hht/models",
+    "benchmarks/aes/candidate_curves/legacy_coupled.py",
+    "benchmarks/aes/candidate_curves/legacy_drake.py",
+    "results/aes/candidate-curves/cases/M03-sources/drake.csv"
+  ],
+  "metrics": {
+    "STEP / HHT": {
+      "rms": 0.002805696313824426,
+      "max_abs": 0.010139381982831708,
+      "sampled_max": 16.4355753170668,
+      "sampled_min": 5.082586482204128
+    },
+    "MuJoCo spring": {
+      "rms": 1.1180563499802643e-06,
+      "max_abs": 1.4144185291442568e-05,
+      "sampled_max": 16.43680004711625,
+      "sampled_min": 5.082254470153667
+    },
+    "MuJoCo constraint": {
+      "rms": 89.88087797212121,
+      "max_abs": 95.25155209617135,
+      "sampled_max": 100.80196351297656,
+      "sampled_min": 99.20691630628549
+    },
+    "Drake point contact": {
+      "rms": 0.0011192584927998367,
+      "max_abs": 0.004037006091659023,
+      "sampled_max": 16.43721116801028,
+      "sampled_min": 5.082172652387806
+    }
+  },
+  "csv_sha256": "a7bcd85d4534b2e2379754f7e0503f33f2783a19be539c1031177eb6ea124212",
+  "extra": {
+    "duration_s": 2.0,
+    "output_dt_s": 0.001,
+    "solver_dt_s": 0.0005,
+    "native": {
+      "program": "nc_hht.exe",
+      "sha256": "4d6bd2dbd31196e7438e5a66b02b596a60124faf6bba358730cb5ff471ecced9"
+    },
+    "scipy": "1.16.0",
+    "mujoco": "3.4.0",
+    "reference_max_abs_refinement": 2.8724596035090144e-09,
+    "reference_rtol": 1e-11,
+    "reference_atol": 1e-13,
+    "reference_max_step_s": 0.005,
+    "mu_spring_collision_force_max_residual_N": 1.4139800441625994e-12,
+    "mu_native_constraint_force_max_difference_from_spring_at_own_poses_N": 90.67746727590806,
+    "output_grid": "0 to 2 s inclusive at 1 ms. No external/native trace interpolation.",
+    "native_contact_channel": "Right-end spring evaluated at the native end-ball coordinate.",
+    "drake": {
+      "version": "1.58.0",
+      "native_contact": "Drake kPoint",
+      "integrator": "fixed-step RK2",
+      "fine_step_s": 0.00025,
+      "coarse_step_s": 0.0005,
+      "max_force_law_error_N": 1.3802292642139946e-12,
+      "max_output_change_on_refinement": 0.01212936807992726
+    }
+  }
+}

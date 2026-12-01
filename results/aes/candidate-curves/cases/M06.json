@@ -1,0 +1,56 @@
+{
+  "id": "M06",
+  "title": "Two-stage shared-shaft reducer",
+  "family": "Gear transmission",
+  "kind": "dynamics",
+  "x_label": "Time (s)",
+  "y_label": "Output contact torque (N m)",
+  "reference_name": "RecurDyn solid contact",
+  "methods": [
+    "STEP / Bézier",
+    "STEP patches",
+    "Mesh OBB"
+  ],
+  "samples": 50001,
+  "reference_range": [
+    0.0,
+    509.32494922780234
+  ],
+  "configuration": "Three shafts and four gear solids. The 24:48 spur pair drives the 22:44 helical pair on the common middle shaft. Nominal input is 1,800 rpm.",
+  "evidence": "Recorded independent 5 s closed-loop simulations. The RecurDyn output contact torque is checked against the source commercial-response array.",
+  "note": "RecurDyn is an external comparator. The models use different contact discretizations and force aggregation.",
+  "sources": [
+    "results/aes/cpu-bezier/responses.npz",
+    "results/aes/cpu-foundation/reducer-physics/closed-loop.npz",
+    "results/aes/cpu-bezier/README.md",
+    "benchmarks/aes/cpu_bezier_results.py",
+    "results/gears/models/reducer.csv",
+    "benchmarks/aes/recurdyn_reducer.py"
+  ],
+  "metrics": {
+    "STEP / Bézier": {
+      "rms": 42.16428862666293,
+      "max_abs": 264.3990852865642,
+      "sampled_max": 433.2724947914086,
+      "sampled_min": 0.0
+    },
+    "STEP patches": {
+      "rms": 42.1636035925937,
+      "max_abs": 264.3990853062812,
+      "sampled_max": 433.2724947902735,
+      "sampled_min": 0.0
+    },
+    "Mesh OBB": {
+      "rms": 29.1423846001526,
+      "max_abs": 139.1397076410301,
+      "sampled_max": 432.7064738330969,
+      "sampled_min": 0.0
+    }
+  },
+  "csv_sha256": "440e8d58a46715f07038d23590ede2aa5720cdb28f2cf0b5b05e5a43fdaafbe3",
+  "extra": {
+    "sample_grid": "All 50,001 original 0.1 ms outputs; no interpolation.",
+    "history": "Archived solver runs; new common-coordinate extraction.",
+    "reference_is_experimental": false
+  }
+}

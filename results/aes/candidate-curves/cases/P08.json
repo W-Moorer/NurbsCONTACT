@@ -1,0 +1,102 @@
+{
+  "id": "P08",
+  "title": "Left shoe first",
+  "family": "Pivoted beam on two shoes",
+  "kind": "dynamics",
+  "x_label": "Time (s)",
+  "y_label": "Normal force (N)",
+  "reference_name": "DOP853 reference",
+  "methods": [
+    "NurbsCONTACT HHT",
+    "Drake point contact",
+    "MuJoCo matched law"
+  ],
+  "samples": 561,
+  "reference_range": [
+    0.0,
+    13.919492515880934
+  ],
+  "configuration": "The central pivot fixes the beam height. Opposite shoes seat in turn on the bed; the right shoe is observed. Left shoe first. Initial joint speeds (beam -2.15) in rad/s for hinges and m/s for slides. Normal stiffness 26000 N/m. All joints and drive values are specified in mechanisms.json.",
+  "evidence": "Independent generalized-coordinate equations with explicit gap gradients; two DOP853 tolerances and step caps. All three other engines are repeated at 125 and 62.5 microseconds. Curves use the finer step.",
+  "note": "Drake uses its native point-contact solver. MuJoCo advances its own joints and uses its signed-distance queries with a linear spring applied at the witnesses. NurbsCONTACT uses the analytic plane/spherical region query and its regional force assembly. Springs are frictionless; gravity is disabled.",
+  "sources": [
+    "results/aes/candidate-curves/mechanisms.json",
+    "benchmarks/aes/candidate_curves/mechanisms.cpp",
+    "benchmarks/aes/candidate_curves/external.py",
+    "benchmarks/aes/candidate_curves/planar.py"
+  ],
+  "metrics": {
+    "NurbsCONTACT HHT": {
+      "rms": 0.0008583765603349267,
+      "max_abs": 0.005171570458803454,
+      "sampled_max": 13.919050418909132,
+      "sampled_min": 0.0
+    },
+    "Drake point contact": {
+      "rms": 0.0004993472381148097,
+      "max_abs": 0.0033941631523807247,
+      "sampled_max": 13.91896399867344,
+      "sampled_min": 0.0
+    },
+    "MuJoCo matched law": {
+      "rms": 0.00015520962399355524,
+      "max_abs": 0.0009219175800092572,
+      "sampled_max": 13.91961427275733,
+      "sampled_min": 0.0
+    }
+  },
+  "csv_sha256": "b7e3e7b1d75ee51df06d3b43b655be545bed414445f9b2dbe5ca735ddfa46f55",
+  "extra": {
+    "model": "two-shoe-beam",
+    "time_step_displayed_s": 6.25e-05,
+    "sample_grid_s": 0.0005,
+    "reference": {
+      "peak_N": 13.919492515880934,
+      "peak_time_s": 0.1615,
+      "impulse_Ns": 0.14509872260114343,
+      "loaded_windows": 1,
+      "ref_refinement_max_N": 1.9751021394842638e-05,
+      "snapshots": {
+        "initial": [
+          0.0
+        ],
+        "peak": [
+          0.08285862458232261
+        ],
+        "terminal": [
+          -0.051657919432465546
+        ]
+      }
+    },
+    "engines": {
+      "native": {
+        "refinement_max_N": 0.00696216308143649,
+        "fine_reference_max_q_error_by_joint": [
+          3.927789655779057e-06
+        ],
+        "fine_peak_N": 13.919050418909132,
+        "fine_impulse_Ns": 0.14509528157175164
+      },
+      "drake": {
+        "refinement_max_N": 0.01403330406144973,
+        "fine_reference_max_q_error_by_joint": [
+          2.9333521704977272e-06
+        ],
+        "fine_peak_N": 13.91896399867344,
+        "fine_impulse_Ns": 0.14508944263169532
+      },
+      "mujoco": {
+        "refinement_max_N": 0.00802896568466438,
+        "fine_reference_max_q_error_by_joint": [
+          9.338741793971095e-07
+        ],
+        "fine_peak_N": 13.91961427275733,
+        "fine_impulse_Ns": 0.1451000988231721
+      }
+    },
+    "versions": {
+      "drake": "1.58.0",
+      "mujoco": "3.4.0"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1.58.0",
+  "native_contact": "Drake kPoint",
+  "integrator": "fixed-step RK2",
+  "fine_step_s": 0.00025,
+  "coarse_step_s": 0.0005,
+  "max_force_law_error_N": 1.3802292642139946e-12,
+  "max_output_change_on_refinement": 0.01212936807992726
+}

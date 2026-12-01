@@ -1,0 +1,108 @@
+{
+  "id": "P12",
+  "title": "Heavy actuation",
+  "family": "Translating wedge and plunger",
+  "kind": "dynamics",
+  "x_label": "Time (s)",
+  "y_label": "Normal force (N)",
+  "reference_name": "DOP853 reference",
+  "methods": [
+    "NurbsCONTACT HHT",
+    "Drake point contact",
+    "MuJoCo matched law"
+  ],
+  "samples": 561,
+  "reference_range": [
+    0.0,
+    33.27808574327815
+  ],
+  "configuration": "An inclined working face pushes the spherical end of a vertically guided plunger. Heavy actuation. Initial joint speeds (wedge 0.32, plunger 0) in rad/s for hinges and m/s for slides. Normal stiffness 14500 N/m. All joints and drive values are specified in mechanisms.json.",
+  "evidence": "Independent generalized-coordinate equations with explicit gap gradients; two DOP853 tolerances and step caps. All three other engines are repeated at 125 and 62.5 microseconds. Curves use the finer step.",
+  "note": "Drake uses its native point-contact solver. MuJoCo advances its own joints and uses its signed-distance queries with a linear spring applied at the witnesses. NurbsCONTACT uses the analytic plane/spherical region query and its regional force assembly. Springs are frictionless; gravity is disabled.",
+  "sources": [
+    "results/aes/candidate-curves/mechanisms.json",
+    "benchmarks/aes/candidate_curves/mechanisms.cpp",
+    "benchmarks/aes/candidate_curves/external.py",
+    "benchmarks/aes/candidate_curves/planar.py"
+  ],
+  "metrics": {
+    "NurbsCONTACT HHT": {
+      "rms": 0.00026983210524800363,
+      "max_abs": 0.0019179359449803535,
+      "sampled_max": 33.277658225606125,
+      "sampled_min": 0.0
+    },
+    "Drake point contact": {
+      "rms": 0.0009139623333036481,
+      "max_abs": 0.005995630377382266,
+      "sampled_max": 33.27787391556077,
+      "sampled_min": 0.0
+    },
+    "MuJoCo matched law": {
+      "rms": 1.5581159794199085e-05,
+      "max_abs": 8.037971383600961e-05,
+      "sampled_max": 33.27804915709863,
+      "sampled_min": 0.0
+    }
+  },
+  "csv_sha256": "cb45f7ad3a9e741d6fc97d412dd798b54924135657988c7e900abef50c89b47e",
+  "extra": {
+    "model": "wedge-plunger",
+    "time_step_displayed_s": 6.25e-05,
+    "sample_grid_s": 0.0005,
+    "reference": {
+      "peak_N": 33.27808574327815,
+      "peak_time_s": 0.1125,
+      "impulse_Ns": 0.6294383901898813,
+      "loaded_windows": 2,
+      "ref_refinement_max_N": 4.0779477572527867e-07,
+      "snapshots": {
+        "initial": [
+          0.0,
+          0.0
+        ],
+        "peak": [
+          0.06311082032617467,
+          0.007930488474021313
+        ],
+        "terminal": [
+          -0.04362050040334022,
+          0.007530502454337689
+        ]
+      }
+    },
+    "engines": {
+      "native": {
+        "refinement_max_N": 0.01367634739830148,
+        "fine_reference_max_q_error_by_joint": [
+          3.612612821390915e-08,
+          2.126832542223827e-07
+        ],
+        "fine_peak_N": 33.277658225606125,
+        "fine_impulse_Ns": 0.6294393037882045
+      },
+      "drake": {
+        "refinement_max_N": 0.01003851751556395,
+        "fine_reference_max_q_error_by_joint": [
+          7.561959979723865e-08,
+          5.401658502478604e-07
+        ],
+        "fine_peak_N": 33.27787391556077,
+        "fine_impulse_Ns": 0.6294146299252924
+      },
+      "mujoco": {
+        "refinement_max_N": 0.002743737908120991,
+        "fine_reference_max_q_error_by_joint": [
+          2.9332316194008445e-09,
+          8.490160111410128e-09
+        ],
+        "fine_peak_N": 33.27804915709863,
+        "fine_impulse_Ns": 0.6294376609377994
+      }
+    },
+    "versions": {
+      "drake": "1.58.0",
+      "mujoco": "3.4.0"
+    }
+  }
+}

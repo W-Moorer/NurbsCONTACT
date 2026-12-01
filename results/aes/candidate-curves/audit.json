@@ -1,0 +1,2069 @@
+{
+  "status": "passed",
+  "expected_case_count": 25,
+  "verified_case_count": 25,
+  "verified_comparison_curves": 95,
+  "verified_reference_curves": 25,
+  "physical_time_rows_across_cases": 78162,
+  "unique_mechanisms": 16,
+  "cases_per_mechanism": {
+    "cam-rocker": 2,
+    "double-stop-shuttle": 2,
+    "freely rotating two-crown rocker": 1,
+    "guided ball train": 1,
+    "guided sphere and plane": 1,
+    "opposed guided spheres": 1,
+    "opposed-rockers": 2,
+    "single eccentric cam/follower": 1,
+    "six coupled cams/followers": 1,
+    "split-jaw-press": 2,
+    "three feet with a fourth stop": 3,
+    "tip-stop-rocker": 2,
+    "two-shoe-beam": 2,
+    "two-stage shared-shaft reducer": 1,
+    "unilateral spring oscillator": 1,
+    "wedge-plunger": 2
+  },
+  "cases_per_editorial_family": {
+    "Cam and follower": 2,
+    "Eccentric cam and pivoted follower": 2,
+    "Equipment base": 3,
+    "Free rocker": 1,
+    "Gear transmission": 1,
+    "Guided ball train": 1,
+    "Guided sphere impact": 2,
+    "Hinged arm and hard stop": 2,
+    "Opposed hinged arms": 2,
+    "Pivoted beam on two shoes": 2,
+    "Plunger and two sliding jaws": 2,
+    "Shuttle between two stops": 2,
+    "Single-sided spring oscillator": 1,
+    "Translating wedge and plunger": 2
+  },
+  "cases_by_external_engine": {
+    "Drake": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "B01",
+      "B02",
+      "B03",
+      "F01",
+      "L01",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14"
+    ],
+    "MuJoCo": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "B01",
+      "B02",
+      "B03",
+      "F01",
+      "L01",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14"
+    ],
+    "RecurDyn": [
+      "M01",
+      "M02",
+      "M06",
+      "P01",
+      "P02",
+      "P05",
+      "P06"
+    ]
+  },
+  "checks": "All CSV numeric cells, complete physical time grid, headers, SHA-256, independent RMS/max/range, case identity, local source inventory and engine-specific records. Documentation links identify software; recorded numeric histories provide the engine evidence.",
+  "problems": {},
+  "cases": [
+    {
+      "case": "M01",
+      "title": "Guided sphere against a plane",
+      "mechanism": "guided sphere and plane",
+      "family": "Guided sphere impact",
+      "external_engines": [
+        "Drake",
+        "MuJoCo",
+        "RecurDyn"
+      ],
+      "reference": "Closed-form force",
+      "time_unit": "Time (ms)",
+      "duration_s": 0.16,
+      "samples": 321,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "76a41f33fbda751b8021790c1f97928c371a5d00b085352f32ab07b8096061cb",
+      "case_metadata_sha256": "1b53ec944573d3095b537fa1abae4f8c9326743e0e2ae1448128b72c3beff1f0",
+      "recomputed_metrics": {
+        "STEP / HHT": {
+          "max_abs": 0.012876770709331575,
+          "rms": 0.0029020380059526733,
+          "sampled_max": 31.815183285490747,
+          "sampled_min": 0.0
+        },
+        "MuJoCo RK4": {
+          "max_abs": 1.286743662953782e-06,
+          "rms": 2.931560756383753e-07,
+          "sampled_max": 31.816148012469313,
+          "sampled_min": 0.0
+        },
+        "Drake RK3": {
+          "max_abs": 0.00010810929774862643,
+          "rms": 3.6989192938588176e-05,
+          "sampled_max": 31.81605697839377,
+          "sampled_min": 0.0
+        },
+        "RecurDyn": {
+          "max_abs": 0.05458731144438844,
+          "rms": 0.012300111196633672,
+          "sampled_max": 31.79984929219465,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "benchmarks/engines/rigid.py": "b1d10c1cba4264ccd1a02c6cd1163a10dc4f0e54be6b79da676c0334c340c223",
+        "benchmarks/engines/recurdyn.py": "8d3a3bba009ac0959d35b3bb478a5a9d2c472f7b07e91f9aa99f97b17dfd2252",
+        "benchmarks/aes/candidate_curves/legacy.py": "85c8b9c5f8ef6837f3657ae1f8397772409f5c701b7b0c5bfcb758a386f9fd11",
+        "results/aes/drake-analytic-linux.json": "b3573f579d61dc23bc5a489e6860ce8d8ad3f48cfb8c14b353a562aa08f3c321",
+        "results/aes/candidate-curves/cases/M01-sources/drake.csv": "708c3c569d4214cd817d0cfbdf4d746848421b388ecc20ffc9751f6886e1b6bd",
+        "results/aes/recurdyn-analytic-windows.json": "5b80f4c8bfb9d304cc1cdc9dddb84e6b658e016bdcce22bd1ce32a6a2fdd63dc",
+        "results/aes/candidate-curves/cases/M01-sources/recurdyn.csv": "4b8ce690305c22bc2b124136b88cd59dea3575bcc6e596e876d0287595efc477"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "MuJoCo RK4": {
+            "version": "3.4.0",
+            "scope": "native constraint contact; published simulation history"
+          },
+          "STEP / HHT": {
+            "scope": "native STEP/HHT",
+            "native_program_sha256": "985184cbd88bfc789edb013560960d7c1aed569aec13e5b47a1b1d40bb2ff013"
+          },
+          "Drake RK3": {
+            "scope": "archived native engine contact channel",
+            "version": "1.58.0",
+            "source_sha256": "708c3c569d4214cd817d0cfbdf4d746848421b388ecc20ffc9751f6886e1b6bd"
+          },
+          "RecurDyn": {
+            "scope": "archived native engine contact channel",
+            "version": "10.1.40231.2023 x64",
+            "source_sha256": "4b8ce690305c22bc2b124136b88cd59dea3575bcc6e596e876d0287595efc477"
+          }
+        },
+        "closed_form_peak_N": 31.81614804122113
+      }
+    },
+    {
+      "case": "M02",
+      "title": "Head-on impact of two guided spheres",
+      "mechanism": "opposed guided spheres",
+      "family": "Guided sphere impact",
+      "external_engines": [
+        "Drake",
+        "MuJoCo",
+        "RecurDyn"
+      ],
+      "reference": "Closed-form force",
+      "time_unit": "Time (ms)",
+      "duration_s": 0.16,
+      "samples": 321,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "92523ef6cf2895f33fe0854e9533faa436d2a10136e67fc8099ed76e1c9102e8",
+      "case_metadata_sha256": "1c2f7e31e19a9adc28b531fd71154c2a5905aa5edad9125a4946435ddd5416ac",
+      "recomputed_metrics": {
+        "STEP / HHT": {
+          "max_abs": 0.018099257249933776,
+          "rms": 0.003431765917918917,
+          "sampled_max": 22.493707668323065,
+          "sampled_min": 0.0
+        },
+        "MuJoCo RK4": {
+          "max_abs": 3.6201385464895708e-06,
+          "rms": 6.910638038930734e-07,
+          "sampled_max": 22.495134580878677,
+          "sampled_min": 0.0
+        },
+        "Drake RK3": {
+          "max_abs": 0.00021742547302494586,
+          "rms": 6.260978500935443e-05,
+          "sampled_max": 22.49495339597153,
+          "sampled_min": 0.0
+        },
+        "RecurDyn": {
+          "max_abs": 0.07548817754101755,
+          "rms": 0.014310576791119934,
+          "sampled_max": 22.471432980415216,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "benchmarks/engines/rigid.py": "b1d10c1cba4264ccd1a02c6cd1163a10dc4f0e54be6b79da676c0334c340c223",
+        "benchmarks/engines/recurdyn.py": "8d3a3bba009ac0959d35b3bb478a5a9d2c472f7b07e91f9aa99f97b17dfd2252",
+        "benchmarks/aes/candidate_curves/legacy.py": "85c8b9c5f8ef6837f3657ae1f8397772409f5c701b7b0c5bfcb758a386f9fd11",
+        "results/aes/drake-analytic-linux.json": "b3573f579d61dc23bc5a489e6860ce8d8ad3f48cfb8c14b353a562aa08f3c321",
+        "results/aes/candidate-curves/cases/M02-sources/drake.csv": "27747d54560b4e1d2cc956ed0cdebe08d065e3e591e084689663f63d2285d2c8",
+        "results/aes/recurdyn-analytic-windows.json": "5b80f4c8bfb9d304cc1cdc9dddb84e6b658e016bdcce22bd1ce32a6a2fdd63dc",
+        "results/aes/candidate-curves/cases/M02-sources/recurdyn.csv": "835f67bbc6bdc77dd8302a417dc7050fdcd91501ed016e638296564701316170"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "MuJoCo RK4": {
+            "version": "3.4.0",
+            "scope": "native constraint contact; published simulation history"
+          },
+          "STEP / HHT": {
+            "scope": "native STEP/HHT",
+            "native_program_sha256": "985184cbd88bfc789edb013560960d7c1aed569aec13e5b47a1b1d40bb2ff013"
+          },
+          "Drake RK3": {
+            "scope": "archived native engine contact channel",
+            "version": "1.58.0",
+            "source_sha256": "27747d54560b4e1d2cc956ed0cdebe08d065e3e591e084689663f63d2285d2c8"
+          },
+          "RecurDyn": {
+            "scope": "archived native engine contact channel",
+            "version": "10.1.40231.2023 x64",
+            "source_sha256": "835f67bbc6bdc77dd8302a417dc7050fdcd91501ed016e638296564701316170"
+          }
+        },
+        "closed_form_peak_N": 22.495134694260532
+      }
+    },
+    {
+      "case": "M03",
+      "title": "Driven ball train between end stops",
+      "mechanism": "guided ball train",
+      "family": "Guided ball train",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "Analytic gap / DOP853",
+      "time_unit": "Time (s)",
+      "duration_s": 2.0,
+      "samples": 2001,
+      "observable": "Right-stop force (N)",
+      "curve_csv_sha256": "a7bcd85d4534b2e2379754f7e0503f33f2783a19be539c1031177eb6ea124212",
+      "case_metadata_sha256": "f03c3ef080579caa3437c2fd56ff6cf7a9ae5eb495fa348ae125c59f28b752ce",
+      "recomputed_metrics": {
+        "STEP / HHT": {
+          "max_abs": 0.010139381982831708,
+          "rms": 0.002805696313824426,
+          "sampled_max": 16.4355753170668,
+          "sampled_min": 5.082586482204128
+        },
+        "MuJoCo spring": {
+          "max_abs": 1.4144185291442568e-05,
+          "rms": 1.1180563499802643e-06,
+          "sampled_max": 16.43680004711625,
+          "sampled_min": 5.082254470153667
+        },
+        "MuJoCo constraint": {
+          "max_abs": 95.25155209617135,
+          "rms": 89.88087797212121,
+          "sampled_max": 100.80196351297656,
+          "sampled_min": 99.20691630628549
+        },
+        "Drake point contact": {
+          "max_abs": 0.004037006091659023,
+          "rms": 0.0011192584927998367,
+          "sampled_max": 16.43721116801028,
+          "sampled_min": 5.082172652387806
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "benchmarks/hht/scene.cpp": "23a8a1ab77b8b0ceba2e009579bf1164fc5f9d730f7677c53017b9476b020ede",
+        "benchmarks/hht/contact.cpp": "e63c32b4a6d9d71f42afc06d26492a1beb48a978c66dd5579046006b711bf217",
+        "results/hht/models": "directory",
+        "benchmarks/aes/candidate_curves/legacy_coupled.py": "f4dbd01beecf42bd269b002b950eb3620e9ca154c3b07ba4f3d6c374ba0b6bf0",
+        "benchmarks/aes/candidate_curves/legacy_drake.py": "764bad51b1b57524fe8fc5ee39a2951c26f4ff4bac784d4a068eb480980b9078",
+        "results/aes/candidate-curves/cases/M03-sources/drake.csv": "dbb9161838aaedbddda6f64697ec65da9610528ab120188c9f7aa2c00f236c7f"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "STEP / HHT": {
+            "scope": "Right-end spring evaluated at the native end-ball coordinate.",
+            "native_program_sha256": "4d6bd2dbd31196e7438e5a66b02b596a60124faf6bba358730cb5ff471ecced9"
+          },
+          "MuJoCo spring": {
+            "version": "3.4.0",
+            "scope": "engine geometry with supplied spring law"
+          },
+          "MuJoCo constraint": {
+            "version": "3.4.0",
+            "scope": "native regularized contact constraints"
+          },
+          "Drake point contact": {
+            "scope": "Drake kPoint",
+            "version": "1.58.0",
+            "source_sha256": "dbb9161838aaedbddda6f64697ec65da9610528ab120188c9f7aa2c00f236c7f"
+          }
+        }
+      }
+    },
+    {
+      "case": "M04",
+      "title": "Eccentric cam and flat follower",
+      "mechanism": "single eccentric cam/follower",
+      "family": "Cam and follower",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "Analytic gap / DOP853",
+      "time_unit": "Time (s)",
+      "duration_s": 2.0,
+      "samples": 2001,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "a26c152bbed9d4a03a6acb2222c6807bd414d4d0746d8ed8405a1f622c7d9c3d",
+      "case_metadata_sha256": "e67d66fc88ba34ebc9ad7804a9b517bc72b63336969538cab0b0c65f65272733",
+      "recomputed_metrics": {
+        "STEP / HHT": {
+          "max_abs": 0.10496095977179798,
+          "rms": 0.0564771302357614,
+          "sampled_max": 10.27345433915779,
+          "sampled_min": 0.0
+        },
+        "MuJoCo spring": {
+          "max_abs": 0.005102541359644608,
+          "rms": 0.0024898675002154474,
+          "sampled_max": 10.274067336482062,
+          "sampled_min": 0.0
+        },
+        "MuJoCo constraint": {
+          "max_abs": 14.163804718624755,
+          "rms": 4.90950878692124,
+          "sampled_max": 14.163804718624755,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.025286252777114493,
+          "rms": 0.01444205151129452,
+          "sampled_max": 10.273833965686805,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "benchmarks/hht/scene.cpp": "23a8a1ab77b8b0ceba2e009579bf1164fc5f9d730f7677c53017b9476b020ede",
+        "benchmarks/hht/contact.cpp": "e63c32b4a6d9d71f42afc06d26492a1beb48a978c66dd5579046006b711bf217",
+        "results/hht/models": "directory",
+        "benchmarks/aes/candidate_curves/legacy_coupled.py": "f4dbd01beecf42bd269b002b950eb3620e9ca154c3b07ba4f3d6c374ba0b6bf0",
+        "benchmarks/aes/candidate_curves/legacy_drake.py": "764bad51b1b57524fe8fc5ee39a2951c26f4ff4bac784d4a068eb480980b9078",
+        "results/aes/candidate-curves/cases/M04-sources/drake.csv": "ed752b0151841024fc2034d0aa164f13fceff277b2e5b6892bd4866a31c2621f"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "STEP / HHT": {
+            "scope": "Single-pair native solver peak.",
+            "native_program_sha256": "4d6bd2dbd31196e7438e5a66b02b596a60124faf6bba358730cb5ff471ecced9"
+          },
+          "MuJoCo spring": {
+            "version": "3.4.0",
+            "scope": "engine geometry with supplied spring law"
+          },
+          "MuJoCo constraint": {
+            "version": "3.4.0",
+            "scope": "native regularized contact constraints"
+          },
+          "Drake point contact": {
+            "scope": "Drake kPoint",
+            "version": "1.58.0",
+            "source_sha256": "ed752b0151841024fc2034d0aa164f13fceff277b2e5b6892bd4866a31c2621f"
+          }
+        }
+      }
+    },
+    {
+      "case": "M05",
+      "title": "Six spring-coupled cam followers",
+      "mechanism": "six coupled cams/followers",
+      "family": "Cam and follower",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "Analytic gap / DOP853",
+      "time_unit": "Time (s)",
+      "duration_s": 2.0,
+      "samples": 2001,
+      "observable": "End follower displacement (mm)",
+      "curve_csv_sha256": "ee357c074aaa00a16cbac2fbba3b27e0ff20c834b5981d4a823c67b7d05c8aed",
+      "case_metadata_sha256": "4e23ed8580dbce65e91b0257a997aa1e68bce8a9d51794040dc4f8aae67837cb",
+      "recomputed_metrics": {
+        "STEP / HHT": {
+          "max_abs": 0.010262547713942638,
+          "rms": 0.004432573635281093,
+          "sampled_max": 2.223830170919364,
+          "sampled_min": -45.90024376267913
+        },
+        "MuJoCo spring": {
+          "max_abs": 0.0005482418478308659,
+          "rms": 0.0002025732542680873,
+          "sampled_max": 2.2236931440711385,
+          "sampled_min": -45.90022923624628
+        },
+        "MuJoCo constraint": {
+          "max_abs": 5.532549162480175,
+          "rms": 2.0571607735955824,
+          "sampled_max": 3.941803479075501,
+          "sampled_min": -44.24460561697105
+        },
+        "Drake point contact": {
+          "max_abs": 0.0020367187787826424,
+          "rms": 0.0006246936572847509,
+          "sampled_max": 2.2237885067240604,
+          "sampled_min": -45.90019417356874
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "benchmarks/hht/scene.cpp": "23a8a1ab77b8b0ceba2e009579bf1164fc5f9d730f7677c53017b9476b020ede",
+        "benchmarks/hht/contact.cpp": "e63c32b4a6d9d71f42afc06d26492a1beb48a978c66dd5579046006b711bf217",
+        "results/hht/models": "directory",
+        "benchmarks/aes/candidate_curves/legacy_coupled.py": "f4dbd01beecf42bd269b002b950eb3620e9ca154c3b07ba4f3d6c374ba0b6bf0",
+        "benchmarks/aes/candidate_curves/legacy_drake.py": "764bad51b1b57524fe8fc5ee39a2951c26f4ff4bac784d4a068eb480980b9078",
+        "results/aes/candidate-curves/cases/M05-sources/drake.csv": "16853540c140d9419f70758f417ef678fdb6ce738546689dcce24cd02597b163"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "STEP / HHT": {
+            "scope": "Native sixth follower coordinate.",
+            "native_program_sha256": "4d6bd2dbd31196e7438e5a66b02b596a60124faf6bba358730cb5ff471ecced9"
+          },
+          "MuJoCo spring": {
+            "version": "3.4.0",
+            "scope": "engine geometry with supplied spring law"
+          },
+          "MuJoCo constraint": {
+            "version": "3.4.0",
+            "scope": "native regularized contact constraints"
+          },
+          "Drake point contact": {
+            "scope": "Drake kPoint",
+            "version": "1.58.0",
+            "source_sha256": "16853540c140d9419f70758f417ef678fdb6ce738546689dcce24cd02597b163"
+          }
+        }
+      }
+    },
+    {
+      "case": "M06",
+      "title": "Two-stage shared-shaft reducer",
+      "mechanism": "two-stage shared-shaft reducer",
+      "family": "Gear transmission",
+      "external_engines": [
+        "RecurDyn"
+      ],
+      "reference": "RecurDyn solid contact",
+      "time_unit": "Time (s)",
+      "duration_s": 5.000000000001686,
+      "samples": 50001,
+      "observable": "Output contact torque (N m)",
+      "curve_csv_sha256": "440e8d58a46715f07038d23590ede2aa5720cdb28f2cf0b5b05e5a43fdaafbe3",
+      "case_metadata_sha256": "a59d157aea4ac89c4ed3fb2f3f79f8d58fc64b863a8c0903b5e369946faea625",
+      "recomputed_metrics": {
+        "STEP / Bézier": {
+          "max_abs": 264.3990852865642,
+          "rms": 42.16428862666293,
+          "sampled_max": 433.2724947914086,
+          "sampled_min": 0.0
+        },
+        "STEP patches": {
+          "max_abs": 264.3990853062812,
+          "rms": 42.1636035925937,
+          "sampled_max": 433.2724947902735,
+          "sampled_min": 0.0
+        },
+        "Mesh OBB": {
+          "max_abs": 139.1397076410301,
+          "rms": 29.1423846001526,
+          "sampled_max": 432.7064738330969,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/cpu-bezier/responses.npz": "3acd0c4436b44cc2bad438bfad9b5110c9e2bcb62aa1a8d63aeb31c636e0b7db",
+        "results/aes/cpu-foundation/reducer-physics/closed-loop.npz": "a96b30a1c7daac7aab302a44f2d40b4241dcc83e5a6716684dddd7ec656c0500",
+        "results/aes/cpu-bezier/README.md": "19934fa961ddd8009cd6748538dd731e51fe067b603733ccc79f0eeace8be69e",
+        "benchmarks/aes/cpu_bezier_results.py": "d5181a2b17a933ba9bddf9962c25ba6a078cd689865db7867911f2ea69dbcec9",
+        "results/gears/models/reducer.csv": "adbd0679e74a1e2e8fe70dc056e3fd94f8b324e40f444febe95e844a6d3419cf",
+        "benchmarks/aes/recurdyn_reducer.py": "621bc3ed25aa449b3140fb626f671136bf6c668b8e063c59ff3b0e4c75918546"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "RecurDyn": {
+            "role": "plotted reference",
+            "scope": "archived vendor contact simulation",
+            "commercial_source_sha256": "a96b30a1c7daac7aab302a44f2d40b4241dcc83e5a6716684dddd7ec656c0500"
+          }
+        },
+        "all_torque_channels_source_sha256": "3acd0c4436b44cc2bad438bfad9b5110c9e2bcb62aa1a8d63aeb31c636e0b7db"
+      }
+    },
+    {
+      "case": "B01",
+      "title": "Nominal equipment stop",
+      "mechanism": "three feet with a fourth stop",
+      "family": "Equipment base",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "DOP853",
+      "time_unit": "Time (ms)",
+      "duration_s": 0.12,
+      "samples": 1921,
+      "observable": "Stop normal force (N)",
+      "curve_csv_sha256": "1896f29172d2a0d5668f492b4411b8cc7a70ca4e464c7959fa3ccbdaaf157362",
+      "case_metadata_sha256": "f5277bea953f4694f1badb844db411485ef2c97938f8b84c468ccd60ed6a0cc9",
+      "recomputed_metrics": {
+        "CAD event": {
+          "max_abs": 0.07895309646083604,
+          "rms": 0.019271758620938304,
+          "sampled_max": 95.40553347822112,
+          "sampled_min": 0.0
+        },
+        "P2 event": {
+          "max_abs": 0.07895309646083604,
+          "rms": 0.019271758621241034,
+          "sampled_max": 95.40553347822112,
+          "sampled_min": 0.0
+        },
+        "HHT 2 ms": {
+          "max_abs": 14.219514846972894,
+          "rms": 1.8355089950143153,
+          "sampled_max": 93.0920617928987,
+          "sampled_min": 0.0
+        },
+        "HHT 0.125 ms": {
+          "max_abs": 0.2747255776120962,
+          "rms": 0.008001694124369513,
+          "sampled_max": 95.44436839345471,
+          "sampled_min": 0.0
+        },
+        "MuJoCo": {
+          "max_abs": 0.00011999831141906725,
+          "rms": 2.6589353803109984e-05,
+          "sampled_max": 95.44798265974097,
+          "sampled_min": 0.0
+        },
+        "Drake": {
+          "max_abs": 0.00015215943506063923,
+          "rms": 3.380578535381755e-05,
+          "sampled_max": 95.44794490689013,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "benchmarks/aes/candidate_curves/supports.py": "e83eb548983eecec5a8ef83ca4726a2ff177f8dd0c2fec99230ee6981ff25742",
+        "benchmarks/aes/support_base.cpp": "a8b03c2fd894b080b1922304aa4020868651e80961ba7ef64abcdeb050d0fec5",
+        "benchmarks/aes/support_base.py": "b8b0ae3c1e749ef31b1dc75da395c7760c028ac775f79649ac1343fe7eb86b74",
+        "results/aes/contact-research/support-base/README.md": "a93f5734ec43d077f3fa9b0633f8a233d97afa8ccee646d9a0f64ee12baffdcd",
+        "https://mujoco.readthedocs.io/en/stable/programming/simulation.html": "external software documentation",
+        "https://drake.mit.edu/pydrake/pydrake.multibody.plant.html": "external software documentation"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "CAD event": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 445
+          },
+          "P2 event": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 445
+          },
+          "HHT 2 ms": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 61
+          },
+          "HHT 0.125 ms": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 961
+          },
+          "MuJoCo": {
+            "scope": "native free-joint dynamics with externally supplied exact trimmed-crown spring wrench",
+            "version": "MuJoCo 3.4.0",
+            "integrator": "RK4",
+            "step_s": 6.25e-05,
+            "force_evaluations": 7680,
+            "step_refinement_at_common_times": 0.0004622733695924808
+          },
+          "Drake": {
+            "scope": "native free-joint dynamics with externally supplied exact trimmed-crown spring wrench",
+            "version": "Drake 1.58.0",
+            "integrator": "RungeKutta3Integrator",
+            "step_s": 6.25e-05,
+            "force_evaluations": 7128,
+            "step_refinement_at_common_times": 0.0029537199186648877
+          }
+        },
+        "independent_reference_source": "prior closed-loop DOP853 archive and a fresh two-level integration",
+        "duration_s": 0.12,
+        "reference_switches_s": [
+          0.01724557747702612,
+          0.030774409189638478
+        ]
+      }
+    },
+    {
+      "case": "B02",
+      "title": "Near-grazing equipment stop",
+      "mechanism": "three feet with a fourth stop",
+      "family": "Equipment base",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "DOP853",
+      "time_unit": "Time (ms)",
+      "duration_s": 0.12,
+      "samples": 1921,
+      "observable": "Stop normal force (N)",
+      "curve_csv_sha256": "863ec0c7cc7c9d79e7c0276372684d3195c50faa808a83b3b031d5f513df9608",
+      "case_metadata_sha256": "6a5943ad5939a9f385a04f280af5e16a2886fb7267bbddac5fee6f6fe674fbf0",
+      "recomputed_metrics": {
+        "CAD event": {
+          "max_abs": 0.14780255319648603,
+          "rms": 0.00998187801670886,
+          "sampled_max": 0.16944538107632612,
+          "sampled_min": 0.0
+        },
+        "P2 event": {
+          "max_abs": 0.14780255319648603,
+          "rms": 0.009981878016359608,
+          "sampled_max": 0.16944538107632612,
+          "sampled_min": 0.0
+        },
+        "HHT 2 ms": {
+          "max_abs": 0.3082486874750323,
+          "rms": 0.01769938012135705,
+          "sampled_max": 0.0,
+          "sampled_min": 0.0
+        },
+        "HHT 0.125 ms": {
+          "max_abs": 0.02446944874221829,
+          "rms": 0.0012607685347267666,
+          "sampled_max": 0.29742743583026804,
+          "sampled_min": 0.0
+        },
+        "MuJoCo": {
+          "max_abs": 4.829136795170275e-07,
+          "rms": 2.085475280699346e-08,
+          "sampled_max": 0.30824847339627703,
+          "sampled_min": 0.0
+        },
+        "Drake": {
+          "max_abs": 2.0306156756078053e-05,
+          "rms": 1.5909789567221972e-06,
+          "sampled_max": 0.3082285135624918,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "benchmarks/aes/candidate_curves/supports.py": "e83eb548983eecec5a8ef83ca4726a2ff177f8dd0c2fec99230ee6981ff25742",
+        "benchmarks/aes/support_base.cpp": "a8b03c2fd894b080b1922304aa4020868651e80961ba7ef64abcdeb050d0fec5",
+        "benchmarks/aes/support_base.py": "b8b0ae3c1e749ef31b1dc75da395c7760c028ac775f79649ac1343fe7eb86b74",
+        "results/aes/contact-research/support-base/README.md": "a93f5734ec43d077f3fa9b0633f8a233d97afa8ccee646d9a0f64ee12baffdcd",
+        "https://mujoco.readthedocs.io/en/stable/programming/simulation.html": "external software documentation",
+        "https://drake.mit.edu/pydrake/pydrake.multibody.plant.html": "external software documentation"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "CAD event": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 271
+          },
+          "P2 event": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 271
+          },
+          "HHT 2 ms": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 61
+          },
+          "HHT 0.125 ms": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 961
+          },
+          "MuJoCo": {
+            "scope": "native free-joint dynamics with externally supplied exact trimmed-crown spring wrench",
+            "version": "MuJoCo 3.4.0",
+            "integrator": "RK4",
+            "step_s": 6.25e-05,
+            "force_evaluations": 7680,
+            "step_refinement_at_common_times": 9.346173840879546e-06
+          },
+          "Drake": {
+            "scope": "native free-joint dynamics with externally supplied exact trimmed-crown spring wrench",
+            "version": "Drake 1.58.0",
+            "integrator": "RungeKutta3Integrator",
+            "step_s": 6.25e-05,
+            "force_evaluations": 7128,
+            "step_refinement_at_common_times": 0.0012570939789124935
+          }
+        },
+        "independent_reference_source": "prior closed-loop DOP853 archive and a fresh two-level integration",
+        "duration_s": 0.12,
+        "reference_switches_s": [
+          0.028418008851330404,
+          0.029153587378262225
+        ]
+      }
+    },
+    {
+      "case": "B03",
+      "title": "Opposite-side equipment stop",
+      "mechanism": "three feet with a fourth stop",
+      "family": "Equipment base",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "DOP853",
+      "time_unit": "Time (ms)",
+      "duration_s": 0.12,
+      "samples": 1921,
+      "observable": "Stop normal force (N)",
+      "curve_csv_sha256": "29234a3a990936508e2e243ad10fc29ee804d1647c03f200f9b3a247922a5e14",
+      "case_metadata_sha256": "d8b6b0fca924af375eb6207aceec426582aaef66af886d9bf25ef749f21769dd",
+      "recomputed_metrics": {
+        "CAD event": {
+          "max_abs": 1.4119762890590057,
+          "rms": 0.3347379754194222,
+          "sampled_max": 120.97405699270091,
+          "sampled_min": 0.0
+        },
+        "P2 event": {
+          "max_abs": 1.4119762892088858,
+          "rms": 0.33473797544612305,
+          "sampled_max": 120.97405699275086,
+          "sampled_min": 0.0
+        },
+        "HHT 2 ms": {
+          "max_abs": 36.117057898149554,
+          "rms": 8.529846396302245,
+          "sampled_max": 116.96003006540471,
+          "sampled_min": 0.0
+        },
+        "HHT 0.125 ms": {
+          "max_abs": 0.9979076678254787,
+          "rms": 0.05504237141813941,
+          "sampled_max": 121.00183871777134,
+          "sampled_min": 0.0
+        },
+        "MuJoCo": {
+          "max_abs": 0.0027246851857114507,
+          "rms": 0.0005404626896638059,
+          "sampled_max": 121.01212894449208,
+          "sampled_min": 0.0
+        },
+        "Drake": {
+          "max_abs": 0.0031174837211693784,
+          "rms": 0.0006246022345856504,
+          "sampled_max": 121.01205646067315,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "benchmarks/aes/candidate_curves/supports.py": "e83eb548983eecec5a8ef83ca4726a2ff177f8dd0c2fec99230ee6981ff25742",
+        "benchmarks/aes/support_base.cpp": "a8b03c2fd894b080b1922304aa4020868651e80961ba7ef64abcdeb050d0fec5",
+        "benchmarks/aes/support_base.py": "b8b0ae3c1e749ef31b1dc75da395c7760c028ac775f79649ac1343fe7eb86b74",
+        "results/aes/contact-research/support-base/README.md": "a93f5734ec43d077f3fa9b0633f8a233d97afa8ccee646d9a0f64ee12baffdcd",
+        "https://mujoco.readthedocs.io/en/stable/programming/simulation.html": "external software documentation",
+        "https://drake.mit.edu/pydrake/pydrake.multibody.plant.html": "external software documentation"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "CAD event": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 657
+          },
+          "P2 event": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 657
+          },
+          "HHT 2 ms": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 61
+          },
+          "HHT 0.125 ms": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 961
+          },
+          "MuJoCo": {
+            "scope": "native free-joint dynamics with externally supplied exact trimmed-crown spring wrench",
+            "version": "MuJoCo 3.4.0",
+            "integrator": "RK4",
+            "step_s": 6.25e-05,
+            "force_evaluations": 7680,
+            "step_refinement_at_common_times": 0.009585117021783773
+          },
+          "Drake": {
+            "scope": "native free-joint dynamics with externally supplied exact trimmed-crown spring wrench",
+            "version": "Drake 1.58.0",
+            "integrator": "RungeKutta3Integrator",
+            "step_s": 6.25e-05,
+            "force_evaluations": 7128,
+            "step_refinement_at_common_times": 0.019413897739397612
+          }
+        },
+        "independent_reference_source": "prior closed-loop DOP853 archive and a fresh two-level integration",
+        "duration_s": 0.12,
+        "reference_switches_s": [
+          0.042979047132791166,
+          0.05227753006737033,
+          0.07545320131533592,
+          0.08452935470258913,
+          0.10844778262486546,
+          0.11705719631606118
+        ]
+      }
+    },
+    {
+      "case": "F01",
+      "title": "Hidden support reverses angular impulse",
+      "mechanism": "freely rotating two-crown rocker",
+      "family": "Free rocker",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "DOP853",
+      "time_unit": "Time (ms)",
+      "duration_s": 0.02,
+      "samples": 801,
+      "observable": "Body contact moment about y (N m)",
+      "curve_csv_sha256": "71998365a8e6ad15e7c0974ed1f17ff4224e89733992b79bd3315b6097882d8e",
+      "case_metadata_sha256": "ae48a35f1b004458a5c9ce5115905e7dd3e3449886f3087bdd26e5a2fec24f68",
+      "recomputed_metrics": {
+        "HHT event": {
+          "max_abs": 0.0030861172848062474,
+          "rms": 0.0010704155920832315,
+          "sampled_max": 0.10896314260958581,
+          "sampled_min": -1.425801613413163
+        },
+        "HHT endpoint": {
+          "max_abs": 1.4925754616743478,
+          "rms": 0.7695916969305132,
+          "sampled_max": 0.16751927334534186,
+          "sampled_min": 0.0
+        },
+        "HHT 0.0625 ms": {
+          "max_abs": 0.008257816282827637,
+          "rms": 0.0003695048662612307,
+          "sampled_max": 0.10904339281782346,
+          "sampled_min": -1.4260118086859095
+        },
+        "MuJoCo": {
+          "max_abs": 1.6354739618140712e-07,
+          "rms": 7.503562514927612e-08,
+          "sampled_max": 0.10904361217984491,
+          "sampled_min": -1.4260746113116942
+        },
+        "Drake": {
+          "max_abs": 1.6278064185470953e-07,
+          "rms": 7.458652029479504e-08,
+          "sampled_max": 0.10904361255900664,
+          "sampled_min": -1.4260746107752749
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "benchmarks/aes/candidate_curves/free_rocker.py": "6d8d1c08caadfdb24553d54c75ae55ce4f7176780871957f8ea7ef4097c43589",
+        "benchmarks/aes/candidate_curves/supports.py": "e83eb548983eecec5a8ef83ca4726a2ff177f8dd0c2fec99230ee6981ff25742",
+        "benchmarks/aes/rotating_rigid_loads.cpp": "1162a11a887c7792e8db0c51d90ebbdcb4d0682a06730757e556d6b911fd90f2",
+        "benchmarks/aes/rotating_rigid_reference.py": "7d9912a0f846d0057ffbfba79571cb4679d4e67e8d8108c344e0074933338ec8",
+        "results/aes/contact-research/rotating-events/free-rigid.json": "70a6840522c57f51ea5447f191cf4a5d3ba4125a9ed1d8b34c18ed332cee4786",
+        "https://mujoco.readthedocs.io/en/stable/programming/simulation.html": "external software documentation",
+        "https://drake.mit.edu/pydrake/pydrake.multibody.plant.html": "external software documentation"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "HHT event": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 116
+          },
+          "HHT endpoint": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 2
+          },
+          "HHT 0.0625 ms": {
+            "scope": "reconstructed from original accepted HHT endpoints",
+            "endpoint_count": 321
+          },
+          "MuJoCo": {
+            "scope": "native free-joint dynamics with externally supplied exact trimmed-crown spring wrench",
+            "version": "MuJoCo 3.4.0",
+            "integrator": "RK4",
+            "step_s": 2.5e-05,
+            "force_evaluations": 3201,
+            "step_refinement_at_common_times": 5.799447732324214e-06
+          },
+          "Drake": {
+            "scope": "native free-joint dynamics with externally supplied exact trimmed-crown spring wrench",
+            "version": "Drake 1.58.0",
+            "integrator": "RK3",
+            "step_s": 2.5e-05,
+            "force_evaluations": 2586,
+            "step_refinement_at_common_times": 5.941122463160031e-06
+          }
+        },
+        "independent_reference_source": "prior closed-loop DOP853 archive and a fresh two-level integration",
+        "duration_s": 0.02,
+        "reference_switches_s": [
+          0.0029842295153299594,
+          0.013024248636777569
+        ]
+      }
+    },
+    {
+      "case": "L01",
+      "title": "Fifty periods of unilateral spring contact",
+      "mechanism": "unilateral spring oscillator",
+      "family": "Single-sided spring oscillator",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "Piecewise analytic",
+      "time_unit": "Time (s)",
+      "duration_s": 306.84918597182246,
+      "samples": 6138,
+      "observable": "Unilateral spring force (N)",
+      "curve_csv_sha256": "e48ee8f7680d59d012f1eaefa12fb663855a4f5a791b6bde5e6ba33ff06a2dd0",
+      "case_metadata_sha256": "6a84ebbce714f522eec4bc5c2e61b4dbb94e14f54d0bd32848fd272d39980ee6",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 2.192592447797237e-05,
+          "rms": 6.290175045668741e-06,
+          "sampled_max": 0.1,
+          "sampled_min": 0.0
+        },
+        "MuJoCo RK4": {
+          "max_abs": 3.1609048989356126e-09,
+          "rms": 9.888481081428147e-10,
+          "sampled_max": 0.10000000000001437,
+          "sampled_min": 0.0
+        },
+        "Drake RK2": {
+          "max_abs": 3.494434913118086e-05,
+          "rms": 1.0024437097680054e-05,
+          "sampled_max": 0.10000005640874421,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "https://doi.org/10.1007/978-3-540-89105-5_15": "external software documentation",
+        "https://doi.org/10.1093/imamat/hxq045": "external software documentation",
+        "benchmarks/aes/literature_validation.py": "20bd1e6027b039aebf1d7c3cb0c396a89c02d2cdce169dc803265107778ddd96",
+        "benchmarks/aes/candidate_curves/oscillator.py": "75b4e27016304446f9d278fdb3c8ed2d02b8d612d7379cee5db082933c4aa76c",
+        "benchmarks/hht/main.cpp": "cb9624bf29d7e52e7eebba7e83a3909b3468a437914eacea05b85e915fbfcede",
+        "results/aes/literature-validation.json": "d6ce4421c1b42616ac4251d5239711e5e76783ced703f2d3e97a7cd7963ccc1c",
+        "results/aes/candidate-curves/cases/L01-sources": "directory"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "MuJoCo RK4": {
+            "scope": "native slider dynamics with supplied unilateral generalized spring",
+            "version": "3.4.0",
+            "source_sha256": "bea23297cf73ff3490994f56d69e2436e58a71d070e3e02e70f6ce56a50b6b63",
+            "switches_from_published_positions": 100,
+            "sampled_switch_max_error_s": 2.218930006847586e-06
+          },
+          "Drake RK2": {
+            "scope": "native slider dynamics with supplied unilateral generalized spring",
+            "version": "1.58.0",
+            "source_sha256": "7bbf8ca4de3d3e350d82a6cc6ac948476bbd2adf599928c2763a9fd1b68b1a55",
+            "switches_from_published_positions": 100,
+            "sampled_switch_max_error_s": 0.0003327184918475723
+          },
+          "NurbsCONTACT HHT": {
+            "scope": "native HHT integration of scalar unilateral spring",
+            "switches_from_published_force": 100,
+            "raw_solver_sha256": "65addcf698eb9bfebd6f0e188807588ed868c16db0f06b22cffa05ec5743b3bd"
+          }
+        },
+        "analytical_switch_count": 100,
+        "analytical_period_s": 6.136983719436448
+      }
+    },
+    {
+      "case": "P01",
+      "title": "Moderate entry",
+      "mechanism": "tip-stop-rocker",
+      "family": "Hinged arm and hard stop",
+      "external_engines": [
+        "Drake",
+        "MuJoCo",
+        "RecurDyn"
+      ],
+      "reference": "DOP853 reference",
+      "time_unit": "Time (s)",
+      "duration_s": 0.3,
+      "samples": 601,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "278cb9b75b26c74f884f74db444876bdb09cf45a9e6c0cd4c6bbeb1d6f4c0eb9",
+      "case_metadata_sha256": "ea3f7e371f8655179ec4092adab4c63a7efa040e5278e7c110d54cdf3d704617",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 0.0010798855596405588,
+          "rms": 0.00010158717752676208,
+          "sampled_max": 18.647640042187525,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.002593337875777868,
+          "rms": 0.0002502325697209599,
+          "sampled_max": 18.64758514109618,
+          "sampled_min": 0.0
+        },
+        "MuJoCo matched law": {
+          "max_abs": 5.344241103699687e-05,
+          "rms": 7.628243275502757e-06,
+          "sampled_max": 18.64806083150504,
+          "sampled_min": 0.0
+        },
+        "RecurDyn native": {
+          "max_abs": 0.023190323163496673,
+          "rms": 0.0021525462672735097,
+          "sampled_max": 18.63790336114141,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/candidate-curves/mechanisms.json": "8b8267cdc510362c68a94f8988d405509e54e9bae9bf2738f16b95ca735201ec",
+        "benchmarks/aes/candidate_curves/mechanisms.cpp": "99a9db72c49827133804aff4932cea7cdd718933328e5dfb478197f1927c8d77",
+        "benchmarks/aes/candidate_curves/external.py": "a096d286cadcd6ec2ad698b8f1bc10818539329ab7c11c90280bf5ba3a6a06f5",
+        "benchmarks/aes/candidate_curves/planar.py": "38f5f083e59dfe94d994952b87936e708dc01082c91ad7ba2761b5cd6836714b",
+        "results/aes/candidate-curves/commercial/P01.csv": "efbe293900b45b1f12dc71f643d36730496185c506259eff1712342cb2f2c95b",
+        "results/aes/candidate-curves/commercial/P01.json": "943a48acef38b32e670d382421d05c5dec04b6652e2d3be98128daf5bc3af9ca"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "NurbsCONTACT HHT": {
+            "scope": "native analytic feature contact and HHT",
+            "raw_fine_sha256": "1e1ab7219eb5b94830ce8a2da3d6a84db3db1fe7bb028c4f377f1d7a625e0b57"
+          },
+          "MuJoCo matched law": {
+            "scope": "native engine distance query, prescribed compliant force and RK4 dynamics",
+            "version": "3.4.0",
+            "raw_fine_sha256": "779dc03913bb845c0652b64710742c3fbd0b8321a31a11829d29331c1bc1d00e"
+          },
+          "Drake point contact": {
+            "scope": "native multibody point-contact force",
+            "version": "1.58.0",
+            "raw_fine_sha256": "593dfc205ed8ef606d7095751dd5910f3e90aab2f217bc21ac8a8ac6983ca790"
+          },
+          "RecurDyn native": {
+            "scope": "native solid contact, named binary RPLT channel",
+            "rplt_channel": "Contact/Sphere To Box Contact/Stop/ContactPoints/ContactPoint1/NormalForce1",
+            "version": "RecurDyn Solver 2023 Windows x64 10.1.11516.0",
+            "source_sha256": "efbe293900b45b1f12dc71f643d36730496185c506259eff1712342cb2f2c95b"
+          }
+        },
+        "archived_pose_sha256": "3f281eff2cc7aa39f5a262c80c9bc74b85578e67748c8f6318d29c6fd439461d",
+        "own_pose_max_force_discrepancy_N": {
+          "DOP853 reference": 4.263256414560601e-14,
+          "NurbsCONTACT HHT": 4.263256414560601e-14,
+          "MuJoCo matched law": 1.723066134218243e-13,
+          "Drake point contact": 3.7481129311345285e-13
+        },
+        "raw_planar_solver_files_checked": true
+      }
+    },
+    {
+      "case": "P02",
+      "title": "Fast entry",
+      "mechanism": "tip-stop-rocker",
+      "family": "Hinged arm and hard stop",
+      "external_engines": [
+        "Drake",
+        "MuJoCo",
+        "RecurDyn"
+      ],
+      "reference": "DOP853 reference",
+      "time_unit": "Time (s)",
+      "duration_s": 0.3,
+      "samples": 601,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "174d13f9c1eb275e7f56cfd81b9890bddd08a8af7a0507b3bccd3c293e0bacac",
+      "case_metadata_sha256": "fe15994fba6651c9885b091596f3273fff5d15b9bccfeda9041d72ef9dc625b0",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 0.002482211457377481,
+          "rms": 0.00022212461533520136,
+          "sampled_max": 38.15007735424156,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.005076315172214407,
+          "rms": 0.000480815106421274,
+          "sampled_max": 38.15001012825045,
+          "sampled_min": 0.0
+        },
+        "MuJoCo matched law": {
+          "max_abs": 8.976450304487571e-05,
+          "rms": 1.2858006026331372e-05,
+          "sampled_max": 38.15026585871538,
+          "sampled_min": 0.0
+        },
+        "RecurDyn native": {
+          "max_abs": 0.05200832782205489,
+          "rms": 0.004688265191497552,
+          "sampled_max": 38.1343345970098,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/candidate-curves/mechanisms.json": "8b8267cdc510362c68a94f8988d405509e54e9bae9bf2738f16b95ca735201ec",
+        "benchmarks/aes/candidate_curves/mechanisms.cpp": "99a9db72c49827133804aff4932cea7cdd718933328e5dfb478197f1927c8d77",
+        "benchmarks/aes/candidate_curves/external.py": "a096d286cadcd6ec2ad698b8f1bc10818539329ab7c11c90280bf5ba3a6a06f5",
+        "benchmarks/aes/candidate_curves/planar.py": "38f5f083e59dfe94d994952b87936e708dc01082c91ad7ba2761b5cd6836714b",
+        "results/aes/candidate-curves/commercial/P02.csv": "43a0a35ddbd35471a993149c3a225703a76e50b2c668a83a1c8304f98980bbae",
+        "results/aes/candidate-curves/commercial/P02.json": "16551dea4f34eaabacc040eaaed26556d841a04cbeef73f8e1ec331d0796eb87"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "NurbsCONTACT HHT": {
+            "scope": "native analytic feature contact and HHT",
+            "raw_fine_sha256": "f6ed38c37f3efe6c1c6a5d9530c5bcc209350ddc113e363349e48ce9e63e4904"
+          },
+          "MuJoCo matched law": {
+            "scope": "native engine distance query, prescribed compliant force and RK4 dynamics",
+            "version": "3.4.0",
+            "raw_fine_sha256": "1d2a977152b3cb8c34b220ad485b17b2bc2f8ba89716d20db6022889a61b598c"
+          },
+          "Drake point contact": {
+            "scope": "native multibody point-contact force",
+            "version": "1.58.0",
+            "raw_fine_sha256": "4718136a66b1c2868580b67994498ed8bbf496f57e59fbace26220241eb3946a"
+          },
+          "RecurDyn native": {
+            "scope": "native solid contact, named binary RPLT channel",
+            "rplt_channel": "Contact/Sphere To Box Contact/Stop/ContactPoints/ContactPoint1/NormalForce1",
+            "version": "RecurDyn Solver 2023 Windows x64 10.1.11516.0",
+            "source_sha256": "43a0a35ddbd35471a993149c3a225703a76e50b2c668a83a1c8304f98980bbae"
+          }
+        },
+        "archived_pose_sha256": "40f6a0ca55a7575af3e3c9ffdfca0fef5e690be0a85e8ce2d5b75330d8ed348e",
+        "own_pose_max_force_discrepancy_N": {
+          "DOP853 reference": 4.263256414560601e-14,
+          "NurbsCONTACT HHT": 4.263256414560601e-14,
+          "MuJoCo matched law": 5.027089855502709e-13,
+          "Drake point contact": 3.765876499528531e-13
+        },
+        "raw_planar_solver_files_checked": true
+      }
+    },
+    {
+      "case": "P03",
+      "title": "Closing arms",
+      "mechanism": "opposed-rockers",
+      "family": "Opposed hinged arms",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "DOP853 reference",
+      "time_unit": "Time (s)",
+      "duration_s": 0.3,
+      "samples": 601,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "8e16ff26f6d2345aaca886da35c01500c368cc07d3b9ece007a7d60d1735098a",
+      "case_metadata_sha256": "f51632ce68e8d718c3d75cc17ad57790025d42c50a886513d2bc415dcf2c553a",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 0.0020716954744623983,
+          "rms": 0.00019903293227084735,
+          "sampled_max": 24.721448501833493,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.004753490571516306,
+          "rms": 0.0004427521485761854,
+          "sampled_max": 24.72114024237729,
+          "sampled_min": 0.0
+        },
+        "MuJoCo matched law": {
+          "max_abs": 0.0002460520937610511,
+          "rms": 3.2271632164060875e-05,
+          "sampled_max": 24.7227354312836,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/candidate-curves/mechanisms.json": "8b8267cdc510362c68a94f8988d405509e54e9bae9bf2738f16b95ca735201ec",
+        "benchmarks/aes/candidate_curves/mechanisms.cpp": "99a9db72c49827133804aff4932cea7cdd718933328e5dfb478197f1927c8d77",
+        "benchmarks/aes/candidate_curves/external.py": "a096d286cadcd6ec2ad698b8f1bc10818539329ab7c11c90280bf5ba3a6a06f5",
+        "benchmarks/aes/candidate_curves/planar.py": "38f5f083e59dfe94d994952b87936e708dc01082c91ad7ba2761b5cd6836714b"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "NurbsCONTACT HHT": {
+            "scope": "native analytic feature contact and HHT",
+            "raw_fine_sha256": "e57728dea584e5c468d6c2c05bd84c1fd5e59943b5842c815c622fcf866a2df4"
+          },
+          "MuJoCo matched law": {
+            "scope": "native engine distance query, prescribed compliant force and RK4 dynamics",
+            "version": "3.4.0",
+            "raw_fine_sha256": "23a599ecdd9165c6d0c5103986657388331f43c8c9dd0f011a530c9489d206f6"
+          },
+          "Drake point contact": {
+            "scope": "native multibody point-contact force",
+            "version": "1.58.0",
+            "raw_fine_sha256": "9bc013f4812c697a8c7ae9fb0dce4768c5e6b5526cbab09b21772a6b57e3ed50"
+          }
+        },
+        "archived_pose_sha256": "82ac9f84e1c50cc6c6809466e60a038542e872be551395a7ca5d591c46a3a631",
+        "own_pose_max_force_discrepancy_N": {
+          "DOP853 reference": 1.4921397450962104e-13,
+          "NurbsCONTACT HHT": 0.0,
+          "MuJoCo matched law": 2.984279490192421e-13,
+          "Drake point contact": 3.623767952376511e-13
+        },
+        "raw_planar_solver_files_checked": true
+      }
+    },
+    {
+      "case": "P04",
+      "title": "Single moving arm",
+      "mechanism": "opposed-rockers",
+      "family": "Opposed hinged arms",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "DOP853 reference",
+      "time_unit": "Time (s)",
+      "duration_s": 0.3,
+      "samples": 601,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "41dda61aec5d7ee494a8c765b98667a5cfb5c926c5f0e6eee60466a189908a61",
+      "case_metadata_sha256": "664c6b1d54b0346ea7914de907cae5e7e450a7d6b5c5ab42f7934fdc3ad53f89",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 0.0010742135983647927,
+          "rms": 9.206131564056757e-05,
+          "sampled_max": 12.786913566464234,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.0024594643262199067,
+          "rms": 0.0002158235355625865,
+          "sampled_max": 12.78681134510995,
+          "sampled_min": 0.0
+        },
+        "MuJoCo matched law": {
+          "max_abs": 6.017639696942467e-05,
+          "rms": 7.906886782251275e-06,
+          "sampled_max": 12.78724870593162,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/candidate-curves/mechanisms.json": "8b8267cdc510362c68a94f8988d405509e54e9bae9bf2738f16b95ca735201ec",
+        "benchmarks/aes/candidate_curves/mechanisms.cpp": "99a9db72c49827133804aff4932cea7cdd718933328e5dfb478197f1927c8d77",
+        "benchmarks/aes/candidate_curves/external.py": "a096d286cadcd6ec2ad698b8f1bc10818539329ab7c11c90280bf5ba3a6a06f5",
+        "benchmarks/aes/candidate_curves/planar.py": "38f5f083e59dfe94d994952b87936e708dc01082c91ad7ba2761b5cd6836714b"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "NurbsCONTACT HHT": {
+            "scope": "native analytic feature contact and HHT",
+            "raw_fine_sha256": "5622e225d9b87862ea1b85b85d940a0258f16499633cc068c6873b9a53ba0ee5"
+          },
+          "MuJoCo matched law": {
+            "scope": "native engine distance query, prescribed compliant force and RK4 dynamics",
+            "version": "3.4.0",
+            "raw_fine_sha256": "91529c71fecc85737ea4872869dc1f38d4c7bd1914237785599e79163f41a07c"
+          },
+          "Drake point contact": {
+            "scope": "native multibody point-contact force",
+            "version": "1.58.0",
+            "raw_fine_sha256": "e1a62507003adb1dd0648ff93bf34346d1235144abcd63342761b7a28a0fddc6"
+          }
+        },
+        "archived_pose_sha256": "434f508c864b2fbc926e65e3351e8ff3c64d782c41e352d0aac4d9e10e0bffc0",
+        "own_pose_max_force_discrepancy_N": {
+          "DOP853 reference": 1.4566126083082054e-13,
+          "NurbsCONTACT HHT": 0.0,
+          "MuJoCo matched law": 2.948752353404416e-13,
+          "Drake point contact": 2.913225216616411e-13
+        },
+        "raw_planar_solver_files_checked": true
+      }
+    },
+    {
+      "case": "P05",
+      "title": "Rightward launch",
+      "mechanism": "double-stop-shuttle",
+      "family": "Shuttle between two stops",
+      "external_engines": [
+        "Drake",
+        "MuJoCo",
+        "RecurDyn"
+      ],
+      "reference": "DOP853 reference",
+      "time_unit": "Time (s)",
+      "duration_s": 0.32,
+      "samples": 641,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "3ee4bc8bcde1bc39135c201bc5840ee797994f844b79383dcfce35beda871074",
+      "case_metadata_sha256": "ef90ccc6f9083eeabbdd4fb9bc4e2e832f7d9687f49ae04744422e3ed888f295",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 0.004574096726644328,
+          "rms": 0.0006633065677342745,
+          "sampled_max": 85.88915568915941,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.023556963163794187,
+          "rms": 0.0037262831164038292,
+          "sampled_max": 85.88929783153856,
+          "sampled_min": 0.0
+        },
+        "MuJoCo matched law": {
+          "max_abs": 0.006160993513623314,
+          "rms": 0.0010559471801332247,
+          "sampled_max": 85.8897414459022,
+          "sampled_min": 0.0
+        },
+        "RecurDyn native": {
+          "max_abs": 0.16946215448801372,
+          "rms": 0.025902825085009674,
+          "sampled_max": 85.8732457365917,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/candidate-curves/mechanisms.json": "8b8267cdc510362c68a94f8988d405509e54e9bae9bf2738f16b95ca735201ec",
+        "benchmarks/aes/candidate_curves/mechanisms.cpp": "99a9db72c49827133804aff4932cea7cdd718933328e5dfb478197f1927c8d77",
+        "benchmarks/aes/candidate_curves/external.py": "a096d286cadcd6ec2ad698b8f1bc10818539329ab7c11c90280bf5ba3a6a06f5",
+        "benchmarks/aes/candidate_curves/planar.py": "38f5f083e59dfe94d994952b87936e708dc01082c91ad7ba2761b5cd6836714b",
+        "results/aes/candidate-curves/commercial/P05.csv": "8240d0bc4131315b2826b378f0be1be14d5578b59001081590232c29853ea0dd",
+        "results/aes/candidate-curves/commercial/P05.json": "e60f25bcc6c79f104f9ffa7f1dea28b88b0a69f879236da2c7ca749ae81faf9e"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "NurbsCONTACT HHT": {
+            "scope": "native analytic feature contact and HHT",
+            "raw_fine_sha256": "0415ab7ead5cfd5fc1941a1597d3eeb68086f066c4031b36418395a94d7f3c86"
+          },
+          "MuJoCo matched law": {
+            "scope": "native engine distance query, prescribed compliant force and RK4 dynamics",
+            "version": "3.4.0",
+            "raw_fine_sha256": "9e30126136efcf1e7677d5488aacf3e4b8ddf68c8c938f00fff047fb36765fa7"
+          },
+          "Drake point contact": {
+            "scope": "native multibody point-contact force",
+            "version": "1.58.0",
+            "raw_fine_sha256": "99fccbefa254069229bdfd71a17f2f2f4299318c416492f9524a9bfd6d2551f4"
+          },
+          "RecurDyn native": {
+            "scope": "native solid contact, named binary RPLT channel",
+            "rplt_channel": "Contact/Sphere To Box Contact/Right/ContactPoints/ContactPoint1/NormalForce1",
+            "version": "RecurDyn Solver 2023 Windows x64 10.1.11516.0",
+            "source_sha256": "8240d0bc4131315b2826b378f0be1be14d5578b59001081590232c29853ea0dd"
+          }
+        },
+        "archived_pose_sha256": "76e384f382031939a0d4e8730735886095decf6ff2d930c9ee7d1141e3f66952",
+        "own_pose_max_force_discrepancy_N": {
+          "DOP853 reference": 7.105427357601002e-14,
+          "NurbsCONTACT HHT": 7.105427357601002e-14,
+          "MuJoCo matched law": 2.5579538487363607e-13,
+          "Drake point contact": 1.5631940186722204e-13
+        },
+        "raw_planar_solver_files_checked": true
+      }
+    },
+    {
+      "case": "P06",
+      "title": "Leftward launch",
+      "mechanism": "double-stop-shuttle",
+      "family": "Shuttle between two stops",
+      "external_engines": [
+        "Drake",
+        "MuJoCo",
+        "RecurDyn"
+      ],
+      "reference": "DOP853 reference",
+      "time_unit": "Time (s)",
+      "duration_s": 0.32,
+      "samples": 641,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "6980d68b1dd2a1a41fb23c5bf405207beb6808f06a729ea4fb47b85e87c97b05",
+      "case_metadata_sha256": "99d5081af522157faaeb3af42905679998d4d77f3b1cf6da2c4e8b5a7bb671dc",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 0.006418785805971883,
+          "rms": 0.0009429379897919706,
+          "sampled_max": 83.78270456086226,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.0316637620731508,
+          "rms": 0.005416847773309134,
+          "sampled_max": 83.78256818249739,
+          "sampled_min": 0.0
+        },
+        "MuJoCo matched law": {
+          "max_abs": 0.00859671023534192,
+          "rms": 0.001489104537436728,
+          "sampled_max": 83.78308300030814,
+          "sampled_min": 0.0
+        },
+        "RecurDyn native": {
+          "max_abs": 0.23135635778527952,
+          "rms": 0.038630219568105605,
+          "sampled_max": 83.76590076563622,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/candidate-curves/mechanisms.json": "8b8267cdc510362c68a94f8988d405509e54e9bae9bf2738f16b95ca735201ec",
+        "benchmarks/aes/candidate_curves/mechanisms.cpp": "99a9db72c49827133804aff4932cea7cdd718933328e5dfb478197f1927c8d77",
+        "benchmarks/aes/candidate_curves/external.py": "a096d286cadcd6ec2ad698b8f1bc10818539329ab7c11c90280bf5ba3a6a06f5",
+        "benchmarks/aes/candidate_curves/planar.py": "38f5f083e59dfe94d994952b87936e708dc01082c91ad7ba2761b5cd6836714b",
+        "results/aes/candidate-curves/commercial/P06.csv": "76198a854360984ed12eb2c01db7deb1bf392df9e2394f05bafbb266325d6487",
+        "results/aes/candidate-curves/commercial/P06.json": "444d408ea46578733fe533904d923393c16b6ff497fee167802daf8b65281331"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "NurbsCONTACT HHT": {
+            "scope": "native analytic feature contact and HHT",
+            "raw_fine_sha256": "37220b2d56a73cba83e5c5f28f3471e3b4982c7c3c7ea748d597a3a1eff1fa5c"
+          },
+          "MuJoCo matched law": {
+            "scope": "native engine distance query, prescribed compliant force and RK4 dynamics",
+            "version": "3.4.0",
+            "raw_fine_sha256": "9b252f0d678fca4c3e5dbef04f02969289f4589422a55beb6a27763c964287de"
+          },
+          "Drake point contact": {
+            "scope": "native multibody point-contact force",
+            "version": "1.58.0",
+            "raw_fine_sha256": "1f3cb029c29e532a13229d194d7c79582a333a114f6add09526903fec4a34391"
+          },
+          "RecurDyn native": {
+            "scope": "native solid contact, named binary RPLT channel",
+            "rplt_channel": "Contact/Sphere To Box Contact/Right/ContactPoints/ContactPoint1/NormalForce1",
+            "version": "RecurDyn Solver 2023 Windows x64 10.1.11516.0",
+            "source_sha256": "76198a854360984ed12eb2c01db7deb1bf392df9e2394f05bafbb266325d6487"
+          }
+        },
+        "archived_pose_sha256": "071ed5c72460556b190b0fd1d9de4c89fd2393a87777517772a0ef989a7898c1",
+        "own_pose_max_force_discrepancy_N": {
+          "DOP853 reference": 7.105427357601002e-14,
+          "NurbsCONTACT HHT": 7.105427357601002e-14,
+          "MuJoCo matched law": 2.5579538487363607e-13,
+          "Drake point contact": 1.5631940186722204e-13
+        },
+        "raw_planar_solver_files_checked": true
+      }
+    },
+    {
+      "case": "P07",
+      "title": "Right shoe first",
+      "mechanism": "two-shoe-beam",
+      "family": "Pivoted beam on two shoes",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "DOP853 reference",
+      "time_unit": "Time (s)",
+      "duration_s": 0.28,
+      "samples": 561,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "103eeb362905e6914023a520290a5e7db0a6b45e70c3a1395d6094330e665fd1",
+      "case_metadata_sha256": "665fb00f09977735454e9c5f11efcd010d3275d6bb4c9c1184d4dab2f95de58a",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 0.0007187358233712304,
+          "rms": 8.715124182261214e-05,
+          "sampled_max": 20.719996754732733,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.0015135098116077217,
+          "rms": 0.00019094603774129734,
+          "sampled_max": 20.7199377685486,
+          "sampled_min": 0.0
+        },
+        "MuJoCo matched law": {
+          "max_abs": 6.667901166323986e-05,
+          "rms": 1.1550981062734314e-05,
+          "sampled_max": 20.72039974645972,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/candidate-curves/mechanisms.json": "8b8267cdc510362c68a94f8988d405509e54e9bae9bf2738f16b95ca735201ec",
+        "benchmarks/aes/candidate_curves/mechanisms.cpp": "99a9db72c49827133804aff4932cea7cdd718933328e5dfb478197f1927c8d77",
+        "benchmarks/aes/candidate_curves/external.py": "a096d286cadcd6ec2ad698b8f1bc10818539329ab7c11c90280bf5ba3a6a06f5",
+        "benchmarks/aes/candidate_curves/planar.py": "38f5f083e59dfe94d994952b87936e708dc01082c91ad7ba2761b5cd6836714b"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "NurbsCONTACT HHT": {
+            "scope": "native analytic feature contact and HHT",
+            "raw_fine_sha256": "86877ee0869635ee831a7c87fe5bc61d0316fbe802800f487e848d820803aaca"
+          },
+          "MuJoCo matched law": {
+            "scope": "native engine distance query, prescribed compliant force and RK4 dynamics",
+            "version": "3.4.0",
+            "raw_fine_sha256": "63e4dad8a0e55cd62cba2b0ef3c312ac8534879896d86defc059060a9dc297d8"
+          },
+          "Drake point contact": {
+            "scope": "native multibody point-contact force",
+            "version": "1.58.0",
+            "raw_fine_sha256": "3e772c2ffe9ce3d7abaa8576b1ec9c56779bc18a91495dd335ad037d4500b01e"
+          }
+        },
+        "archived_pose_sha256": "9208d810f44842e3d5c038cecf29e19f57f32259a3b14faf1e774c8325b6b56f",
+        "own_pose_max_force_discrepancy_N": {
+          "DOP853 reference": 4.618527782440651e-14,
+          "NurbsCONTACT HHT": 4.618527782440651e-14,
+          "MuJoCo matched law": 1.8474111129762605e-13,
+          "Drake point contact": 1.3855583347321954e-13
+        },
+        "raw_planar_solver_files_checked": true
+      }
+    },
+    {
+      "case": "P08",
+      "title": "Left shoe first",
+      "mechanism": "two-shoe-beam",
+      "family": "Pivoted beam on two shoes",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "DOP853 reference",
+      "time_unit": "Time (s)",
+      "duration_s": 0.28,
+      "samples": 561,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "b7e3e7b1d75ee51df06d3b43b655be545bed414445f9b2dbe5ca735ddfa46f55",
+      "case_metadata_sha256": "4a63b02244dd5bf0090d68de02cfcf8e033d9565e4fda25911d3a05cf9248e2f",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 0.005171570458803454,
+          "rms": 0.0008583765603349267,
+          "sampled_max": 13.919050418909132,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.0033941631523807247,
+          "rms": 0.0004993472381148097,
+          "sampled_max": 13.91896399867344,
+          "sampled_min": 0.0
+        },
+        "MuJoCo matched law": {
+          "max_abs": 0.0009219175800092572,
+          "rms": 0.00015520962399355524,
+          "sampled_max": 13.91961427275733,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/candidate-curves/mechanisms.json": "8b8267cdc510362c68a94f8988d405509e54e9bae9bf2738f16b95ca735201ec",
+        "benchmarks/aes/candidate_curves/mechanisms.cpp": "99a9db72c49827133804aff4932cea7cdd718933328e5dfb478197f1927c8d77",
+        "benchmarks/aes/candidate_curves/external.py": "a096d286cadcd6ec2ad698b8f1bc10818539329ab7c11c90280bf5ba3a6a06f5",
+        "benchmarks/aes/candidate_curves/planar.py": "38f5f083e59dfe94d994952b87936e708dc01082c91ad7ba2761b5cd6836714b"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "NurbsCONTACT HHT": {
+            "scope": "native analytic feature contact and HHT",
+            "raw_fine_sha256": "ca4c99b755127b94524fe105d36f7c6f5e567af7a50825c9c33a578f3c48d23a"
+          },
+          "MuJoCo matched law": {
+            "scope": "native engine distance query, prescribed compliant force and RK4 dynamics",
+            "version": "3.4.0",
+            "raw_fine_sha256": "d0a8dfe5df8126bae74fbf53dc4413e1ee997527fb10d05997170f45b5ff3e30"
+          },
+          "Drake point contact": {
+            "scope": "native multibody point-contact force",
+            "version": "1.58.0",
+            "raw_fine_sha256": "659245c3aa9e8ca182d85ecff42952c521416c55a792765c278525064ed7280c"
+          }
+        },
+        "archived_pose_sha256": "b4529b2407bc05a6dca425f39e92f60f9dc10c82596fb82b861849b4f2c42c5a",
+        "own_pose_max_force_discrepancy_N": {
+          "DOP853 reference": 4.618527782440651e-14,
+          "NurbsCONTACT HHT": 4.618527782440651e-14,
+          "MuJoCo matched law": 3.6060043839825084e-13,
+          "Drake point contact": 1.829647544582258e-13
+        },
+        "raw_planar_solver_files_checked": true
+      }
+    },
+    {
+      "case": "P09",
+      "title": "Nominal rotation",
+      "mechanism": "cam-rocker",
+      "family": "Eccentric cam and pivoted follower",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "DOP853 reference",
+      "time_unit": "Time (s)",
+      "duration_s": 0.32,
+      "samples": 641,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "9c9bbe8713846536a7b307a634b9551497caa7371cb94939c93e5281422deff4",
+      "case_metadata_sha256": "b9d8c8809ac4cf7f6e8df1cae5f8f6d7960128ed33a9bbf2b6a7176bf6ec25c0",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 0.0020907029815027123,
+          "rms": 0.0002724055909255123,
+          "sampled_max": 18.108441200845327,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.006765440188297833,
+          "rms": 0.0009162303716114369,
+          "sampled_max": 18.10832740780339,
+          "sampled_min": 0.0
+        },
+        "MuJoCo matched law": {
+          "max_abs": 0.0006640107062803047,
+          "rms": 9.329943757300432e-05,
+          "sampled_max": 18.10904135623046,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/candidate-curves/mechanisms.json": "8b8267cdc510362c68a94f8988d405509e54e9bae9bf2738f16b95ca735201ec",
+        "benchmarks/aes/candidate_curves/mechanisms.cpp": "99a9db72c49827133804aff4932cea7cdd718933328e5dfb478197f1927c8d77",
+        "benchmarks/aes/candidate_curves/external.py": "a096d286cadcd6ec2ad698b8f1bc10818539329ab7c11c90280bf5ba3a6a06f5",
+        "benchmarks/aes/candidate_curves/planar.py": "38f5f083e59dfe94d994952b87936e708dc01082c91ad7ba2761b5cd6836714b"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "NurbsCONTACT HHT": {
+            "scope": "native analytic feature contact and HHT",
+            "raw_fine_sha256": "1aa2f1216d86521c52d616e35d0efce04357c892830cb57db299dad0b6425ed0"
+          },
+          "MuJoCo matched law": {
+            "scope": "native engine distance query, prescribed compliant force and RK4 dynamics",
+            "version": "3.4.0",
+            "raw_fine_sha256": "2653a3c66434a5aee6185b34c5bd6aaa6975d833f136dea8e2a2bfc3f5b974bb"
+          },
+          "Drake point contact": {
+            "scope": "native multibody point-contact force",
+            "version": "1.58.0",
+            "raw_fine_sha256": "436f5429b13568798c554b589fa25f3622a4fbb3c19234e0034abf8c5f91b404"
+          }
+        },
+        "archived_pose_sha256": "4710b54d66a8eb161252a9e4f48edfc411ffb4b0237c2d35a934647523873cd4",
+        "own_pose_max_force_discrepancy_N": {
+          "DOP853 reference": 1.3322676295501878e-13,
+          "NurbsCONTACT HHT": 0.0,
+          "MuJoCo matched law": 5.275779813018744e-13,
+          "Drake point contact": 9.876544027065393e-13
+        },
+        "raw_planar_solver_files_checked": true
+      }
+    },
+    {
+      "case": "P10",
+      "title": "Faster rotation",
+      "mechanism": "cam-rocker",
+      "family": "Eccentric cam and pivoted follower",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "DOP853 reference",
+      "time_unit": "Time (s)",
+      "duration_s": 0.32,
+      "samples": 641,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "8362e43099573a7c3d3f2cf7c587076fc8f45382160450afd258b8937298051f",
+      "case_metadata_sha256": "727b0de3f9d2654934c1ac6bb031b6ee1a68bbad742c77e820db997ebbba13c7",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 0.0024262820960962994,
+          "rms": 0.00032079702507909966,
+          "sampled_max": 29.521464932115475,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.0038538479321426067,
+          "rms": 0.000538487964989074,
+          "sampled_max": 29.52136731145389,
+          "sampled_min": 0.0
+        },
+        "MuJoCo matched law": {
+          "max_abs": 0.0003056381331005831,
+          "rms": 4.139990373155211e-05,
+          "sampled_max": 29.52227741512674,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/candidate-curves/mechanisms.json": "8b8267cdc510362c68a94f8988d405509e54e9bae9bf2738f16b95ca735201ec",
+        "benchmarks/aes/candidate_curves/mechanisms.cpp": "99a9db72c49827133804aff4932cea7cdd718933328e5dfb478197f1927c8d77",
+        "benchmarks/aes/candidate_curves/external.py": "a096d286cadcd6ec2ad698b8f1bc10818539329ab7c11c90280bf5ba3a6a06f5",
+        "benchmarks/aes/candidate_curves/planar.py": "38f5f083e59dfe94d994952b87936e708dc01082c91ad7ba2761b5cd6836714b"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "NurbsCONTACT HHT": {
+            "scope": "native analytic feature contact and HHT",
+            "raw_fine_sha256": "3787873afb1432b0ed3ffbff0cf93421873486087a9634044d79106ad150a220"
+          },
+          "MuJoCo matched law": {
+            "scope": "native engine distance query, prescribed compliant force and RK4 dynamics",
+            "version": "3.4.0",
+            "raw_fine_sha256": "70f2e729d9e5b66be2af5fc34c6f71f78b606a91382a228dee5c55fbc0231fae"
+          },
+          "Drake point contact": {
+            "scope": "native multibody point-contact force",
+            "version": "1.58.0",
+            "raw_fine_sha256": "8e4964a0693a2a0e75259f10013670b06d6b2c603443639480361ba73470f194"
+          }
+        },
+        "archived_pose_sha256": "2625e75a38608cbed2a383bee7128de14c0c65a8b3a62740c38140557dc8c13f",
+        "own_pose_max_force_discrepancy_N": {
+          "DOP853 reference": 1.3500311979441904e-13,
+          "NurbsCONTACT HHT": 0.0,
+          "MuJoCo matched law": 5.275779813018744e-13,
+          "Drake point contact": 7.265299473147024e-13
+        },
+        "raw_planar_solver_files_checked": true
+      }
+    },
+    {
+      "case": "P11",
+      "title": "Light actuation",
+      "mechanism": "wedge-plunger",
+      "family": "Translating wedge and plunger",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "DOP853 reference",
+      "time_unit": "Time (s)",
+      "duration_s": 0.28,
+      "samples": 561,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "2c77c7f2bd806cf50ad25f9977da46b7a2f467cebb027cc7670abf51129e2e19",
+      "case_metadata_sha256": "32982765ae74549ea504c4d4e1c5e11ac4258b1f5ec2ad83626d30927556da99",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 0.001265614967594475,
+          "rms": 0.00018336108690212986,
+          "sampled_max": 19.38114646099578,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.004385767172342847,
+          "rms": 0.0006316158647863323,
+          "sampled_max": 19.38110846283704,
+          "sampled_min": 0.0
+        },
+        "MuJoCo matched law": {
+          "max_abs": 8.653336548008692e-05,
+          "rms": 1.4079162913490405e-05,
+          "sampled_max": 19.38150593338015,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/candidate-curves/mechanisms.json": "8b8267cdc510362c68a94f8988d405509e54e9bae9bf2738f16b95ca735201ec",
+        "benchmarks/aes/candidate_curves/mechanisms.cpp": "99a9db72c49827133804aff4932cea7cdd718933328e5dfb478197f1927c8d77",
+        "benchmarks/aes/candidate_curves/external.py": "a096d286cadcd6ec2ad698b8f1bc10818539329ab7c11c90280bf5ba3a6a06f5",
+        "benchmarks/aes/candidate_curves/planar.py": "38f5f083e59dfe94d994952b87936e708dc01082c91ad7ba2761b5cd6836714b"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "NurbsCONTACT HHT": {
+            "scope": "native analytic feature contact and HHT",
+            "raw_fine_sha256": "980e299b9969e95e2617165a1196028a025a8b9051d0681f33879f41f0c016bc"
+          },
+          "MuJoCo matched law": {
+            "scope": "native engine distance query, prescribed compliant force and RK4 dynamics",
+            "version": "3.4.0",
+            "raw_fine_sha256": "71952dfb238850274f1364aa24d7304476caf1455227d47969e280198d66d60e"
+          },
+          "Drake point contact": {
+            "scope": "native multibody point-contact force",
+            "version": "1.58.0",
+            "raw_fine_sha256": "8e850814613bb6b8e62af51dc651a61704530c21ee0a96c32efc6a94fb55f637"
+          }
+        },
+        "archived_pose_sha256": "5ac0ce0e0cdcf1c9b4ff3f6e052bbaa7289838bf2d9eb796319b4bf143cf7c04",
+        "own_pose_max_force_discrepancy_N": {
+          "DOP853 reference": 2.842170943040401e-14,
+          "NurbsCONTACT HHT": 2.842170943040401e-14,
+          "MuJoCo matched law": 1.474376176702208e-13,
+          "Drake point contact": 2.7711166694643907e-13
+        },
+        "raw_planar_solver_files_checked": true
+      }
+    },
+    {
+      "case": "P12",
+      "title": "Heavy actuation",
+      "mechanism": "wedge-plunger",
+      "family": "Translating wedge and plunger",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "DOP853 reference",
+      "time_unit": "Time (s)",
+      "duration_s": 0.28,
+      "samples": 561,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "cb45f7ad3a9e741d6fc97d412dd798b54924135657988c7e900abef50c89b47e",
+      "case_metadata_sha256": "d2b2efd2006187fc13a75de53278be71ce99c5d09b773298047ace3d1dc8bb8f",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 0.0019179359449803535,
+          "rms": 0.00026983210524800363,
+          "sampled_max": 33.277658225606125,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.005995630377382266,
+          "rms": 0.0009139623333036482,
+          "sampled_max": 33.27787391556077,
+          "sampled_min": 0.0
+        },
+        "MuJoCo matched law": {
+          "max_abs": 8.037971383600961e-05,
+          "rms": 1.5581159794199085e-05,
+          "sampled_max": 33.27804915709863,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/candidate-curves/mechanisms.json": "8b8267cdc510362c68a94f8988d405509e54e9bae9bf2738f16b95ca735201ec",
+        "benchmarks/aes/candidate_curves/mechanisms.cpp": "99a9db72c49827133804aff4932cea7cdd718933328e5dfb478197f1927c8d77",
+        "benchmarks/aes/candidate_curves/external.py": "a096d286cadcd6ec2ad698b8f1bc10818539329ab7c11c90280bf5ba3a6a06f5",
+        "benchmarks/aes/candidate_curves/planar.py": "38f5f083e59dfe94d994952b87936e708dc01082c91ad7ba2761b5cd6836714b"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "NurbsCONTACT HHT": {
+            "scope": "native analytic feature contact and HHT",
+            "raw_fine_sha256": "88ad09c43e22ff67380556d0cc48793ce5ea0e3b8140b169a47c8b3b6b563a19"
+          },
+          "MuJoCo matched law": {
+            "scope": "native engine distance query, prescribed compliant force and RK4 dynamics",
+            "version": "3.4.0",
+            "raw_fine_sha256": "c65ef3421119ab964f4398a6907f9866bcee79a574705b329ebda566072cd7d8"
+          },
+          "Drake point contact": {
+            "scope": "native multibody point-contact force",
+            "version": "1.58.0",
+            "raw_fine_sha256": "1b2b35c81aabe0fc3a2e9d3fd84cd24d942447d5f8dcc315843b24443d4e339c"
+          }
+        },
+        "archived_pose_sha256": "cd6051e77c2ffe5832797675fa1ded1c5cd3223a11bc68ea1013ba8373a9b73a",
+        "own_pose_max_force_discrepancy_N": {
+          "DOP853 reference": 2.842170943040401e-14,
+          "NurbsCONTACT HHT": 2.842170943040401e-14,
+          "MuJoCo matched law": 2.517985819849855e-13,
+          "Drake point contact": 2.0095036745715333e-13
+        },
+        "raw_planar_solver_files_checked": true
+      }
+    },
+    {
+      "case": "P13",
+      "title": "Light stroke",
+      "mechanism": "split-jaw-press",
+      "family": "Plunger and two sliding jaws",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "DOP853 reference",
+      "time_unit": "Time (s)",
+      "duration_s": 0.4,
+      "samples": 801,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "1bffd144fdfd18e43580d461a56eca8ad9f98a3d70feba51f1b7bcdd32e1e688",
+      "case_metadata_sha256": "e232dd6096a32d0b3fa7823e5393740f0ee950cf05118d6e3788067b626938a9",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 0.0021158248609407515,
+          "rms": 0.0002594345561916205,
+          "sampled_max": 45.17469004692498,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.005313737814885755,
+          "rms": 0.0006604901517802061,
+          "sampled_max": 45.17298501181638,
+          "sampled_min": 0.0
+        },
+        "MuJoCo matched law": {
+          "max_abs": 9.033052381113293e-05,
+          "rms": 1.3324491275035628e-05,
+          "sampled_max": 45.174935846087,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/candidate-curves/mechanisms.json": "8b8267cdc510362c68a94f8988d405509e54e9bae9bf2738f16b95ca735201ec",
+        "benchmarks/aes/candidate_curves/mechanisms.cpp": "99a9db72c49827133804aff4932cea7cdd718933328e5dfb478197f1927c8d77",
+        "benchmarks/aes/candidate_curves/external.py": "a096d286cadcd6ec2ad698b8f1bc10818539329ab7c11c90280bf5ba3a6a06f5",
+        "benchmarks/aes/candidate_curves/planar.py": "38f5f083e59dfe94d994952b87936e708dc01082c91ad7ba2761b5cd6836714b"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "NurbsCONTACT HHT": {
+            "scope": "native analytic feature contact and HHT",
+            "raw_fine_sha256": "f3d0e107e48e5c181cb499c51b9ae3896d0918b30f2509831c612a43ed43b7ae"
+          },
+          "MuJoCo matched law": {
+            "scope": "native engine distance query, prescribed compliant force and RK4 dynamics",
+            "version": "3.4.0",
+            "raw_fine_sha256": "0c6a282fbdeaad959ce1f67e920963bbf04b6311f940d7d995db5c71ca567ccb"
+          },
+          "Drake point contact": {
+            "scope": "native multibody point-contact force",
+            "version": "1.58.0",
+            "raw_fine_sha256": "2b875e91c86607f1c245a9a6ac2b9a12ab2b3c0b06564922cf74925f5bd4f6d9"
+          }
+        },
+        "archived_pose_sha256": "23ab9f337f41281885c01e50cb3d0458b0008bd415e9740c2b8c7bce8d4b0f8c",
+        "own_pose_max_force_discrepancy_N": {
+          "DOP853 reference": 1.2789769243681803e-13,
+          "NurbsCONTACT HHT": 0.0,
+          "MuJoCo matched law": 1.2434497875801753e-13,
+          "Drake point contact": 1.9184653865522705e-13
+        },
+        "raw_planar_solver_files_checked": true
+      }
+    },
+    {
+      "case": "P14",
+      "title": "Heavy stroke",
+      "mechanism": "split-jaw-press",
+      "family": "Plunger and two sliding jaws",
+      "external_engines": [
+        "Drake",
+        "MuJoCo"
+      ],
+      "reference": "DOP853 reference",
+      "time_unit": "Time (s)",
+      "duration_s": 0.4,
+      "samples": 801,
+      "observable": "Normal force (N)",
+      "curve_csv_sha256": "c0c0830faa54a86611bf0d3871eee9fca3bff0a7d4da8f18db2948e321c987c1",
+      "case_metadata_sha256": "79821a1b7d5010d0a551e386153928d2256f5f50085f215b256d17b472c0c1c9",
+      "recomputed_metrics": {
+        "NurbsCONTACT HHT": {
+          "max_abs": 0.026143385019827825,
+          "rms": 0.004073120927441752,
+          "sampled_max": 81.33673204978449,
+          "sampled_min": 0.0
+        },
+        "Drake point contact": {
+          "max_abs": 0.02736821262260669,
+          "rms": 0.004119240409694331,
+          "sampled_max": 81.33762495864778,
+          "sampled_min": 0.0
+        },
+        "MuJoCo matched law": {
+          "max_abs": 0.0007527794120498754,
+          "rms": 0.00012608727159405537,
+          "sampled_max": 81.33850481193694,
+          "sampled_min": 0.0
+        }
+      },
+      "identical_channels": [],
+      "sources": {
+        "results/aes/candidate-curves/mechanisms.json": "8b8267cdc510362c68a94f8988d405509e54e9bae9bf2738f16b95ca735201ec",
+        "benchmarks/aes/candidate_curves/mechanisms.cpp": "99a9db72c49827133804aff4932cea7cdd718933328e5dfb478197f1927c8d77",
+        "benchmarks/aes/candidate_curves/external.py": "a096d286cadcd6ec2ad698b8f1bc10818539329ab7c11c90280bf5ba3a6a06f5",
+        "benchmarks/aes/candidate_curves/planar.py": "38f5f083e59dfe94d994952b87936e708dc01082c91ad7ba2761b5cd6836714b"
+      },
+      "source_crosschecks": {
+        "engines": {
+          "NurbsCONTACT HHT": {
+            "scope": "native analytic feature contact and HHT",
+            "raw_fine_sha256": "38adedf9db2f455fdd77c93183373f23183fb4a566da3c9618cf4fb36387f535"
+          },
+          "MuJoCo matched law": {
+            "scope": "native engine distance query, prescribed compliant force and RK4 dynamics",
+            "version": "3.4.0",
+            "raw_fine_sha256": "030ee669edd6776d6f034bf60ad3d256210bf30bf421a69f3e666634e0049c57"
+          },
+          "Drake point contact": {
+            "scope": "native multibody point-contact force",
+            "version": "1.58.0",
+            "raw_fine_sha256": "3e8fc07ddb83ba795d31b18d03e56534ae2250ef3d9f52d6c4bc414123562771"
+          }
+        },
+        "archived_pose_sha256": "e2129b16a972c95f2ecf2870d7cbef04e30b5213bf605012daac3826b3e4ee2a",
+        "own_pose_max_force_discrepancy_N": {
+          "DOP853 reference": 1.2789769243681803e-13,
+          "NurbsCONTACT HHT": 0.0,
+          "MuJoCo matched law": 1.2789769243681803e-13,
+          "Drake point contact": 1.7763568394002505e-13
+        },
+        "raw_planar_solver_files_checked": true
+      }
+    }
+  ]
+}

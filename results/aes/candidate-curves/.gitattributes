@@ -1,0 +1,6 @@
+*.csv -text whitespace=cr-at-eol
+*.rmd -text whitespace=cr-at-eol
+*.rss -text whitespace=cr-at-eol
+*.msg binary
+*.rplt binary
+commercial/M01-control.rmd -whitespace
