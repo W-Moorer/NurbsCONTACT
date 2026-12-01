@@ -1,0 +1,22 @@
+engine,trial,elapsed_s,max_trace_change_N,host,logical_cpus
+cad,1,0.309803,0.0,server2,1
+mujoco,1,1.573902,0.0,server2,1
+drake,1,1.094006,0.0,server2,1
+mujoco,2,1.60055,0.0,server2,1
+drake,2,1.098294,0.0,server2,1
+cad,2,0.307555,0.0,server2,1
+drake,3,1.088515,0.0,server2,1
+cad,3,0.309543,0.0,server2,1
+mujoco,3,1.58712,0.0,server2,1
+recurdyn,1,20.247489,0.0,Windows workstation,1
+recurdyn,2,20.148883,0.0,Windows workstation,1
+recurdyn,3,20.315169,0.0,Windows workstation,1
+cad-mesh-0.0001,1,0.238267,0.0,server2,1
+cad-mesh-1e-05,1,0.311884,0.0,server2,1
+cad-mesh-2e-06,1,1.208075,0.0,server2,1
+cad-mesh-1e-05,2,0.313489,0.0,server2,1
+cad-mesh-2e-06,2,1.209712,0.0,server2,1
+cad-mesh-0.0001,2,0.239882,0.0,server2,1
+cad-mesh-2e-06,3,1.207153,0.0,server2,1
+cad-mesh-0.0001,3,0.242111,0.0,server2,1
+cad-mesh-1e-05,3,0.316133,0.0,server2,1
