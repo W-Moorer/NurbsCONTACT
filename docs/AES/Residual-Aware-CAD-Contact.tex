@@ -6,16 +6,6 @@
 \usepackage[nodots,compress]{numcompress}
 \usepackage[mathlines]{lineno}
 \usepackage{iftex}
-\usepackage{newfloat}
-\DeclareFloatingEnvironment[fileext=loa,name=Algorithm,placement=htbp]{algorithm}
-\usepackage[indLines=true,noEnd=false]{algpseudocodex}
-\tikzset{algpxIndentLine/.style={draw=black!55,solid,line width=0.3pt}}
-\makeatletter
-\newcommand{\solveralgorithmcaption}[2]{%
-  \par\hrule height .8pt\vskip 3pt
-  \noindent#1\enspace #2\par\vskip 3pt\hrule height .4pt\vskip 3pt}
-\AtBeginEnvironment{algorithm}{\let\@makecaption\solveralgorithmcaption}
-\makeatother
 \usepackage{placeins}
 \input{upright-type}
 \ExplSyntaxOn
@@ -92,14 +82,10 @@ The four comparisons isolate different sources of error. The physical cam measur
 The reducer isolates the contribution of physical boundary information at a fixed pose. Its dynamics include load redistribution under a shared pair stiffness. RecurDyn provides an independent simulation reference for the five-second trajectory. The cam's digitized bending moment serves a different role: the moving load, friction and transducer reference point all contribute to the measured signal. An industrial comparison of precompiled CAD and directly intersected curved elements at matched experimental moment accuracy would require both to predict the same sensor output and would have to include the cost of preparing and reusing their geometry.
 
 \section{Conclusion}
-For a rigid-body pair that stays in contact, checking the CAD face interiors, trim edges and vertices throughout a trial gives a conservative cover for changes in geometric overlap. In the free-body example the second support engages and releases within 20\,ms. Accounting for its lever arm and duration recovers the direction of the contact-induced change in angular momentum. When the minimum over a trimmed patch can be derived in advance, its switch times can be found from scalar equations. The rotor comparison quantifies the resulting saving at a fixed moment tolerance, while the reducer identifies an industrial pose at which the physical trim changes the computed shaft torque.
+Testing CAD face interiors, trim edges and vertices throughout a trial encloses changes in overlap even when the body pair stays in contact. In the free-body example, resolving a secondary support within a 20\,ms step recovers the sign of the contact angular impulse. For the rotor, reducing the support test to scalar equations saves computation at a fixed moment tolerance. In the reducer, including the tooth-end trim recovers a third loaded region and improves the shaft-torque prediction at that pose.
 
 \section*{Software and data availability}
-The repository provides the CAD and patch-query implementations, model generators, simulation outputs and figure scripts. Digitized cam traces, including the force crossings used in Fig.~\ref{fig:cammeasurement}, are provided with the source figure and acquisition conditions identified. RecurDyn runs require a licensed installation. Reproduction instructions and the additional backend studies are available in the \href{https://github.com/W-Moorer/NurbsCONTACT}{NurbsCONTACT repository}.
-
-\appendix
-\input{method}
-\input{primitive-checks}
+The \href{https://github.com/W-Moorer/NurbsCONTACT}{NurbsCONTACT repository} provides the geometry and dynamics code, models, simulation histories, figure scripts and reproduction instructions. The digitized cam records identify the source figure and test conditions for the crossings in Fig.~\ref{fig:cammeasurement}. RecurDyn runs require a licensed installation.
 
 \bibliographystyle{model3-num-names}
 \bibliography{references}
