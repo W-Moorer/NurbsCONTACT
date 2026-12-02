@@ -9,10 +9,13 @@ The first fixture places a 1 kg sphere of radius 55 mm above a fixed plane. The 
  \end{cases}
  \label{eq:halfsine}
 \end{equation}
-The normal force is $k[c(t)-\ell]_+$. We integrate for 160 ms at 500, 250 and 125~\microsec{}, covering free approach, the complete loading pulse and free release. Figures~\ref{fig:plane} and~\ref{fig:spheres} show the geometry of the two fixtures. At this step the minimum positive bounds on clearance during integration are 5.64 mm for the plane fixture and 7.50 mm for the sphere pair. The force residual test is performed at every accepted bounded HHT step.
+The normal force is $k[c(t)-\ell]_+$. We integrate for 160 ms at 500, 250 and 125~\microsec{}, covering free approach, the complete loading pulse and free release. Figure~\ref{fig:primitivefixtures} shows both fixtures. At this step the minimum positive bounds on clearance during integration are 5.64 mm for the plane fixture and 7.50 mm for the sphere pair. The force residual test is performed at every accepted bounded HHT step.
 
-\resultfigure{plane}{Sphere approaching a plane with a compliant contact layer. The detail shows the nominal gap near maximum compression.}{fig:plane}
-\resultfigure{spheres}{Two identical translating spheres. The axis of motion lies along the line of centers. The detail shows the gap on the line of centres.}{fig:spheres}
+\begin{figure}[pos=!htbp]\centering
+\includegraphics[width=.49\linewidth]{plane-model.png}\hfill
+\includegraphics[width=.49\linewidth]{spheres-model.png}
+\caption{Analytical contact fixtures and enlarged gap details. A sphere approaches a plane on the left. Two equal spheres approach along their line of centres on the right.}
+\label{fig:primitivefixtures}\end{figure}
 
 Table~\ref{tab:spheres} compares the fine-step results. For the native engine comparisons, contact padding implements the same layer with each engine's normal collision geometry. The recorded engine force is checked against the shared force law along the engine's own trajectory. On both fixtures, all three external engines match that force law to within $10^{-9}$ N. We use MuJoCo 4.0.1 with the implicit integrator and RK4, and Drake 1.58.0 with third-order Runge--Kutta. RecurDyn 2023 uses its native sphere contacts and reports a separate normal-force channel. Its requested maximum step and its result sampling interval equal the stated step. Its process wall times include the analysis call and result handling. These measurements are separate from the Linux timing batch.
 

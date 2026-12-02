@@ -70,8 +70,20 @@ def verify_paper(root, qa):
             image = Image.frombytes("RGB", (pixels.width, pixels.height), pixels.samples)
             image.save(qa/f"paper-{index}.png")
             previews.append((f"Page {index}", image))
-        for required in ("References", "Reproducibility", "OpenAMRobot", "Figure 4"):
-            assert required in "\n".join(pages), f"Missing {required} in PDF"
+        if paper.metadata["title"] == "Resolving Transient Support in Rigid-Body Contact on Trimmed CAD Surfaces":
+            required_sections = (
+                "Physical benchmark for a moving load",
+                "A transient support in six-degree-of-freedom dynamics",
+                "Cost of eliminating the surface search on a rotor",
+                "Trim-boundary search in a two-stage reducer",
+                "Software and data availability",
+                "References",
+            )
+        else:
+            required_sections = ("References", "Reproducibility", "OpenAMRobot", "Figure 4")
+        text = " ".join(" ".join(pages).split())
+        for required in required_sections:
+            assert required in text, f"Missing {required} in PDF"
     sheet(previews, (298, 421), 3, qa/"paper.png")
     return len(pages)
 
