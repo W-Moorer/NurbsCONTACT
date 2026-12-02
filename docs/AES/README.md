@@ -29,4 +29,6 @@ From the repository root, run `python benchmarks/hht/paper.py results/hht` with 
 
 All figures are present in the repository. To regenerate the comparisons and the helical section from the archived outputs, run `python benchmarks/aes/transient_support_figures.py build/native-rays/n6` from the repository root. The last argument is the directory containing the expanded six-subdivision ray meshes. The script verifies the hashes in the [asset manifest](../../results/aes/contact-research/industrial-cases/reducer-curved/direct-rays/assets.json) before sectioning the two helical gears. The [mesh preparation instructions](../../results/aes/contact-research/industrial-cases/reducer-curved/direct-rays/README.md) describe how to rebuild those assets.
 
+Run `python benchmarks/aes/paper_diagrams.py docs/AES/figures` to regenerate the method diagrams. Figure 10 uses a scalar HHT worked example. Figure 11 reads the ordinary sweep for the offset disk in the [STEP onset records](../../results/aes/event-accuracy.csv) and checks its bracket against the analytical rim distance.
+
 The [earlier backend outline](Trimmed-CAD-Contact-Outline.md), [argument map](Manuscript-Argument.papergraph), [regional support studies](../../results/aes/contact-research/four-studies.md) and [sampled-contact results](../../results/aes/resident-reducer/README.md) document additional experiments.

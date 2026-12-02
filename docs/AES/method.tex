@@ -3,8 +3,8 @@
 A component carries a nominal STEP boundary composed of parametric faces and trim curves. The importer extracts the finite face domains and prepares spatial bounds for the face patches and trim edges. The force query returns a generalized force estimate, an infinity-norm error bound, and a tangent for the nonlinear step. A prescribed-motion query bounds the onset of contact with an initial interval of inactivity and a feasible CAD point pair. Both queries use the nominal geometry and point-travel bounds, as shown in Fig.~\ref{fig:workflow}.
 
 \begin{figure}[pos=!htbp]
-\centering\includegraphics[width=.92\linewidth]{workflow.pdf}
-\caption{Geometry queries on the original CAD boundary. The implicit solver controls the accuracy of the contact forces. The prescribed-motion query bounds contact onset.}
+\centering\includegraphics[width=.98\linewidth]{workflow.pdf}
+\caption{Two queries use the prepared CAD boundary (A). At a trial pose (B), the normal gap sets the load and its uncertainty enters the Newton test in Fig.~\ref{fig:residual}. On a prescribed path (C), separation bounds exclude intervals of motion. A verified point pair supplies the upper end of the first-entry bracket in Fig.~\ref{fig:event-schematic}.}
 \label{fig:workflow}
 \end{figure}
 
@@ -40,8 +40,8 @@ The force oracle accepts an absolute error budget $\eta_{\mathrm{req}}$ and retu
 The implementation additionally encloses arithmetic in Eq.~\eqref{eq:residual} and bounds the norm componentwise in the numerical scaling of the generalized coordinates. If $[r^-,r^+]$ is the resulting interval for $\norminf R$, the trial converges whenever $r^+$ is at most the lower bound of the prescribed absolute-plus-relative tolerance. A trial with $r^-$ above the upper tolerance bound needs another Newton iteration. An overlap requests a tighter force estimate, as in Fig.~\ref{fig:residual}. A line search certifies descent only if the next residual upper bound is below the current lower bound. It refines the next interval, then the current interval if necessary, before re-evaluating that test. Algorithm~\ref{alg:trial} summarizes the solver.
 
 \begin{figure}[pos=!htbp]
-\centering\includegraphics[width=.89\linewidth]{principle-residual.pdf}
-\caption{Contact-force accuracy is sufficient when the residual interval decides the Newton test. An interval that overlaps the convergence threshold triggers a tighter force evaluation. During a line search the criterion tests the ordering of two residual intervals.}
+\centering\includegraphics[width=.98\linewidth]{principle-residual.pdf}
+\caption{Worked scalar HHT example with $\alpha=-0.10$, an exact prior force and a fixed tolerance of 1\,N. At the candidate pose (A), the spring law converts uncertainty in penetration into uncertainty in force. Substitution in the displayed residual gives both candidate intervals in B. The coarse interval crosses the tolerance. Tightening the geometry at the same pose puts its upper end below the tolerance. For the separate line-search test (C), compare the candidate upper end with the current trial's lower end of 1.16\,N. Only the refined interval establishes descent.}
 \label{fig:residual}
 \end{figure}
 
@@ -85,10 +85,11 @@ Consider a stationary boundary $A$ and a moving boundary $B(t)$ under a fixed-ax
 The interval search can advance the lower bound even when sampled points miss the region where contact begins. When a pair of trimmed cells survives the lower-bound tests, the general search evaluates feasible point pairs at the endpoints and midpoint of the surviving time window. The routine verifies both point parameters on the original boundary and tests their distance before updating $t_+$. At the work limit the search reports the verified inactive interval and any available upper time bound. Figure~\ref{fig:event-schematic} illustrates these results.
 
 \begin{figure}[pos=!htbp]
-\centering\includegraphics[width=.89\linewidth]{principle-event.pdf}
-\caption{Bounding contact onset near a planar trim. A verified inactive interval ends at $t_-$, and the CAD point pair at $t_+$ satisfies the contact criterion.}
+\centering\includegraphics[width=.98\linewidth]{principle-event.pdf}
+\caption{First entry of an offset disk into the clearance layer of a perforated STEP face. The oblique view (A) enlarges the initial height for visibility. In the equal-scale section at $t_+$ (B), the disk and inner rim are radially separated by $h=21.25$\,\micron. For normalized path time $t$, their axial separation before entry is $z(t)=(0.375-t)$\,mm. The analytical distance $\sqrt{h^2+z(t)^2}$ crosses the 31.25\,\micron{} threshold at the open circle (C). The shaded bracket uses the archived search bounds. Its left end lies within $4\times10^{-12}$ of the analytical crossing. At the right end, the diamond marks the verified distance upper bound for a feasible CAD pair. The bracket width is $2.5\times10^{-4}$ in normalized time.}
 \label{fig:event-schematic}
 \end{figure}
+\FloatBarrier
 
 \subsection{Software interfaces}
 The C++20 implementation separates geometry preparation, prescribed-motion search, and force evaluation. Prepared geometry is reused as poses and trajectory parameters change. The prescribed-motion query exposes the end of the verified inactive interval, an optional point pair with enclosing positions, and work counters. The force callback supplies force, stiffness, damping, and error information in the integrator's generalized coordinates. It also supports direct force evaluation for comparison. The verification tests check accepted residuals against a separate force evaluation, oracle behavior under a limit on attainable precision, and STEP import and query behavior.
