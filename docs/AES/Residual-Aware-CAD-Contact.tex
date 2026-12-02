@@ -67,12 +67,11 @@ Rigid multibody dynamics \sep Trimmed CAD surfaces \sep Continuous collision det
 \section{Introduction}
 On a steel cam--follower test rig, the same normal force occurs twice per revolution. Reading the two crossings of 80\,N in six successive turns of the 60\,rpm test of Ciulli et al.~\cite{ciulli2020}, we find a negative follower bending moment on the rising flank in every turn and a positive moment on the falling flank. The median within-turn difference is 0.339\,N\,m (Fig.~\ref{fig:cammeasurement}). The 2\,mm eccentricity allows the normal load to move through a lateral span of 4\,mm. At 80\,N that span corresponds to a moment difference of 0.320\,N\,m. The transducer also responds to tangential loading. A force history alone therefore leaves an important part of the engineering response undetermined.
 
-\begin{figure}[pos=!htbp]\centering
-\includegraphics[width=.86\linewidth]{cam-measured-moment.pdf}
-\caption{Eccentric cam and the measured response at equal normal load. The upper views show the spring-guided equivalent model and its contact detail. The lower panels show six successive turns digitized from Fig.~9A of Ciulli et al.~\cite{ciulli2020}. Circles and squares mark the two 80\,N crossings obtained by linear interpolation on each force trace. Their bending moments were read at the corresponding angles.}
-\label{fig:cammeasurement}\end{figure}
-
 A second difficulty arises when one body has several possible supports. A bracket may remain seated on its primary pad while a second pad briefly takes part of the load and releases. A step that samples only its endpoints can miss the entire secondary reaction. Its force acts at an offset from the centre of mass, so this omission can change the sign of the moment integrated over the step. The cam measurements motivate tracking the load position. A freely rotating two-pad body provides an independent numerical test of this within-step failure.
+
+Crozet et al.~\cite{crozet2018} use local minimum distances on smooth boundary representations in rigid dynamics. Von Herzen et al.~\cite{vonherzen1990} bound collisions between moving parametric surfaces, and Snyder et al.~\cite{snyder1993} use interval methods for multipoint curved contact. Chen et al.~\cite{chen2024,chen2026} enclose collision times between parametric patches and assess robustness against exact ground truth. Their published detector supplies the high-order comparison in Section~\ref{sec:rotorevaluation}. Inclusion-based tests for mesh primitives and barrier formulations for rigid trajectories give further continuous detection strategies \cite{wang2021,ferguson2021}.
+
+Xu and Barbi\v{c}~\cite{xu2017continuous} integrate contact loads over the intervals in which moving points penetrate a signed distance field. We examine a related mechanical output, the signed angular impulse, when an additional region engages on a body pair that is already loaded. Our geometric question is which strata of two trimmed boundaries can admit a change in their overlap, and when the structure of those boundaries allows us to eliminate the search for a contact location. The same reduction is available to curved elements that preserve the surface and its physical boundary.
 
 We use the surfaces and physical boundaries of a CAD part in two ways.
 \begin{enumerate}
@@ -80,17 +79,16 @@ We use the surfaces and physical boundaries of a CAD part in two ways.
 \item For a convex paraboloidal pad bounded by a straight-edged convex polygon over a covering plane, we derive a support test in time alone. The interior, edge and vertex extrema of an $m$-sided pad give $2m+1$ candidate equations on a cubic Hermite trial. A single-axis rotor with known monotone intervals lets us measure the cost saved by eliminating the surface search at a common moment tolerance.
 \end{enumerate}
 
-\section{Related work}
-Crozet et al.~\cite{crozet2018} use local minimum distances on smooth boundary representations in rigid dynamics. Von Herzen et al.~\cite{vonherzen1990} bound collisions between moving parametric surfaces, and Snyder et al.~\cite{snyder1993} use interval methods for multipoint curved contact. Chen et al.~\cite{chen2024,chen2026} enclose collision times between parametric patches and assess robustness against exact ground truth. Their published detector supplies the high-order comparison in Section~\ref{sec:rotorevaluation}. Inclusion-based tests for mesh primitives and barrier formulations for rigid trajectories give further continuous detection strategies \cite{wang2021,ferguson2021}.
+We first establish what the cam transducer measures and how closely four solvers reproduce its normal load. We then follow a temporary support on a free body from its entry and release to the resulting change in angular momentum. A rotor gives a matched-accuracy timing comparison. The final case follows a helical tooth contact to the torque and speed of the reducer output shaft.
 
-Xu and Barbi\v{c}~\cite{xu2017continuous} integrate contact loads over the intervals in which moving points penetrate a signed distance field. We examine a related mechanical output, the signed angular impulse, when an additional region engages on a body pair that is already loaded. Our geometric question is which strata of two trimmed boundaries can admit a change in their overlap, and when the structure of those boundaries allows us to eliminate the search for a contact location. The same reduction is available to curved elements that preserve the surface and its physical boundary.
-
+\input{transient-cam-validation}
 \input{rotating-support-results}
 \input{transient-industrial-results}
 
 \section{Discussion}
 The four comparisons isolate different sources of error. The physical cam measurements distinguish two states at the same normal load. The free-body calculation shows how temporal sampling alone can reverse a component of angular impulse under a specified contact law. Uniform fine stepping also recovers that impulse and is faster on the free body. The rotor supplies a cost comparison against direct high-order surface queries at a common mechanical tolerance. Its advantage depends on a computable height minimum and known monotone intervals. A general geometric cover can retain many intervals near persistent coincidence, and contact forces can vary even while overlap topology stays fixed.
 
+\FloatBarrier
 The reducer isolates the contribution of physical boundary information at a fixed pose. Its dynamics include load redistribution under a shared pair stiffness. RecurDyn provides an independent simulation reference for the five-second trajectory. The cam's digitized bending moment serves a different role: the moving load, friction and transducer reference point all contribute to the measured signal. An industrial comparison of precompiled CAD and directly intersected curved elements at matched experimental moment accuracy would require both to predict the same sensor output and would have to include the cost of preparing and reusing their geometry.
 
 \section{Conclusion}

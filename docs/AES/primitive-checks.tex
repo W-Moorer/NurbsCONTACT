@@ -17,7 +17,13 @@ The normal force is $k[c(t)-\ell]_+$. We integrate for 160 ms at 500, 250 and 12
 \caption{Analytical contact fixtures and enlarged gap details. A sphere approaches a plane on the left. Two equal spheres approach along their line of centres on the right.}
 \label{fig:primitivefixtures}\end{figure}
 
-Table~\ref{tab:spheres} compares the fine-step results. For the native engine comparisons, contact padding implements the same layer with each engine's normal collision geometry. The recorded engine force is checked against the shared force law along the engine's own trajectory. On both fixtures, all three external engines match that force law to within $10^{-9}$ N. We use MuJoCo 4.0.1 with the implicit integrator and RK4, and Drake 1.58.0 with third-order Runge--Kutta. RecurDyn 2023 uses its native sphere contacts and reports a separate normal-force channel. Its requested maximum step and its result sampling interval equal the stated step. Its process wall times include the analysis call and result handling. These measurements are separate from the Linux timing batch.
+Figure~\ref{fig:primitiveresponse} follows the closure and contact force through approach, compression and rebound. The four codes reproduce the pulse on the same time grid. The smaller effective mass of the two-sphere fixture shortens its loaded interval. Table~\ref{tab:spheres} resolves discrepancies that are too small to distinguish on the scale of the trajectories.
+\begin{figure}[pos=!htbp]\centering
+\includegraphics[width=.98\linewidth]{primitive-motion-response.pdf}
+\caption{Analytical impact checks at 125\,$\mu$s. Closure is the approach of the sphere towards the fixed plane (A) or the reduction in centre spacing of the pair (B). The corresponding force pulses (C,D) occupy the shaded analytical contact intervals. Symbols select samples from each solver's output at their recorded times.}
+\label{fig:primitiveresponse}\end{figure}
+
+ For the native engine comparisons, contact padding implements the same layer with each engine's normal collision geometry. The recorded engine force is checked against the shared force law along the engine's own trajectory. On both fixtures, all three external engines match that force law to within $10^{-9}$ N. We use MuJoCo 4.0.1 with the implicit integrator and RK4, and Drake 1.58.0 with third-order Runge--Kutta. RecurDyn 2023 uses its native sphere contacts and reports a separate normal-force channel. Its requested maximum step and its result sampling interval equal the stated step. Its process wall times include the analysis call and result handling. These measurements are separate from the Linux timing batch.
 
 \begin{table}[pos=!htbp]
 \caption{Analytical fixtures at a nominal step of 125~\microsec{}. Position and force errors are RMS deviations from the closed-form solution. Windows RecurDyn process time includes result handling.}

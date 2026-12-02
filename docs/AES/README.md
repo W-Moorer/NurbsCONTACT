@@ -22,6 +22,8 @@ From the repository root, run `python benchmarks/hht/paper.py results/hht` with 
 | --- | --- |
 | Eccentric cam | [Six measured turns, force crossings, four simulation curves and high-order geometry control](../../results/contact_validation/measured-four/extensions/README.md) |
 | Free rigid body | [Independent Newton–Euler reference, single-step, event-guided and uniform-step outputs](../../results/aes/contact-research/rotating-events/free-rigid.json) |
+| Free-body response histories | [Accepted HHT step endpoints, independent integration and two common-wrench engine runs](../../results/aes/candidate-curves/cases/F01.json) · [signed moments on the common grid](../../results/aes/candidate-curves/cases/F01.csv) |
+| Primitive fixtures | [Original 125 µs displacement and force traces for CAD/HHT, MuJoCo, Drake and RecurDyn](../../results/aes/analytic-traces/) |
 | Single-axis rotor | [Exact boundary, direct patch CCD comparison, rotor speeds and timing protocol](../../results/aes/contact-research/rotating-events/bisection.md) |
 | Two-stage reducer | [Fixed-pose STEP torques, helical component bounds and five-second CAD, mesh and RecurDyn histories](../../results/aes/contact-research/industrial-cases/reducer-curved/direct-rays/README.md) |
 

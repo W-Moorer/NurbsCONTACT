@@ -6,6 +6,13 @@ For a pad exerting a vertical force $F_z$ at a horizontal offset $r_x$ from the 
 \subsection{From the part description to a trial motion}
 Each distinct STEP part supplies oriented faces and physical trim loops in material coordinates. Part preparation extracts the bounded face spans, curve spans, and their endpoints once. At run time the assembly specifies eligible body pairs, and the trial poses place the corresponding material features in a common frame. For a system of several bodies the geometric test is pairwise. Loads from verified contact regions enter the force and moment balances of each incident body about its own reference point.
 
+Figure~\ref{fig:freebodysecondary} follows one such pair from the imported geometry to the time search. A freely moving rocker carries two pads. The off-centre pad has a pentagonal trim, visible in the underside view. The search returns intervals on the proposed motion. The rigid-body calculation in Section~\ref{sec:freeevaluation} determines how long that pad carries load once its force changes the motion.
+
+\begin{figure}[pos=!htbp]\centering
+\includegraphics[width=.98\linewidth]{free-rocker-model.pdf}
+\caption{A free body rocks on two asymmetrically placed pads (A). The cutaway beneath the offset pad shows the loaded area inside its pentagonal trim (B). On the initial 20\,ms trial (C), each row shows the time intervals retained by the STEP search at the indicated maximum box width. Dashed lines mark the independently located entry and release on that trial. Updating the motion under load changes the release time in Fig.~\ref{fig:freehistories}.}
+\label{fig:freebodysecondary}\end{figure}
+
 \subsection{Intervals that can contain a change of overlap topology}
 Let two compact, watertight solids have a finite Whitney (b) stratification compatible with their interiors, faces, trim edges and vertices. Consider a smooth piece of their relative rigid motion $(R(t),c(t))$. In regular material charts $a(u)$ and $b(v)$, every time of local topological change of the strict overlap or a wetted boundary requires a solution of
 \begin{equation}
@@ -22,27 +29,25 @@ Consider a paraboloidal pad of the form $z=z_0+k(u^2+v^2)$, $k>0$, cut by a stra
 \subsection{Verifying support and feeding the load back to the motion}
 For a candidate interval, evaluate the feasible overlap under the chosen normal contact law. In the free-body example the constrained minimum gives the depth and point of application of each positive pad reaction. The lever arm about the centre of mass gives its moment. We integrate these loads with the rigid-body equations, refine the step around the switch, and check a corrected trial on its updated trajectory. The general STEP search supplies a cover. The closed-loop tests below use the sharper pad-specific minimum for the mechanical decision. Appendix~\ref{sec:method} describes the implicit integrator and its force-residual checks for bounded force queries.
 
-\input{transient-cam-validation}
+\FloatBarrier
 \section{A transient support in six-degree-of-freedom dynamics}
 \label{sec:freeevaluation}
-A freely translating and rotating 20\,kg body carries two asymmetrically placed convex paraboloidal pads above a horizontal base. Its principal inertias are $(0.051,0.068,0.089)$\,kg\,m$^2$ and its initial body angular velocity is $(20,0.35,2.2)$\,rad/s. The secondary pad has a pentagonal trim. Each loaded pad applies a vertical force of 140\,kN/m times its maximum penetration at the corresponding support point. The force acts back on all six equations of motion. A separate reference integrates the Newton--Euler equations with DOP853. It predicts secondary support from 2.98423 to 13.02425\,ms, reaching 42.7272\,N during a 20\,ms traverse. The primary remains loaded. Figure~\ref{fig:freebodysecondary} locates the additional reaction relative to the centre of mass.
-
-The event driver encloses the normalized quaternion Hermite trial, bounds the minimum height over the trimmed convex pad and rechecks corrected steps. Its crossing tolerance is 1\,$\mu$s and its active-phase step cap is 0.25\,ms. Under the same Hilber--Hughes--Taylor (HHT) integrator \cite{hht1977} and endpoint impulse rule, the single-step control gives $J_y=+0.0016752$\,N\,m\,s. The event driver gives $-0.0085685$ against the reference $-0.0085617$\,N\,m\,s. The terminal centre-of-mass errors are 785 and 4.43\,$\mu$m respectively. A uniform 0.25\,ms control also recovers the correct impulse, with absolute error $2.92\times10^{-6}$\,N\,m\,s and 80 accepted steps, compared with $6.82\times10^{-6}$\,N\,m\,s and 115 accepted steps with the event driver. The median integration times are 12.614\,ms for event-guided stepping and 2.286\,ms for uniform fine stepping. On this small system the uniform control recovers the angular impulse at lower cost. Figure~\ref{fig:freehistories} shows how the missed load changes the moment during the step.
-
-\begin{figure}[pos=!htbp]
-\centering
-\includegraphics[width=.92\linewidth]{free-rigid-footprints.pdf}
-\caption{Horizontal projections of the two trimmed pads at three reference poses. Dots locate the vertical reactions, labels give their magnitudes and the cross locates the centre of mass. The dashed pentagon is unloaded. The right-hand reaction acts through a substantial offset at peak load.}
-\label{fig:freebodysecondary}
-\end{figure}
-
-\begin{figure}[pos=!htbp]\centering
-\includegraphics[width=.64\linewidth]{free-rigid-support.pdf}\hfill
-\includegraphics[width=.35\linewidth]{free-body-impulses.pdf}
-\caption{Secondary force, body moment and signed angular impulse about the world $y$ axis. The independent trajectory and the event-guided steps capture the rise and release of the offset reaction. The single-step control samples its zero endpoint loads. The right panel adds the uniform fine-step result and compares all four impulses at 20\,ms.}
-\label{fig:freehistories}\end{figure}
+A freely translating and rotating 20\,kg body carries two asymmetrically placed convex paraboloidal pads above a horizontal base. Its principal inertias are $(0.051,0.068,0.089)$\,kg\,m$^2$ and its initial body angular velocity is $(20,0.35,2.2)$\,rad/s. The secondary pad has a pentagonal trim. Each loaded pad applies a vertical force of 140\,kN/m times its maximum penetration at the corresponding support point. The force acts back on all six equations of motion. A separate reference integrates the Newton--Euler equations with DOP853. It predicts secondary support from 2.98423 to 13.02425\,ms, reaching 42.7272\,N during a 20\,ms traverse. The primary remains loaded. Figure~\ref{fig:freebodysecondary} shows the offset pad on the free body and the search intervals on the initial trial.
 
 To test the general search on the same physical pad, we extrude its pentagonal footprint into a closed solid, multiply the homogeneous bottom patch by a positive linear factor and round-trip both solids through STEP. Four of the pad's seven imported faces have nonconstant weights. On the first, uncorrected 20\,ms HHT trial, independent height minimization gives entry at 2.94241\,ms and release at 17.15315\,ms. Both fall inside the general candidate cover. Tightening the maximum individual box width from 1\,ms to 62.5\,$\mu$s reduces the union of possible times from 17.50 to 9.22\,ms. The latter comprises 580 material--time boxes in three time intervals. Lifting the pad by 100\,mm eliminates all candidates. A budget of 15 nodes on the original motion correctly retains all 20\,ms for unvisited pairs. The imported-boundary result measures coverage on this trial. The convex minimum-height bound supplies the sharper mechanical decision used in the closed loop.
+
+The event driver encloses the normalized quaternion Hermite trial, bounds the minimum height over the trimmed convex pad and rechecks corrected steps. Its crossing tolerance is 1\,$\mu$s and its active-phase step cap is 0.25\,ms. Under the same Hilber--Hughes--Taylor (HHT) integrator \cite{hht1977} and endpoint impulse rule, the single-step control gives $J_y=+0.0016752$\,N\,m\,s. The event driver gives $-0.0085685$ against the reference $-0.0085617$\,N\,m\,s. The terminal centre-of-mass errors are 785 and 4.43\,$\mu$m respectively.
+
+At entry the offset pad adds a negative moment about the world $y$ axis. The secondary force later returns to zero while its accumulated contribution persists. Figure~\ref{fig:freehistories} follows this sequence through the end of the step.
+
+\begin{figure}[pos=!htbp]\centering
+\includegraphics[width=.98\linewidth]{free-rocker-response.pdf}
+\caption{Six-degree-of-freedom rocker over 20\,ms. The shaded band marks the time the offset pad carries load on the independent trajectory. Its normal force (A) acts through an offset and supplies a negative moment (B). Integrating the moment about the moving centre of mass gives the change in world-$y$ angular momentum (C). The single-step HHT solution supplies only its two endpoints. Its terminal impulse is positive. The event-guided solution and the two common-wrench engine runs follow the negative reference impulse. Symbols are displayed at intervals along the archived histories.}
+\label{fig:freehistories}\end{figure}
+
+MuJoCo and Drake also integrate the free body with the same prescribed pad-wrench function evaluated at their integration stages. Their moment traces agree with the independent reference to within $1.7\times10^{-7}$\,N\,m on the archived time grid. This comparison checks the motion under a common load law.
+
+A uniform 0.25\,ms control also recovers the correct impulse, with absolute error $2.92\times10^{-6}$\,N\,m\,s and 80 accepted steps, compared with $6.82\times10^{-6}$\,N\,m\,s and 115 accepted steps with the event driver. The median integration times are 12.614\,ms for event-guided stepping and 2.286\,ms for uniform fine stepping. Uniform stepping therefore recovers the impulse at lower cost in this case.
 
 \subsection{Checking high-order patches on the same prescribed motion}
 Replacing the 20\,ms rotating trial by one straight control-point chord yields a separated secondary pad throughout that chord, as confirmed analytically and by six official triangle-pair queries. Discarding this pad on the original motion would change the body's $J_y$ from $-0.0183144$ to $+0.0018147$\,N\,m\,s.
@@ -59,6 +64,13 @@ On a separate single-axis rotor, a persistent pad and two transient pads share a
 \caption{Rotor and clipped support plane. The five poses use the reference closed-loop motion. Footprints locate the persistent support, the support entering through the face interior, and the support entering at the edge.}
 \label{fig:rotortrim}\end{figure}
 
+The rotor slows as the supports carry load and recovers speed as they release. Figure~\ref{fig:rotorspeed} compares the angle and speed before we compare the cost of computing that motion.
+
+\begin{figure}[pos=!htbp]\centering
+\includegraphics[width=.98\linewidth]{rotor-speed-comparison.pdf}
+\caption{Rotor response under load feedback. The methods reach the same 41 angular stations at their own computed times (A). Angular speed reveals the deceleration and recovery within the traverse (B). Vertical dotted lines mark the four reference switches. Symbols select alternating subsets of stations for visibility.}
+\label{fig:rotorspeed}\end{figure}
+
 \begin{table}[pos=!htbp]\small\centering
 \caption{Complete rotor trajectory under the same load law. All methods recover four switches. Each time is the median of six block medians, with three warm repetitions per block after one initial run. The six balanced orders cover all methods. Preparation is recorded separately.}
 \label{tab:rotorcost}
@@ -72,9 +84,6 @@ Bisection with outward-rounded signs & 1.900 & $6.88\times10^{-7}$ & 1.367\\
 Bisection with reflected release angles & 1.900 & $6.88\times10^{-7}$ & 1.163\\\bottomrule
 \end{tabular}\end{table}
 
-The geometric reduction removes a search over the two patch domains. Once the minimum height and its monotone half-arcs are available, ordinary bisection needs 80 midpoint evaluations for four crossings. The 204 interval tests give the same switch angles and mechanical outputs; they take longer on this rotor. Reflection symmetry reduces the midpoint count to 40 while physical release times still follow from the feedback trajectory. Caching endpoint rotations in the local CCD adapter reduces rotation enclosures from 288 to 32. The full-trajectory timing ranges of the two CCD variants overlap. An earlier three-run batch obtained 434.9\,ms for the general CAD cover and 315.4\,ms for localized CCD. The independent and computed speed histories are plotted in Fig.~\ref{fig:rotorspeed}. The paired comparisons in Table~\ref{tab:rotorcost} use the balanced rerun. The eleven-polynomial construction for a pentagonal pad under general six-degree-of-freedom motion was verified separately.
-\begin{figure}[pos=!htbp]\centering
-\includegraphics[width=.81\linewidth]{rotor-speed-comparison.pdf}
-\caption{Closed-loop rotor speed. Symbols for local patch CCD and scalar bisection are staggered along the common reference curve for readability. Vertical lines mark the four reference transitions. Table~\ref{tab:rotorcost} reports peak-moment errors and online times from the same comparison.}
-\label{fig:rotorspeed}\end{figure}
+The geometric reduction removes a search over the two patch domains. Once the minimum height and its monotone half-arcs are available, ordinary bisection needs 80 midpoint evaluations for four crossings. The 204 interval tests give the same switch angles and mechanical outputs; they take longer on this rotor. Reflection symmetry reduces the midpoint count to 40 while physical release times still follow from the feedback trajectory. Caching endpoint rotations in the local CCD adapter reduces rotation enclosures from 288 to 32. The full-trajectory timing ranges of the two CCD variants overlap. An earlier three-run batch obtained 434.9\,ms for the general CAD cover and 315.4\,ms for localized CCD. The paired comparisons in Table~\ref{tab:rotorcost} use the balanced rerun. The eleven-polynomial construction for a pentagonal pad under general six-degree-of-freedom motion was verified separately.
+
 \FloatBarrier
